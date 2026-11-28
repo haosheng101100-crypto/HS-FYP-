@@ -12,21 +12,6 @@
       "sha256": "53228d0c455c632aac3b2871cd9ed0fdf45d27b38c343120e1456014458b0c4e"
     },
     {
-      "file": "models/上方栅格罩_五拱一体后倾版.SLDPRT",
-      "bytes": 309936,
-      "sha256": "68d6492aa3eb93bb354f46cc115e7dc8dabd61b993e2faa33d1065b714b03480"
-    },
-    {
-      "file": "models/上方栅格罩_五拱一体后倾版.STEP",
-      "bytes": 529668,
-      "sha256": "db577b2520d9305655585562e10cd7f7e18caa681e4a12ff8c8cce8da99ea5df"
-    },
-    {
-      "file": "models/支架与上罩_最终装配.SLDASM",
-      "bytes": 324409,
-      "sha256": "8e00b1684dc1c9250b83225f2b8b889bb510d19341397b43c6c0f17b0b388dd2"
-    },
-    {
       "file": "printing/支架_最终版.stl",
       "bytes": 3178684,
       "sha256": "abe499845090d042ce0266ead898e5a877034e2030cae1580953f6ff6969152f"
@@ -40,11 +25,6 @@
       "file": "checks/支架_核对说明.txt",
       "bytes": 1953,
       "sha256": "c01b2e351bf2d6a975a1dcec5ff2ed95974f6be5d9ce5498e481c4b836364d47"
-    },
-    {
-      "file": "checks/上罩_核对结果.json",
-      "bytes": 396,
-      "sha256": "e1beb1b6defc02574cb20350fdb381a9bc052fa536d9453269829d032e7896fd"
     }
   ]
 }
