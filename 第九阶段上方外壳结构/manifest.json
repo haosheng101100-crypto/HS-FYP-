@@ -1,0 +1,42 @@
+{
+  "title": "第九阶段上方外壳结构",
+  "date": "2026-11-28",
+  "files": [
+    {
+      "path": "images/五拱外壳效果.png",
+      "bytes": 91062,
+      "sha256": "4b892c5e7dc545108f36a861970e4c26b96cbd0623e45074c37355579a85a45b",
+      "git_blob_sha": "44bd444ebca802f0558446138c291edc38f4ee25"
+    },
+    {
+      "path": "models/上方栅格罩_五拱一体后倾版.SLDPRT",
+      "bytes": 309936,
+      "sha256": "68d6492aa3eb93bb354f46cc115e7dc8dabd61b993e2faa33d1065b714b03480",
+      "git_blob_sha": "47d110bd148f2a234a47f6e819004f11f602d1d7"
+    },
+    {
+      "path": "models/上方栅格罩_五拱一体后倾版.STEP",
+      "bytes": 529668,
+      "sha256": "db577b2520d9305655585562e10cd7f7e18caa681e4a12ff8c8cce8da99ea5df",
+      "git_blob_sha": "5ceea4bdb7fd9d579a4ee684caf1de3e96e792dc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3166,
+      "sha256": "3f5453510805e5bbbde844ddbe800843eec6be250bbbcb8b5bfa79653aa55c65",
+      "git_blob_sha": "390379fc9eaa8948bafdd6a277e03623f6fa8b0e"
+    },
+    {
+      "path": "verification/geometry_checks.json",
+      "bytes": 675,
+      "sha256": "899fd60ad9d2cdddf6ce658a299dd38670e68793a609c7f843cc40c5a760e56e",
+      "git_blob_sha": "67988155a214ec22f6793ee0b22c385e121fec0b"
+    },
+    {
+      "path": "verification/native_checks.json",
+      "bytes": 396,
+      "sha256": "e1beb1b6defc02574cb20350fdb381a9bc052fa536d9453269829d032e7896fd",
+      "git_blob_sha": "89229d97e9374b78a00d2af52a827a78092c7535"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "native_single_solid": true,
+  "roundtrip_difference_mm3": 0.0,
+  "five_hoops": true,
+  "bottom_hole_axes_x_z_mm": [
+    [
+      -48.4609929078,
+      22.0
+    ],
+    [
+      163.5390070922,
+      22.0
+    ],
+    [
+      -48.4609929078,
+      -22.0
+    ],
+    [
+      163.5390070922,
+      -22.0
+    ]
+  ],
+  "no_upper_screw_holes": true,
+  "assembly_created": false
+}

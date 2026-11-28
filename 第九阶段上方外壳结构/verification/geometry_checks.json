@@ -1,0 +1,35 @@
+{
+  "old_roof_reconstruction_error_mm3": 0.0,
+  "rib_count": 5,
+  "nominal_fore_aft_width_mm": 12,
+  "nominal_crown_thickness_mm": 6,
+  "side_arch_thickness_mm": 6,
+  "lower_legs_and_mounts_unchanged": true,
+  "four_ear_thicknesses_mm": [
+    [
+      -48.4609929078,
+      -22,
+      2.5
+    ],
+    [
+      -48.4609929078,
+      22,
+      2.5
+    ],
+    [
+      163.5390070922,
+      -22,
+      2.5
+    ],
+    [
+      163.5390070922,
+      22,
+      2.5
+    ]
+  ],
+  "old_top_y_mm": 121.98133837703,
+  "new_top_y_mm": 124.12460206072107,
+  "old_volume_cm3": 95.75829757408881,
+  "new_volume_cm3": 138.58556698306137,
+  "single_solid": true
+}
