@@ -1,0 +1,22 @@
+test_missing_endpoints_and_interior_gaps_cannot_pass_clearance_audit (test_exit_evidence.ExitEvidenceTests.test_missing_endpoints_and_interior_gaps_cannot_pass_clearance_audit) ... ok
+test_current_filter_tuning_keeps_future_input_noise_and_all_branches (test_flight_prediction.BridgeTests.test_current_filter_tuning_keeps_future_input_noise_and_all_branches) ... ok
+test_no_future_or_duplicate_pose_is_consumed_and_stale_is_unavailable (test_flight_prediction.BridgeTests.test_no_future_or_duplicate_pose_is_consumed_and_stale_is_unavailable) ... ok
+test_nominal_retains_branch_under_ambiguous_weights_then_switches (test_flight_prediction.BridgeTests.test_nominal_retains_branch_under_ambiguous_weights_then_switches) ... ok
+test_normal_30hz_stream_with_40ms_control_never_becomes_stale (test_flight_prediction.BridgeTests.test_normal_30hz_stream_with_40ms_control_never_becomes_stale) ... ok
+test_snapshot_is_independent_and_roundtrips_filter (test_flight_prediction.BridgeTests.test_snapshot_is_independent_and_roundtrips_filter) ... ok
+test_union_is_about_exact_nominal_and_retains_all_modes (test_flight_prediction.BridgeTests.test_union_is_about_exact_nominal_and_retains_all_modes) ... ok
+test_two_native_disarmed_heartbeats_and_bounded_native_clock_are_required (test_native_ack.NativeAckTests.test_two_native_disarmed_heartbeats_and_bounded_native_clock_are_required) ... ok
+test_only_fresh_received_post_arm_disarmed_ack_allows_teardown (test_native_exit.NativeExitTests.test_only_fresh_received_post_arm_disarmed_ack_allows_teardown) ... ok
+test_unknown_running_or_post_arm_state_never_authorizes_teardown (test_native_exit.NativeExitTests.test_unknown_running_or_post_arm_state_never_authorizes_teardown) ... ok
+test_unknown_physics_duration_is_not_zero_and_can_be_recorded (test_native_time.NativeTimeTests.test_unknown_physics_duration_is_not_zero_and_can_be_recorded) ... ok
+test_heading_interval_handles_wrap_and_interior_reversal (test_vehicle_nominal.VehicleNominalTests.test_heading_interval_handles_wrap_and_interior_reversal) ... ok
+test_legacy_polynomial_behavior_unchanged (test_vehicle_nominal.VehicleNominalTests.test_legacy_polynomial_behavior_unchanged) ... ok
+test_nonlinear_capture_bounds_cover_interior (test_vehicle_nominal.VehicleNominalTests.test_nonlinear_capture_bounds_cover_interior) ... ok
+test_nonlinear_capture_report_is_json_serializable (test_vehicle_nominal.VehicleNominalTests.test_nonlinear_capture_report_is_json_serializable) ... ok
+test_rotating_offset_derivatives_match_analytic_circle (test_vehicle_nominal.VehicleNominalTests.test_rotating_offset_derivatives_match_analytic_circle) ... ok
+test_turn_is_preserved_through_json_and_long_horizon (test_vehicle_nominal.VehicleNominalTests.test_turn_is_preserved_through_json_and_long_horizon) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.415s
+
+OK

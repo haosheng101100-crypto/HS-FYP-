@@ -1,0 +1,15 @@
+[
+  {
+    "suite": "tests_core",
+    "exit_code": 0
+  },
+  {
+    "suite": "tests",
+    "exit_code": 0,
+    "dependency_note": "First run missing pymavlink. Installed pinned 2.4.50 in verification/deps only, then reran integration suite."
+  },
+  {
+    "suite": "tests_legacy",
+    "exit_code": 0
+  }
+]

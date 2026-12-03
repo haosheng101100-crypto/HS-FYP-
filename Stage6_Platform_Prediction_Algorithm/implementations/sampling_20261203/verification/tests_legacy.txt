@@ -1,0 +1,20 @@
+test_admitted_reacquisition_grid_keeps_protected_reference_clearance (test_planar_landing.PlanarPolicyTests.test_admitted_reacquisition_grid_keeps_protected_reference_clearance) ... ok
+test_capture_window_rejects_sustained_acceleration_and_future_turn (test_planar_landing.PlanarPolicyTests.test_capture_window_rejects_sustained_acceleration_and_future_turn) ... ok
+test_clean_diagonal_motion_settles_without_false_reversal (test_planar_landing.PlanarPolicyTests.test_clean_diagonal_motion_settles_without_false_reversal) ... ok
+test_detected_change_inflates_only_current_causal_forecast_reserves (test_planar_landing.PlanarPolicyTests.test_detected_change_inflates_only_current_causal_forecast_reserves) ... ok
+test_lateral_reversal_is_detected_across_zero_velocity (test_planar_landing.PlanarPolicyTests.test_lateral_reversal_is_detected_across_zero_velocity) ... ok
+test_long_prediction_is_conditional_not_a_certified_contact_window (test_planar_landing.PlanarPolicyTests.test_long_prediction_is_conditional_not_a_certified_contact_window) ... ok
+test_low_change_exits_and_contact_always_preempts (test_planar_landing.PlanarPolicyTests.test_low_change_exits_and_contact_always_preempts) ... ok
+test_planar_follow_reserves_vertical_authority_during_large_xy_error (test_planar_landing.PlanarPolicyTests.test_planar_follow_reserves_vertical_authority_during_large_xy_error) ... ok
+test_reacquisition_also_accounts_for_sent_reference_downward_motion (test_planar_landing.PlanarPolicyTests.test_reacquisition_also_accounts_for_sent_reference_downward_motion) ... ok
+test_reacquisition_starts_at_exact_current_command (test_planar_landing.PlanarPolicyTests.test_reacquisition_starts_at_exact_current_command) ... ok
+test_reacquisition_uses_actual_follow_braking_authority (test_planar_landing.PlanarPolicyTests.test_reacquisition_uses_actual_follow_braking_authority) ... ok
+test_stale_or_reversed_observation_cannot_authorize_descent (test_planar_landing.PlanarPolicyTests.test_stale_or_reversed_observation_cannot_authorize_descent) ... ok
+test_stationary_small_noise_does_not_become_direction_reversal (test_planar_landing.PlanarPolicyTests.test_stationary_small_noise_does_not_become_direction_reversal) ... ok
+test_supervisor_waits_then_descends_and_reacquires_on_change (test_planar_landing.PlanarPolicyTests.test_supervisor_waits_then_descends_and_reacquires_on_change) ... ok
+test_wait_budget_cannot_reset_after_reacquisition (test_planar_landing.PlanarPolicyTests.test_wait_budget_cannot_reset_after_reacquisition) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.565s
+
+OK

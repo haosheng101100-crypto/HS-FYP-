@@ -11,6 +11,10 @@
 
 第五阶段已经形成移动小平台着陆的规划与执行基线，保存在 [Stage5_Trajectory_Planning_Algorithm](../Stage5_Trajectory_Planning_Algorithm/README.md)。新预测模块在本目录独立开发。
 
+## 采样计算优化（2026-12-03）
+
+[优化源码、使用方式与验证记录](implementations/sampling_20261203/README.md)。停止推进已被约束淘汰的候选，保留原有四模型、候选数量和随机数序列；新增新旧输出一致性检查，三组回归共 70 项通过。性能结果仅为本机采样微基准，尚未替换 Linux 部署或重新进行落台仿真。
+
 ## 实际车辆与实时预测录像（2026-11-07）
 
 - [实跑视频、实际画面及运行核验](experiments/live_prediction_20261107/README.md)
