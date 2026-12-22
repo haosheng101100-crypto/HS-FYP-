@@ -6,6 +6,7 @@
 | --- | --- |
 | [Stage5_Trajectory_Planning_Algorithm](Stage5_Trajectory_Planning_Algorithm/README.md) | 第五阶段：规划算法、仿真环境、配置、测试和历史实验资料 |
 | [Stage6_Platform_Prediction_Algorithm](Stage6_Platform_Prediction_Algorithm/README.md) | 第六阶段：车辆预测算法、独立评价与四轮平台原生降落联调 |
+| [Stage12_SUPER_LIO_Simulation](Stage12_SUPER_LIO_Simulation/README.md) | 第十二阶段：SUPER + Super-LIO避障仿真部署、模块学习与跨系统接续（待本人实跑） |
 
 第六阶段已实现 UKF/IMM 车辆预测与甲板映射，并完成选定匀速、变速的前台原生甲板降落，以及声明预测中断后的安全退出核验。结果范围、复现限制及完整下载见[原生闭环交付说明](Stage6_Platform_Prediction_Algorithm/releases/native_closed_loop_20261107.md)。两次降落与一次退出分别统计，不能据此推断总体成功率。
 
