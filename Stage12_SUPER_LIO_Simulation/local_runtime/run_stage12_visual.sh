@@ -45,6 +45,9 @@ record=dict(time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             event=sys.argv[2],detail=sys.argv[3],launcher_pid=int(sys.argv[4]),
             tag=os.environ['STAGE12_TAG'],world=os.environ['STAGE12_WORLD'],
             planner_cores=os.environ.get('PLANNER_CORES','default'),
+            static_world_once=os.environ.get('STAGE12_STATIC_WORLD_ONCE','1'),
+            batch_world_prisms=os.environ.get('STAGE12_BATCH_WORLD_PRISMS','1'),
+            rviz_fps=os.environ.get('STAGE12_RVIZ_FPS','30'),
             power_profile=os.environ.get('STAGE12_POWER_PROFILE','unspecified'))
 with open(sys.argv[1],'a') as f: f.write(json.dumps(record,ensure_ascii=False)+'\n')
 PYEVENT
@@ -100,10 +103,13 @@ lifecycle launcher_started "$STAGE12_VIS_ACTION"
 printf '启动官方 RViz 2：%s，%s m/s\n' "$STAGE12_WORLD" "$STAGE12_SPEED"
 # Fit the camera to the actual per-case map.
 view=".build/stage12-current.rviz"
-python3 - "$STAGE12_VIS_WORK/stage12_view.rviz" "sim/worlds/$STAGE12_WORLD" "$view" <<'PYVIEW'
+python3 - "$STAGE12_VIS_WORK/stage12_view.rviz" "sim/worlds/$STAGE12_WORLD" "$view" "${STAGE12_RVIZ_FPS:-30}" <<'PYVIEW'
 import sys,yaml
 cfg=yaml.safe_load(open(sys.argv[1]))
 world=yaml.safe_load(open(sys.argv[2]))
+fps=int(sys.argv[4])
+if not 1 <= fps <= 60: raise SystemExit('RViz刷新帧率必须在1至60之间')
+cfg['Visualization Manager']['Global Options']['Frame Rate']=fps
 walls=world['arena']['walls']
 x,y=walls['x'],walls['y']
 camera=cfg['Visualization Manager']['Views']['Current']
@@ -118,7 +124,11 @@ if ! kill -0 "$rviz_pid" 2>/dev/null; then
   echo "RViz 启动失败，本次不开始仿真。原因："; tail -20 .build/rviz-live.log
   exit 1
 fi
-"${viz_prefix[@]}" python3 sim/src/world_markers.py --world "$PWD/sim/worlds/$STAGE12_WORLD" --topic /sim/world/markers >.build/rviz-world.log 2>&1 &
+world_publish_args=()
+if [[ ${STAGE12_STATIC_WORLD_ONCE:-1} == 1 ]]; then world_publish_args=(--publish-once); fi
+if [[ ${STAGE12_BATCH_WORLD_PRISMS:-1} == 1 ]]; then world_publish_args+=(--batch-prisms); fi
+echo "静态障碍地图单次发布：${STAGE12_STATIC_WORLD_ONCE:-1}（节点保持在线，支持重新订阅）。"
+"${viz_prefix[@]}" python3 sim/src/world_markers.py --world "$PWD/sim/worlds/$STAGE12_WORLD" --topic /sim/world/markers "${world_publish_args[@]}" >.build/rviz-world.log 2>&1 &
 world_pid=$!; pids+=("$world_pid")
 "${viz_prefix[@]}" python3 "$STAGE12_VIS_WORK/stage12_route_markers.py" --world "$PWD/sim/worlds/$STAGE12_WORLD" >.build/rviz-route.log 2>&1 &
 route_pid=$!; pids+=("$route_pid")

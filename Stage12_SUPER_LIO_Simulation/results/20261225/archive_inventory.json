@@ -1,0 +1,182 @@
+{
+  "scope": "2026-12-25 radar latency investigation, proven display deployment fixes; original 209ms trigger unproven",
+  "today_scored_runs": 2,
+  "today_passed": 1,
+  "today_failed": 1,
+  "previous_formal_effective_matrix_unchanged": {
+    "passed": 7,
+    "failed": 11
+  },
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/README.md",
+      "bytes": 3688,
+      "sha256": "1874c28835cd1152986895febad5ba30b848fef316feeda754233e665cb1ccbe"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/HANDOFF.md",
+      "bytes": 4098,
+      "sha256": "6eec6e4aa867f2aa39416234ca6cb9d4447a8c59fddb510b8e6b7c7ecb90c10e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/README.md",
+      "bytes": 7969,
+      "sha256": "fe22a6254d4b855f5a2e5b4b50adc642c7fbf23d0e53bce8657c76448866c122"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/README.md",
+      "bytes": 3231,
+      "sha256": "2d4a637a461cd1b504ee30a71ce153d25104e5c3cb923c1afac51227c599728a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/README.md",
+      "bytes": 8976,
+      "sha256": "06edfc1d285f5df7e82ed0dce8ba2e4c9843f858d23a0e10c98f264b2a498878"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达异常排查部署修复结论20261225.md",
+      "bytes": 7807,
+      "sha256": "169cc0be3f784be4b2cc59ec12101f96e7df5758f3abdb6993f7461b06cde68a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达异常排查与修复核验20261225.json",
+      "bytes": 6378,
+      "sha256": "8dd2268d67da225db25f8c8d203a36cf1339a76ec95a16b9dee4d9500241c648"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/静态地图重复发布对照20261225.json",
+      "bytes": 1256,
+      "sha256": "340659b0efce1255cf96da940a4a03919008b371a9503ea352ba6a03e100dbf0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/RViz渲染帧率对照20261225.json",
+      "bytes": 1295,
+      "sha256": "4251c268b632ce4047aaa035d01dd67989242b2ef7babcd4bd37b10b56972ff4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/RViz批量几何绘制对照20261225.json",
+      "bytes": 1377,
+      "sha256": "8559f7bf3bdd79a80dc986f676802d59880c6b89499cd51a31b4f12d1bf5aa9d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/历史雷达异常与系统事件对照20261225.json",
+      "bytes": 9283,
+      "sha256": "2c86f0e8dca30cc28873e623279ac4ea7e034c6e7e9b6a0f00e985073b80710b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达异常排查20261225-r1.json",
+      "bytes": 4020,
+      "sha256": "d3a6351cbfaa02a171e97be9338c79f0893b446159aca81f19df3da97e589593"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达异常排查20261225-r2.json",
+      "bytes": 4536,
+      "sha256": "7a405214cc62bccc81063d39b6a0dbbbf9ea1bf5f3f11ed143a5e067823ff8bf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达排查显示修复20261225.patch",
+      "bytes": 11196,
+      "sha256": "2664a8ba916d3424ee497a1cec8534ec08a8ed366c9f64e875395cdad7804616"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/runs/radartrace-20261225-r1/score.json",
+      "bytes": 9564,
+      "sha256": "1f957f43bb5590418a587aa758d6be1ceafa9d2b6b56a3e0a1aa6b10fbb98101"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/runs/radartrace-20261225-r1/manifest.json",
+      "bytes": 5465,
+      "sha256": "475f08fe17ccbf3fc49faa0d6f46ea597a612f1e15ed7efe9d2d530ea5dad00f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/runs/radartrace-20261225-r1/scans.csv.diagnostics.jsonl",
+      "bytes": 1112,
+      "sha256": "dbe6ea6549df84c06294eb67ba4c7059235d78ec5a25dfa9d37ad36711ca7b20"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/runs/radartrace-20261225-r2-batched/score.json",
+      "bytes": 9554,
+      "sha256": "9391eaf9ddcaebb7145ccec4465f9d847ed354aa28bf3990086891a1a2b35760"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/runs/radartrace-20261225-r2-batched/manifest.json",
+      "bytes": 5512,
+      "sha256": "ce4ecae565d5bac942337b5c627be7905458141ba0a248c13f2f574a71609136"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/runs/radartrace-20261225-r2-batched/scans.csv.diagnostics.jsonl",
+      "bytes": 1115,
+      "sha256": "021c23377df256242d9293a2d876771e565bc55cd8e90546e98e79ff70af2179"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/verification/雷达部署修复回归检查20261225.log",
+      "bytes": 7363,
+      "sha256": "7662784c5cfc2c98b0e487a1d4994834e19463288a8d1d45f2cdf15419e96dd9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/详细接续记录.md",
+      "bytes": 21503,
+      "sha256": "e08262a174a654e3bc8b73fa0d58047209dcf75bc4a8599dc9a5df34e931ef48"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/run_stage12_current.sh",
+      "bytes": 1674,
+      "sha256": "8c25d04f00373790cff6c06fa5a966e8847a8735c1193d94394211ff5eb47a54"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/run_stage12_visual.sh",
+      "bytes": 8965,
+      "sha256": "1fc56da20f9a9b71e80080ad5abd2eb67bec58ac59fd52b5b81c8a4d386df3bd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/sim/src/world_markers.py",
+      "bytes": 8643,
+      "sha256": "9073d5eee2112e962d22f204cc92b40c31e26f8f039a4e7b2227fd8abdfc924a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/sim/src/scan_diagnostics.py",
+      "bytes": 6437,
+      "sha256": "3034e3c082239d018d08570ef59878df1af831dc5b69eb75429c9b95f0d49669"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/test_scan_diagnostics.py",
+      "bytes": 3813,
+      "sha256": "ea22774392cf2e00d3b06dff173b96a748f014c013a7e0f61db9f1dc7a116fcb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/test_prism_render_batch.py",
+      "bytes": 1838,
+      "sha256": "c6543c0c4e9052e66d9d6188dad70e7b84d7ef460101d8984328b17e0ffb2065"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/test_static_world_latch.py",
+      "bytes": 3060,
+      "sha256": "6fe4f4412e604b2cb7fa24752c92784b2c8b0720fee95a4e86c3d495f157a1f6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/compare_static_world_cpu.py",
+      "bytes": 4093,
+      "sha256": "bcba96e769b54a5df30809093cd4a3a3420f40b6ca143d26a27bfbbd4950cd98"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/correlate_radar_system_events.py",
+      "bytes": 3177,
+      "sha256": "2d8532de89badef6978c3c567a4fd17c5189973e9e43d1f5462a5168b5223eb6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/query_gl_renderer.py",
+      "bytes": 1683,
+      "sha256": "2fe01b052069beec2c6666e8663bd127a54b0a7fa74a8b4df93c0cf91621fe00"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/run_boundary_probe.py",
+      "bytes": 5260,
+      "sha256": "1e9657d6f0a7a0e19adcb441115539e1c2ff712242e249a3250764ce66d1217e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/radar-20261225/README.md",
+      "bytes": 1801,
+      "sha256": "bf65582665155e3917cec1ba4c06a44b5c16db704e271e9ff8d97de59cfde085"
+    }
+  ]
+}

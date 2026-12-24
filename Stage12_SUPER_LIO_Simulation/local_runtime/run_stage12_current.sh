@@ -25,6 +25,8 @@ PY
 export SIM_CORES=0-1 SENSOR_CORES=4-5 LIO_CORES=6-9
 export PLANNER_CORES=2,10 BRIDGE_CORES=16 STAGE12_VIS_CORES=12-14
 export TRUTH_CORES=15 AUX_CORES=17-19
+# Keep only bounded exceptional scan evidence while the intermittent latency is investigated.
+export STAGE12_SCAN_DIAGNOSTICS="${STAGE12_SCAN_DIAGNOSTICS:-1}"
 export STAGE12_WORLD="${STAGE12_WORLD:-forest_hex20_dense.yaml}"
 export STAGE12_SPEED="${STAGE12_SPEED:-4}"
 export STAGE12_TAG="${STAGE12_TAG:-split-$(date +%Y%m%d-%H%M%S)}"

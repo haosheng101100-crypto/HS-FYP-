@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-25",
+  "conclusion": {
+    "confirmed_deployment_defects": [
+      "unchanged static map repeatedly serialized",
+      "3414 separately rendered prism segments saturate RViz main thread"
+    ],
+    "confirmed_fixes": [
+      "transient-local static map publication with writer kept alive",
+      "exact same prism surfaces batched for display"
+    ],
+    "original_209ms_trigger": "not proven; temporal association with firmware ACPI error, not established causation",
+    "user_report": "no related manual power/profile operation"
+  },
+  "runs": [
+    {
+      "tag": "radartrace-20261225-r1",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-radartrace-20261225-r1-01-01",
+      "score": "fail",
+      "reached": 6,
+      "expected": 6,
+      "tap_contacts": 90,
+      "dataflash_contacts": 30,
+      "dataflash_min_clearance_m": -0.007091475756857063,
+      "landed": true,
+      "health": "health: lio=14604 setpoints=4441 super_ref=4966 waypoints=6 rtf=1.0018 flight_rtf=0.9999 lidar[cast_p50_ms=19.431 cast_max_ms=25.759 skipped=0 coverage=496/496 ticks]",
+      "raycast_max_ms": 25.759,
+      "observed_max_temperature_millicelsius": 102050,
+      "trace_metadata": {
+        "kind": "metadata",
+        "pid": 14100,
+        "tid": 14100,
+        "affinity": [
+          4,
+          5
+        ],
+        "threshold_ms": 100.0,
+        "max_events": 4,
+        "state": {
+          "reported_khz": 800000,
+          "core_throttle_count": 211,
+          "package_throttle_count": 373,
+          "max_rss_kb": 119992
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "trace_summary": {
+        "kind": "summary",
+        "frames": 794,
+        "over_threshold_frames": 0,
+        "saved_events": 0,
+        "max_sensor_scan_ms": 30.545607,
+        "stages": {
+          "_cast_trunks_flat": {
+            "calls": 794,
+            "wall_ms": 2.7690469999999965,
+            "thread_cpu_ms": 3.494731000000001,
+            "max_wall_ms": 0.007601
+          },
+          "_cast_obbs_flat": {
+            "calls": 6352,
+            "wall_ms": 10673.333814999995,
+            "thread_cpu_ms": 10671.221659000037,
+            "max_wall_ms": 5.056124
+          },
+          "_cast_obbs_banded": {
+            "calls": 794,
+            "wall_ms": 13109.328757999985,
+            "thread_cpu_ms": 13098.684577000002,
+            "max_wall_ms": 23.088555
+          },
+          "cast": {
+            "calls": 794,
+            "wall_ms": 14931.224556000006,
+            "thread_cpu_ms": 14918.969260000016,
+            "max_wall_ms": 25.748124
+          }
+        },
+        "final_state": {
+          "reported_khz": 4200000,
+          "core_throttle_count": 783,
+          "package_throttle_count": 1768,
+          "max_rss_kb": 137472
+        }
+      },
+      "score_sha256": "1f957f43bb5590418a587aa758d6be1ceafa9d2b6b56a3e0a1aa6b10fbb98101"
+    },
+    {
+      "tag": "radartrace-20261225-r2-batched",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-radartrace-20261225-r2-batched-01-01",
+      "score": "pass",
+      "reached": 6,
+      "expected": 6,
+      "tap_contacts": 0,
+      "dataflash_contacts": 0,
+      "dataflash_min_clearance_m": 0.004235024220484496,
+      "landed": true,
+      "health": "health: lio=15559 setpoints=4830 super_ref=4671 waypoints=6 rtf=1.0017 flight_rtf=0.9997 lidar[cast_p50_ms=18.918 cast_max_ms=36.610 skipped=0 coverage=534/534 ticks]",
+      "raycast_max_ms": 36.61,
+      "observed_max_temperature_millicelsius": 101000,
+      "trace_metadata": {
+        "kind": "metadata",
+        "pid": 18344,
+        "tid": 18344,
+        "affinity": [
+          4,
+          5
+        ],
+        "threshold_ms": 100.0,
+        "max_events": 4,
+        "state": {
+          "reported_khz": 4600000,
+          "core_throttle_count": 1679,
+          "package_throttle_count": 3290,
+          "max_rss_kb": 120324
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "trace_summary": {
+        "kind": "summary",
+        "frames": 842,
+        "over_threshold_frames": 0,
+        "saved_events": 0,
+        "max_sensor_scan_ms": 43.774949,
+        "stages": {
+          "_cast_trunks_flat": {
+            "calls": 842,
+            "wall_ms": 3.055432999999999,
+            "thread_cpu_ms": 3.5920170000000007,
+            "max_wall_ms": 0.02081
+          },
+          "_cast_obbs_flat": {
+            "calls": 6736,
+            "wall_ms": 11102.457559999983,
+            "thread_cpu_ms": 11100.779708999962,
+            "max_wall_ms": 6.757239
+          },
+          "_cast_obbs_banded": {
+            "calls": 842,
+            "wall_ms": 13638.151794999987,
+            "thread_cpu_ms": 13627.447250999998,
+            "max_wall_ms": 32.888416
+          },
+          "cast": {
+            "calls": 842,
+            "wall_ms": 15507.733898999999,
+            "thread_cpu_ms": 15495.538187000015,
+            "max_wall_ms": 36.596568
+          }
+        },
+        "final_state": {
+          "reported_khz": 4500448,
+          "core_throttle_count": 1752,
+          "package_throttle_count": 4214,
+          "max_rss_kb": 137736
+        }
+      },
+      "score_sha256": "9391eaf9ddcaebb7145ccec4465f9d847ed354aa28bf3990086891a1a2b35760"
+    }
+  ],
+  "core_algorithm_and_inputs_unchanged": {
+    "hku_super/super_planner/src/super_core/super_planner.cpp": true,
+    "hku_super/config/super_planner_sitl_2ms.yaml": true,
+    "hku_super/config/super_planner_sitl_4ms.yaml": true,
+    "sim/src/raycast.py": true,
+    "calib/calib.json": true,
+    "sim/models/quad_1630g_250mm.json": true
+  },
+  "full_gate_pass": true,
+  "criteria_v2_optional_replay": "SKIP: no stored expected sample for that optional gate",
+  "new_regression_tests": [
+    "bounded observer identity and exception propagation",
+    "real 20000-ray scan bit-identical with observer",
+    "rotated prism bounds/surface/volume",
+    "real DDS late join and resubscription, original and batched modes"
+  ]
+}

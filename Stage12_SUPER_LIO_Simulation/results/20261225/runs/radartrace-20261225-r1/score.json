@@ -1,0 +1,389 @@
+{
+  "status": "fail",
+  "window_s": [
+    27.139972999999998,
+    76.715135
+  ],
+  "clearance_window_s": [
+    27.139972999999998,
+    83.743156
+  ],
+  "phase_end": "land",
+  "land_phase_done": true,
+  "landing": {
+    "status": "completed",
+    "time_s": 83.743156,
+    "truth_time_s": 83.743156,
+    "fcu_armed": false,
+    "fcu_mode": "LAND",
+    "abs_height_change_m": 0.0,
+    "max_height_error_m": 0.15,
+    "speed_mps": 3e-06,
+    "speed_limit_mps": 0.4
+  },
+  "waypoints": {
+    "reached": 6,
+    "expected": 6,
+    "radius_m": 0.5,
+    "targets_xyz_m": [
+      [
+        0.0,
+        0.0,
+        2.0
+      ],
+      [
+        -6.5,
+        -4.5,
+        2.0
+      ],
+      [
+        7.5,
+        -4.5,
+        2.0
+      ],
+      [
+        7.5,
+        5.5,
+        2.0
+      ],
+      [
+        -6.5,
+        5.5,
+        2.0
+      ],
+      [
+        -6.5,
+        -4.5,
+        2.0
+      ]
+    ],
+    "hits": [
+      {
+        "index": 4144,
+        "time_s": 30.591925,
+        "error_m": 0.0032694392485562427
+      },
+      {
+        "index": 13679,
+        "time_s": 38.53458,
+        "error_m": 0.04513507635974516
+      },
+      {
+        "index": 25953,
+        "time_s": 48.758821999999995,
+        "error_m": 0.02795628567961056
+      },
+      {
+        "index": 35901,
+        "time_s": 57.045505999999996,
+        "error_m": 0.03938357460921983
+      },
+      {
+        "index": 50450,
+        "time_s": 69.164823,
+        "error_m": 0.04430121704874472
+      },
+      {
+        "index": 59514,
+        "time_s": 76.715135,
+        "error_m": 0.22629898188237607
+      }
+    ]
+  },
+  "terminal": {
+    "mode": "pass",
+    "error_m": 0.22629898188237607,
+    "speed_mps": 0.9128490242696216,
+    "speed_limit_mps": null,
+    "ok": true
+  },
+  "clearance": {
+    "body_radius_m": 0.225,
+    "minimum_m": -0.0070945220367300554,
+    "linear_interpolation_lower_bound_m": -0.007738147051233038,
+    "trunk_minimum_m": -0.0070945220367300554,
+    "walls_ceiling_minimum_m": 2.088268,
+    "worst_xyz_m": [
+      -0.579746,
+      -3.54247,
+      1.987475
+    ],
+    "contact_samples": 90,
+    "sample_count": 67952
+  },
+  "native_truth": {
+    "body_radius_m": 0.225,
+    "minimum_m": -0.007091475756857063,
+    "linear_interpolation_lower_bound_m": -0.009021365553886712,
+    "trunk_minimum_m": -0.007091475756857063,
+    "walls_ceiling_minimum_m": 2.088268321569126,
+    "worst_xyz_m": [
+      -0.5808434945352499,
+      -3.5417905204720475,
+      1.9874796509548749
+    ],
+    "contact_samples": 30,
+    "sample_count": 23512,
+    "source": "DataFlash SIM2.PE/PN/-PD, complete on-board recording",
+    "clock": "DataFlash TimeUS",
+    "time_range_s": [
+      25.103288,
+      83.881434
+    ],
+    "max_sample_gap_s": 0.0033320000000003347,
+    "waypoints_reached": 6
+  },
+  "path": {
+    "flown_m": 64.55407756287298,
+    "nominal_m": 57.805718150420944,
+    "path_ratio": 1.1167420737666744,
+    "midleg_reverse_m": 0.0,
+    "midleg_speed_mps": {
+      "p50": 1.7896279315666073,
+      "p90": 1.9796449108367693
+    },
+    "midleg_speed_descending_mps": {
+      "peak": 2.0364327012766714,
+      "top10_min": 1.9796455051210555,
+      "top50_min": 1.789659389897698,
+      "top90_min": 0.9221873637141207
+    },
+    "cross_track_m": {
+      "p50": 0.5254744999999996,
+      "p90": 1.2920631
+    },
+    "altitude_error_m": {
+      "p50": 0.017368999999999968,
+      "p90": 0.02522700000000011
+    },
+    "legs": [
+      {
+        "waypoint": 1,
+        "reached": true,
+        "direct_m": 1.900024,
+        "flown_m": 1.900103364603257,
+        "path_ratio": 1.0000417703161946,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      },
+      {
+        "waypoint": 2,
+        "reached": true,
+        "direct_m": 7.905694150420948,
+        "flown_m": 8.957675226516832,
+        "path_ratio": 1.1330662502343163,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": {
+          "p50": 1.8837294103710325,
+          "p90": 2.0175629258496253
+        },
+        "midleg_speed_descending_mps": {
+          "peak": 2.0364327012766714,
+          "top10_min": 2.0175664042377885,
+          "top50_min": 1.8837621243270075,
+          "top90_min": 1.1922850725267007
+        },
+        "cross_track_m": {
+          "p50": 0.2526942558097354,
+          "p90": 0.791647941460872
+        },
+        "altitude_error_m": {
+          "p50": 0.007141500000000023,
+          "p90": 0.024687499999999973
+        }
+      },
+      {
+        "waypoint": 3,
+        "reached": true,
+        "direct_m": 14.0,
+        "flown_m": 15.38341072918329,
+        "path_ratio": 1.0988150520845206,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": {
+          "p50": 1.8729231677236522,
+          "p90": 1.9958736344832948
+        },
+        "midleg_speed_descending_mps": {
+          "peak": 2.0189118606482057,
+          "top10_min": 1.9958919039249094,
+          "top50_min": 1.8729231677236522,
+          "top90_min": 1.2742783856634312
+        },
+        "cross_track_m": {
+          "p50": 0.821977,
+          "p90": 1.3977665999999997
+        },
+        "altitude_error_m": {
+          "p50": 0.011427999999999994,
+          "p90": 0.014674000000000076
+        }
+      },
+      {
+        "waypoint": 4,
+        "reached": true,
+        "direct_m": 10.0,
+        "flown_m": 10.866119103828035,
+        "path_ratio": 1.0866119103828036,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": {
+          "p50": 1.7506961122310343,
+          "p90": 1.9689121651768342
+        },
+        "midleg_speed_descending_mps": {
+          "peak": 2.0000308903226967,
+          "top10_min": 1.9689133671423942,
+          "top50_min": 1.7506981475757035,
+          "top90_min": 0.7625941876843804
+        },
+        "cross_track_m": {
+          "p50": 0.23266100000000023,
+          "p90": 0.4603626000000002
+        },
+        "altitude_error_m": {
+          "p50": 0.01779249999999999,
+          "p90": 0.02731780000000006
+        }
+      },
+      {
+        "waypoint": 5,
+        "reached": true,
+        "direct_m": 14.0,
+        "flown_m": 16.00605973676079,
+        "path_ratio": 1.1432899811971993,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": {
+          "p50": 1.4908898977577116,
+          "p90": 1.9710657782524725
+        },
+        "midleg_speed_descending_mps": {
+          "peak": 1.998409742170509,
+          "top10_min": 1.9710785179218508,
+          "top50_min": 1.4908898977577116,
+          "top90_min": 0.8052640214116114
+        },
+        "cross_track_m": {
+          "p50": 0.5992689999999996,
+          "p90": 1.3505054
+        },
+        "altitude_error_m": {
+          "p50": 0.020825000000000093,
+          "p90": 0.02539899999999995
+        }
+      },
+      {
+        "waypoint": 6,
+        "reached": true,
+        "direct_m": 10.0,
+        "flown_m": 11.440709401980778,
+        "path_ratio": 1.1440709401980778,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": {
+          "p50": 1.7989229363988266,
+          "p90": 1.9202526704080622
+        },
+        "midleg_speed_descending_mps": {
+          "peak": 2.012792813060748,
+          "top10_min": 1.9203173235684252,
+          "top50_min": 1.7990001097326258,
+          "top90_min": 1.3939426163138855
+        },
+        "cross_track_m": {
+          "p50": 0.8515184999999996,
+          "p90": 1.5347465000000005
+        },
+        "altitude_error_m": {
+          "p50": 0.02224500000000007,
+          "p90": 0.025747400000000087
+        }
+      }
+    ]
+  },
+  "horizontal_speed": {
+    "window_s": [
+      32.316235,
+      76.715135
+    ],
+    "duration_s": 44.398900000000005,
+    "distance_m": 62.27222362725323,
+    "mean_mps": 1.4025623073376419
+  },
+  "avoidance": {
+    "blocked_direct_legs": [
+      {
+        "from": 1,
+        "to": 2,
+        "minimum_trunk_clearance_m": -0.19212201057786027,
+        "xyz_m": [
+          -2.5630914826498423,
+          -1.774447949526814,
+          2.0
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -2.975,
+          -4.5,
+          2.0
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "minimum_trunk_clearance_m": -0.22045197295264685,
+        "xyz_m": [
+          7.5,
+          -2.4250000000000003,
+          2.0
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          5.025,
+          5.5,
+          2.0
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -6.5,
+          1.875,
+          2.0
+        ]
+      }
+    ]
+  },
+  "tracking": {
+    "timestamp": "setpoints.wire_tx_mono_us via phase.t_wall/t_sim_us",
+    "samples": 4440,
+    "window_s": [
+      32.2753566079,
+      76.6675765699129
+    ],
+    "xyz_m": {
+      "p50": 0.051498743885735526,
+      "p90": 0.07566289939235112
+    },
+    "horizontal_m": {
+      "p50": 0.04736748896064098,
+      "p90": 0.07282429711384868
+    },
+    "abs_vertical_m": {
+      "p50": 0.019048000000000065,
+      "p90": 0.025258530184957252
+    }
+  },
+  "run": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-radartrace-20261225-r1-01-01",
+  "world": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-radartrace-20261225-r1-01-01/world_used.yaml"
+}

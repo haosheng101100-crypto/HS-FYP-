@@ -1,0 +1,124 @@
+{
+  "tag": "radartrace-20261225-r2-batched",
+  "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-radartrace-20261225-r2-batched-01-01",
+  "launcher_exit_code": 0,
+  "monitoring_interval_s": 0.1,
+  "monitoring_cpu": 17,
+  "no_algorithm_or_parameter_change": true,
+  "lifecycle": [
+    {
+      "time_utc": "2026-12-24T17:13:24.117588+00:00",
+      "event": "launcher_started",
+      "detail": "fly",
+      "launcher_pid": 18008,
+      "tag": "radartrace-20261225-r2-batched",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T17:13:29.676087+00:00",
+      "event": "rviz_ready",
+      "detail": "18054",
+      "launcher_pid": 18008,
+      "tag": "radartrace-20261225-r2-batched",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T17:13:29.699817+00:00",
+      "event": "flight_started",
+      "detail": "18161",
+      "launcher_pid": 18008,
+      "tag": "radartrace-20261225-r2-batched",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T17:15:14.033821+00:00",
+      "event": "flight_finished",
+      "detail": "0",
+      "launcher_pid": 18008,
+      "tag": "radartrace-20261225-r2-batched",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T17:15:17.051384+00:00",
+      "event": "launcher_exit",
+      "detail": "0",
+      "launcher_pid": 18008,
+      "tag": "radartrace-20261225-r2-batched",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    }
+  ],
+  "elapsed_s": 114.36721427800012,
+  "scan_max_ms": 36.61,
+  "sensor_cpu_reported_min_khz": 798999,
+  "sensor_cpu_reported_max_khz": 4680601,
+  "max_temperature_millicelsius": 101000,
+  "min_memory_available_kb": 16156224,
+  "initial_resources": {
+    "monotonic_s": 1463.987787897,
+    "sensor_cpu_reported_khz": 3699962,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 50000,
+      "/sys/class/thermal/thermal_zone3/temp": 60050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 60000,
+      "/sys/class/thermal/thermal_zone4/temp": 60000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 1485,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 2997
+    },
+    "MemAvailable_kb": 18742952,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=40\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=39"
+  },
+  "final_resources": {
+    "monotonic_s": 1578.355328858,
+    "sensor_cpu_reported_khz": 800279,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 50000,
+      "/sys/class/thermal/thermal_zone3/temp": 60050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 60000,
+      "/sys/class/thermal/thermal_zone4/temp": 60000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 2238,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 5613
+    },
+    "MemAvailable_kb": 18699960,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=41\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=40"
+  },
+  "triggers": [],
+  "bounded_trigger_context": [],
+  "console_log": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/radartrace-20261225-r2-batched.log"
+}

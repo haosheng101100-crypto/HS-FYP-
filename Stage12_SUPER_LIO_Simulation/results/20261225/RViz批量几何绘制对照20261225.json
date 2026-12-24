@@ -1,0 +1,56 @@
+{
+  "no_flight": true,
+  "only_variable": "individual prism markers vs geometrically identical triangle mesh",
+  "runs": [
+    {
+      "tag": "staticworld-ab-1-30fps-batch0-20261225-011204",
+      "static_world_once": "1",
+      "rviz_fps": 30,
+      "batch_prisms": "0",
+      "rviz_window_present": true,
+      "samples_cpu_percent_of_one_logical_cpu": [
+        {
+          "rviz": 106.79668682502829,
+          "world": 0.0
+        },
+        {
+          "rviz": 106.79637494656626,
+          "world": 0.0
+        },
+        {
+          "rviz": 106.7966124968912,
+          "world": 0.19999365636121946
+        }
+      ],
+      "mean_cpu_percent": {
+        "rviz": 106.79655808949525,
+        "world": 0.06666455212040649
+      }
+    },
+    {
+      "tag": "staticworld-ab-1-30fps-batch1-20261225-011231",
+      "static_world_once": "1",
+      "rviz_fps": 30,
+      "batch_prisms": "1",
+      "rviz_window_present": true,
+      "samples_cpu_percent_of_one_logical_cpu": [
+        {
+          "rviz": 4.199923803302222,
+          "world": 0.1999963715858201
+        },
+        {
+          "rviz": 3.799948487138244,
+          "world": 0.1999972887967497
+        },
+        {
+          "rviz": 3.999943099209472,
+          "world": 0.0
+        }
+      ],
+      "mean_cpu_percent": {
+        "rviz": 3.999938463216646,
+        "world": 0.13333122012752327
+      }
+    }
+  ]
+}

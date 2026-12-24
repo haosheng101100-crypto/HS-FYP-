@@ -1,0 +1,52 @@
+{
+  "no_flight": true,
+  "only_variable": "static world republish vs transient-local retained map",
+  "runs": [
+    {
+      "tag": "staticworld-ab-0-20261225-010344",
+      "static_world_once": "0",
+      "rviz_window_present": true,
+      "samples_cpu_percent_of_one_logical_cpu": [
+        {
+          "rviz": 106.59841157707059,
+          "world": 3.799943377043792
+        },
+        {
+          "rviz": 106.59780677144418,
+          "world": 4.599905357867198
+        },
+        {
+          "rviz": 106.59811137993977,
+          "world": 3.999929132455526
+        }
+      ],
+      "mean_cpu_percent": {
+        "rviz": 106.59810990948485,
+        "world": 4.133259289122172
+      }
+    },
+    {
+      "tag": "staticworld-ab-1-20261225-010410",
+      "static_world_once": "1",
+      "rviz_window_present": true,
+      "samples_cpu_percent_of_one_logical_cpu": [
+        {
+          "rviz": 106.79809218024006,
+          "world": 0.19999642730382033
+        },
+        {
+          "rviz": 106.79801975111799,
+          "world": 0.0
+        },
+        {
+          "rviz": 106.59712788962685,
+          "world": 0.0
+        }
+      ],
+      "mean_cpu_percent": {
+        "rviz": 106.7310799403283,
+        "world": 0.06666547576794012
+      }
+    }
+  ]
+}

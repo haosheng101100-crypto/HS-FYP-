@@ -1,0 +1,312 @@
+{
+  "time_alignment": "source epoch minus bridge receive monotonic, local phase sim/wall mapping; millisecond-scale recording lag remains",
+  "caution": "Temporal proximity is not proof of causation; original run lacks CPU frequency/thermal/memory trace.",
+  "journal_events": [
+    {
+      "epoch_s": 1798093499.545795,
+      "message": "ACPI BIOS Error (bug): Could not resolve symbol [\\_SB.PC00.LPCB.EC0._Q37.PNOT], AE_NOT_FOUND (20251212/psargs-365)"
+    },
+    {
+      "epoch_s": 1798093508.032651,
+      "message": "ACPI BIOS Error (bug): Could not resolve symbol [\\_SB.PC00.LPCB.EC0._Q37.PNOT], AE_NOT_FOUND (20251212/psargs-365)"
+    },
+    {
+      "epoch_s": 1798118419.905173,
+      "message": "ACPI BIOS Error (bug): Failure creating named object [\\_SB.UBTC], AE_ALREADY_EXISTS (20251212/dswload2-326)"
+    },
+    {
+      "epoch_s": 1798118422.944403,
+      "message": "ACPI BIOS Error (bug): Attempt to CreateField of length zero (20251212/dsopcode-133)"
+    },
+    {
+      "epoch_s": 1798118422.944498,
+      "message": "ACPI BIOS Error (bug): Attempt to CreateField of length zero (20251212/dsopcode-133)"
+    },
+    {
+      "epoch_s": 1798118422.948404,
+      "message": "ACPI BIOS Error (bug): Attempt to CreateField of length zero (20251212/dsopcode-133)"
+    },
+    {
+      "epoch_s": 1798119109.156645,
+      "message": "ACPI BIOS Error (bug): Could not resolve symbol [\\_SB.PC00.LPCB.EC0._Q37.PNOT], AE_NOT_FOUND (20251212/psargs-365)"
+    }
+  ],
+  "runs": [
+    {
+      "tag": "final18-20261224-140738-f-forest_hex20_dense-2ms-r1",
+      "estimated_epoch_window": [
+        1798092472.7990432,
+        1798092566.99935
+      ],
+      "scan_max_ms": 37.956,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_hex20_dense-4ms-r1",
+      "estimated_epoch_window": [
+        1798092602.297965,
+        1798092674.394896
+      ],
+      "scan_max_ms": 36.234,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_hex20_dense-2ms-r2",
+      "estimated_epoch_window": [
+        1798092706.540441,
+        1798092799.637941
+      ],
+      "scan_max_ms": 42.194,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_hex20_dense-4ms-r2",
+      "estimated_epoch_window": [
+        1798092834.501297,
+        1798092908.6130419
+      ],
+      "scan_max_ms": 27.639,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_hex20_dense-2ms-r3",
+      "estimated_epoch_window": [
+        1798092941.5603888,
+        1798093032.6668417
+      ],
+      "scan_max_ms": 35.676,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_hex20_dense-4ms-r3",
+      "estimated_epoch_window": [
+        1798093066.286732,
+        1798093153.1908891
+      ],
+      "scan_max_ms": 40.96,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_rect14x10_dense-2ms-r1",
+      "estimated_epoch_window": [
+        1798093190.873641,
+        1798093273.982792
+      ],
+      "scan_max_ms": 44.35,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_rect14x10_dense-4ms-r1",
+      "estimated_epoch_window": [
+        1798093309.9763355,
+        1798093405.0888982
+      ],
+      "scan_max_ms": 34.371,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_rect14x10_dense-2ms-r2",
+      "estimated_epoch_window": [
+        1798093448.0190132,
+        1798093509.124729
+      ],
+      "scan_max_ms": 209.201,
+      "acpi_warnings_during_run": [
+        {
+          "epoch_s": 1798093499.545795,
+          "message": "ACPI BIOS Error (bug): Could not resolve symbol [\\_SB.PC00.LPCB.EC0._Q37.PNOT], AE_NOT_FOUND (20251212/psargs-365)"
+        },
+        {
+          "epoch_s": 1798093508.032651,
+          "message": "ACPI BIOS Error (bug): Could not resolve symbol [\\_SB.PC00.LPCB.EC0._Q37.PNOT], AE_NOT_FOUND (20251212/psargs-365)"
+        }
+      ],
+      "slow_scans": [
+        {
+          "scan": {
+            "t_start_us": "54700000",
+            "cast_ms": "199.954",
+            "points": "20000",
+            "reason": "ok",
+            "cast_cpu_ms": "199.691"
+          },
+          "estimated_start_epoch_s": 1798093498.222507,
+          "nearest_acpi_warning_delta_s": 1.3232879638671875
+        },
+        {
+          "scan": {
+            "t_start_us": "54800000",
+            "cast_ms": "209.201",
+            "points": "20000",
+            "reason": "ok",
+            "cast_cpu_ms": "208.798"
+          },
+          "estimated_start_epoch_s": 1798093498.322507,
+          "nearest_acpi_warning_delta_s": 1.2232880592346191
+        },
+        {
+          "scan": {
+            "t_start_us": "55000000",
+            "cast_ms": "192.548",
+            "points": "20000",
+            "reason": "ok",
+            "cast_cpu_ms": "192.326"
+          },
+          "estimated_start_epoch_s": 1798093498.5289102,
+          "nearest_acpi_warning_delta_s": 1.0168848037719727
+        },
+        {
+          "scan": {
+            "t_start_us": "55200000",
+            "cast_ms": "183.648",
+            "points": "20000",
+            "reason": "ok",
+            "cast_cpu_ms": "183.440"
+          },
+          "estimated_start_epoch_s": 1798093498.7289102,
+          "nearest_acpi_warning_delta_s": 0.8168847560882568
+        },
+        {
+          "scan": {
+            "t_start_us": "55400000",
+            "cast_ms": "193.087",
+            "points": "20000",
+            "reason": "ok",
+            "cast_cpu_ms": "192.839"
+          },
+          "estimated_start_epoch_s": 1798093498.9289103,
+          "nearest_acpi_warning_delta_s": 0.616884708404541
+        },
+        {
+          "scan": {
+            "t_start_us": "61100000",
+            "cast_ms": "127.167",
+            "points": "18966",
+            "reason": "ok",
+            "cast_cpu_ms": "127.065"
+          },
+          "estimated_start_epoch_s": 1798093504.62891,
+          "nearest_acpi_warning_delta_s": 3.403740882873535
+        }
+      ]
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_rect14x10_dense-4ms-r2",
+      "estimated_epoch_window": [
+        1798093540.3566568,
+        1798093619.366419
+      ],
+      "scan_max_ms": 33.367,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_rect14x10_dense-2ms-r3",
+      "estimated_epoch_window": [
+        1798093655.630182,
+        1798093738.7321389
+      ],
+      "scan_max_ms": 27.346,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-forest_rect14x10_dense-4ms-r3",
+      "estimated_epoch_window": [
+        1798093772.024367,
+        1798093815.1212409
+      ],
+      "scan_max_ms": 26.624,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-corridor8x100_dense-2ms-r1",
+      "estimated_epoch_window": [
+        1798093845.354767,
+        1798093951.766132
+      ],
+      "scan_max_ms": 31.733,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-corridor8x100_dense-4ms-r1",
+      "estimated_epoch_window": [
+        1798093994.05677,
+        1798094096.471865
+      ],
+      "scan_max_ms": 37.332,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-corridor8x100_dense-2ms-r2",
+      "estimated_epoch_window": [
+        1798094135.8451436,
+        1798094251.1497176
+      ],
+      "scan_max_ms": 30.241,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-corridor8x100_dense-4ms-r2",
+      "estimated_epoch_window": [
+        1798094298.738113,
+        1798094415.0463111
+      ],
+      "scan_max_ms": 36.865,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-corridor8x100_dense-2ms-r3",
+      "estimated_epoch_window": [
+        1798094459.739566,
+        1798094573.1512258
+      ],
+      "scan_max_ms": 34.029,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-140738-f-corridor8x100_dense-4ms-r3",
+      "estimated_epoch_window": [
+        1798094625.1417568,
+        1798094793.5547001
+      ],
+      "scan_max_ms": 38.988,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "final18-20261224-hostcheck-rect2-r2",
+      "estimated_epoch_window": [
+        1798094873.0471728,
+        1798094962.1566927
+      ],
+      "scan_max_ms": 39.119,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    },
+    {
+      "tag": "boundaryprobe-20261224-213747",
+      "estimated_epoch_window": [
+        1798119484.7393131,
+        1798119527.650938
+      ],
+      "scan_max_ms": 49.115,
+      "acpi_warnings_during_run": [],
+      "slow_scans": []
+    }
+  ]
+}

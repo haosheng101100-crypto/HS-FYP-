@@ -1,0 +1,54 @@
+{
+  "no_flight": true,
+  "only_variable": "RViz render frame rate 30 vs 10; static world retained in both",
+  "runs": [
+    {
+      "tag": "staticworld-ab-1-30fps-20261225-010634",
+      "static_world_once": "1",
+      "rviz_fps": 30,
+      "rviz_window_present": true,
+      "samples_cpu_percent_of_one_logical_cpu": [
+        {
+          "rviz": 106.19658076744795,
+          "world": 0.0
+        },
+        {
+          "rviz": 105.39845053737768,
+          "world": 0.0
+        },
+        {
+          "rviz": 106.3963032604439,
+          "world": 0.1999930512414359
+        }
+      ],
+      "mean_cpu_percent": {
+        "rviz": 105.99711152175651,
+        "world": 0.06666435041381197
+      }
+    },
+    {
+      "tag": "staticworld-ab-1-10fps-20261225-010700",
+      "static_world_once": "1",
+      "rviz_fps": 10,
+      "rviz_window_present": true,
+      "samples_cpu_percent_of_one_logical_cpu": [
+        {
+          "rviz": 106.19596837626013,
+          "world": 0.0
+        },
+        {
+          "rviz": 105.99809788533385,
+          "world": 0.0
+        },
+        {
+          "rviz": 106.19690907524162,
+          "world": 0.19999417904941924
+        }
+      ],
+      "mean_cpu_percent": {
+        "rviz": 106.13032511227853,
+        "world": 0.06666472634980641
+      }
+    }
+  ]
+}
