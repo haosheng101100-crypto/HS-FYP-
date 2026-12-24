@@ -1,0 +1,45 @@
+bash scripts/verify_install.sh
+== Toolchain and input data
+  PASS  ROS 2 jazzy
+  PASS  Python runtime and build dependencies
+  PASS  MID-360 pattern: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/pattern/mid360_pattern.csv
+  PASS  Calibration: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/calib/calib.json
+== ArduPilot SITL
+  PASS  Default 1.63 kg X-frame and GUIDED thrust parameters agree
+  PASS  ArduPilot commit: dbe792162d06cab66c3475fd5556bf7a120f119e
+  PASS  Upstream SITL binary: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot/build/sitl/bin/arducopter
+  PASS  Native-state SITL binary and patch signature
+== ROS workspaces and static checks
+  PASS  /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ws_super/install/super_planner/lib/super_planner/fsm_node
+  PASS  /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/lio_ws/install/super_lio/lib/super_lio/super_lio_node
+............
+----------------------------------------------------------------------
+Ran 12 tests in 11.676s
+
+OK
+===== the patches that remain in the BUILT source (10/15/17/20/22 + 9/18)
+  patch_super_replan_time_limit      APPLIED
+  patch_super_pva_tail               APPLIED
+  patch_super_general_bc             APPLIED
+  patch_super_adaptive_tail          APPLIED
+  patch_super_keep_old_goal_guide    APPLIED
+patch rc=0
+
+STATIC GATE: PASS (clear to fly)
+  PASS  Static checks
+
+READY TO FLY — next: make fly WORLD=forest_hex20_dense.yaml TAG=hex
+............
+----------------------------------------------------------------------
+Ran 12 tests in 11.649s
+
+OK
+===== the patches that remain in the BUILT source (10/15/17/20/22 + 9/18)
+  patch_super_replan_time_limit      APPLIED
+  patch_super_pva_tail               APPLIED
+  patch_super_general_bc             APPLIED
+  patch_super_adaptive_tail          APPLIED
+  patch_super_keep_old_goal_guide    APPLIED
+patch rc=0
+
+STATIC GATE: PASS (clear to fly)

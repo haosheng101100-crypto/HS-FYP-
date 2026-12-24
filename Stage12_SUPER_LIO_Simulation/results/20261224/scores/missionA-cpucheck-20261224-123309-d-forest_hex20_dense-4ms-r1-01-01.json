@@ -1,0 +1,262 @@
+{
+  "status": "fail",
+  "window_s": [
+    27.778050999999998,
+    41.011089
+  ],
+  "clearance_window_s": [
+    27.778050999999998,
+    48.721337
+  ],
+  "phase_end": "abort",
+  "land_phase_done": true,
+  "landing": {
+    "status": "completed",
+    "time_s": 48.721337,
+    "truth_time_s": 48.721337,
+    "fcu_armed": false,
+    "fcu_mode": "LAND",
+    "abs_height_change_m": 0.0,
+    "max_height_error_m": 0.15,
+    "speed_mps": 0.0,
+    "speed_limit_mps": 0.4
+  },
+  "waypoints": {
+    "reached": 1,
+    "expected": 8,
+    "radius_m": 0.5,
+    "targets_xyz_m": [
+      [
+        0.0,
+        0.0,
+        2.0
+      ],
+      [
+        10.0,
+        0.0,
+        2.0
+      ],
+      [
+        5.000000000000001,
+        8.660254037844386,
+        2.0
+      ],
+      [
+        -4.999999999999998,
+        8.660254037844387,
+        2.0
+      ],
+      [
+        -10.0,
+        1.2246467991473533e-15,
+        2.0
+      ],
+      [
+        -5.000000000000004,
+        -8.660254037844384,
+        2.0
+      ],
+      [
+        4.999999999999993,
+        -8.66025403784439,
+        2.0
+      ],
+      [
+        10.0,
+        0.0,
+        2.0
+      ]
+    ],
+    "hits": [
+      {
+        "index": 4130,
+        "time_s": 31.218341,
+        "error_m": 0.0016669565081309007
+      }
+    ]
+  },
+  "terminal": {
+    "mode": "pass",
+    "error_m": 10.000641528553704,
+    "speed_mps": 0.001782216036287408,
+    "speed_limit_mps": null,
+    "ok": false
+  },
+  "clearance": {
+    "body_radius_m": 0.225,
+    "minimum_m": 0.7558724031605233,
+    "linear_interpolation_lower_bound_m": 0.755870971211906,
+    "trunk_minimum_m": 0.7558724031605233,
+    "walls_ceiling_minimum_m": 2.033741,
+    "worst_xyz_m": [
+      0.000645,
+      -0.009586,
+      1.995193
+    ],
+    "contact_samples": 0,
+    "sample_count": 25143
+  },
+  "native_truth": {
+    "body_radius_m": 0.225,
+    "minimum_m": 0.7558728332640402,
+    "linear_interpolation_lower_bound_m": 0.7558683098282865,
+    "trunk_minimum_m": 0.7558728332640402,
+    "walls_ceiling_minimum_m": 2.0337406087320544,
+    "worst_xyz_m": [
+      0.0006423333531529064,
+      -0.00958583429947053,
+      1.9951940662514778
+    ],
+    "contact_samples": 0,
+    "sample_count": 9272,
+    "source": "DataFlash SIM2.PE/PN/-PD, complete on-board recording",
+    "clock": "DataFlash TimeUS",
+    "time_range_s": [
+      25.740533,
+      48.918758
+    ],
+    "max_sample_gap_s": 0.0033320000000003347,
+    "waypoints_reached": 1
+  },
+  "path": {
+    "flown_m": 2.4221527586608325,
+    "nominal_m": 11.900024,
+    "path_ratio": null,
+    "midleg_reverse_m": 0.0,
+    "midleg_speed_mps": null,
+    "midleg_speed_descending_mps": null,
+    "cross_track_m": null,
+    "altitude_error_m": null,
+    "legs": [
+      {
+        "waypoint": 1,
+        "reached": true,
+        "direct_m": 1.900024,
+        "flown_m": 1.8997079301761755,
+        "path_ratio": 0.9998336495624137,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      },
+      {
+        "waypoint": 2,
+        "reached": false,
+        "direct_m": 10.0,
+        "flown_m": 0.5224448284846569,
+        "path_ratio": null,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      }
+    ]
+  },
+  "horizontal_speed": {
+    "window_s": [
+      32.975971,
+      41.011089
+    ],
+    "duration_s": 8.035117999999997,
+    "distance_m": 0.028979646376862282,
+    "mean_mps": 0.003606623621067207
+  },
+  "avoidance": {
+    "blocked_direct_legs": [
+      {
+        "from": 1,
+        "to": 2,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          1.9500000000000002,
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          8.7125,
+          2.2300154147449294,
+          2.0
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          1.975000000000001,
+          8.660254037844386,
+          2.0
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -7.249999999999999,
+          4.763139720814413,
+          2.0
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -8.287500000000001,
+          -2.966137007961701,
+          2.0
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          1.624999999999993,
+          -8.660254037844389,
+          2.0
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          6.471321695760594,
+          -6.111850106508635,
+          2.0
+        ]
+      }
+    ]
+  },
+  "tracking": {
+    "timestamp": "setpoints.t_sim_us (latest LIO sample)",
+    "samples": 804,
+    "window_s": [
+      32.917660999999995,
+      40.964441
+    ],
+    "xyz_m": {
+      "p50": 0.009980144803641464,
+      "p90": 0.014910139228387444
+    },
+    "horizontal_m": {
+      "p50": 0.002208618342744189,
+      "p90": 0.0055516124684635544
+    },
+    "abs_vertical_m": {
+      "p50": 0.009644500000000056,
+      "p90": 0.014688800000000057
+    }
+  },
+  "run": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r1-01-01",
+  "world": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r1-01-01/world_used.yaml"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "tag": "cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r2",
+    "profile": "balanced",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contacts": 41,
+    "minimum_m": -0.029891528520362726,
+    "timeouts": 141,
+    "timeout_mean_s": 0.15790832296330878,
+    "minco_rejections": 9,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r2-01-01"
+  },
+  {
+    "tag": "cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r3",
+    "profile": "balanced",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contacts": 662,
+    "minimum_m": -0.21488725060746444,
+    "timeouts": 148,
+    "timeout_mean_s": 0.17672532635766106,
+    "minco_rejections": 29,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r3-01-01"
+  },
+  {
+    "tag": "cpucheck-20261224-123309-d-corridor8x100_dense-4ms-r5",
+    "profile": "balanced",
+    "status": "fail",
+    "reached": 2,
+    "expected": 3,
+    "contacts": 0,
+    "minimum_m": 0.029010746128889126,
+    "timeouts": 625,
+    "timeout_mean_s": 0.19839527778625488,
+    "minco_rejections": 39,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-cpucheck-20261224-123309-d-corridor8x100_dense-4ms-r5-01-01"
+  },
+  {
+    "tag": "powercheck-20261224-1",
+    "profile": "performance",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contacts": 28,
+    "minimum_m": -0.009961200946987159,
+    "timeouts": 0,
+    "timeout_mean_s": null,
+    "minco_rejections": 6,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-powercheck-20261224-1-01-01"
+  },
+  {
+    "tag": "powercheck-20261224-2",
+    "profile": "performance",
+    "status": "pass",
+    "reached": 8,
+    "expected": 8,
+    "contacts": 0,
+    "minimum_m": 0.03421449621082337,
+    "timeouts": 8,
+    "timeout_mean_s": 0.15027913451194763,
+    "minco_rejections": 2,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-powercheck-20261224-2-01-01"
+  },
+  {
+    "tag": "powercheck-20261224-line",
+    "profile": "performance",
+    "status": "fail",
+    "reached": 3,
+    "expected": 3,
+    "contacts": 26,
+    "minimum_m": -0.030821403126056635,
+    "timeouts": 67,
+    "timeout_mean_s": 0.14594679092293356,
+    "minco_rejections": 20,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-powercheck-20261224-line-01-01"
+  }
+]

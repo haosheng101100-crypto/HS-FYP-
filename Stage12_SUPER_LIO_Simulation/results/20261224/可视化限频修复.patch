@@ -1,0 +1,63 @@
+diff --git a/scripts/viz_bridge.py b/scripts/viz_bridge.py
+index 668aab3..b6da8df 100644
+--- a/scripts/viz_bridge.py
++++ b/scripts/viz_bridge.py
+@@ -57,7 +57,11 @@ def main() -> int:
+     ap.add_argument("--fcu-topic", default="/fcu/odom")
+     ap.add_argument("--cmd-topic", default="/plan/cmd")
+     ap.add_argument("--max-points", type=int, default=8000, help="points kept per path")
++    ap.add_argument("--publish-hz", type=float, default=10.0,
++                    help="full-path display rate; 0 keeps legacy per-message publication")
+     args = ap.parse_args()
++    if not math.isfinite(args.publish_hz) or args.publish_hz < 0:
++        ap.error("--publish-hz must be finite and nonnegative")
+ 
+     import rclpy
+     from geometry_msgs.msg import PoseStamped
+@@ -75,6 +79,7 @@ def main() -> int:
+                          durability=DurabilityPolicy.TRANSIENT_LOCAL)
+ 
+     paths = {}
++    dirty = set()
+ 
+     def path_for(name):
+         if name not in paths:
+@@ -90,6 +95,20 @@ def main() -> int:
+ 
+     pubs = {n: pub_for(n) for n in ("truth_path", "lio_path", "fcu_path", "plan_path", "plan_pose")}
+ 
++    def updated(name):
++        if args.publish_hz == 0:
++            pubs[name].publish(paths[name])
++        else:
++            dirty.add(name)
++
++    def publish_paths():
++        for name in tuple(dirty):
++            pubs[name].publish(paths[name])
++        dirty.clear()
++
++    if args.publish_hz > 0:
++        node.create_timer(1.0 / args.publish_hz, publish_paths)
++
+     def on_odom(name):
+         def _cb(msg: Odometry):
+             p = path_for(name)
+@@ -102,7 +121,7 @@ def main() -> int:
+             if len(p.poses) > args.max_points:
+                 del p.poses[: len(p.poses) - args.max_points]
+             p.header.stamp = msg.header.stamp
+-            pubs[name].publish(p)
++            updated(name)
+         return _cb
+ 
+     def on_cmd(msg: PositionCommand):
+@@ -121,7 +140,7 @@ def main() -> int:
+         if len(p.poses) > args.max_points:
+             del p.poses[: len(p.poses) - args.max_points]
+         p.header.stamp = msg.header.stamp
+-        pubs["plan_path"].publish(p)
++        updated("plan_path")
+ 
+     node.create_subscription(Odometry, args.truth_topic, on_odom("truth_path"), best_effort)
+     node.create_subscription(Odometry, args.lio_topic, on_odom("lio_path"), best_effort)

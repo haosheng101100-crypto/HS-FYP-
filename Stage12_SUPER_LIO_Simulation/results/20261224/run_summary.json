@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "missionA-cpucheck-20261224-123309-d-corridor8x100_dense-4ms-r5-01-01",
+    "status": "fail",
+    "reached": 2,
+    "expected": 3,
+    "contact_samples": 0,
+    "minimum_m": 0.029010746128889126,
+    "replan_timeouts": 625,
+    "landed": true
+  },
+  {
+    "tag": "missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r1-01-01",
+    "status": "fail",
+    "reached": 1,
+    "expected": 8,
+    "contact_samples": 0,
+    "minimum_m": 0.7558728332640402,
+    "replan_timeouts": 20,
+    "landed": true
+  },
+  {
+    "tag": "missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r2-01-01",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contact_samples": 41,
+    "minimum_m": -0.029891528520362726,
+    "replan_timeouts": 141,
+    "landed": true
+  },
+  {
+    "tag": "missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r3-01-01",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contact_samples": 662,
+    "minimum_m": -0.21488725060746444,
+    "replan_timeouts": 148,
+    "landed": true
+  },
+  {
+    "tag": "missionA-cpucheck-20261224-123309-d-forest_hex20_dense-4ms-r4-01-01",
+    "status": "fail",
+    "reached": 1,
+    "expected": 8,
+    "contact_samples": 0,
+    "minimum_m": 0.7580568729082116,
+    "replan_timeouts": 33,
+    "landed": true
+  },
+  {
+    "tag": "missionA-powercheck-20261224-1-01-01",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contact_samples": 28,
+    "minimum_m": -0.009961200946987159,
+    "replan_timeouts": 0,
+    "landed": true
+  },
+  {
+    "tag": "missionA-powercheck-20261224-2-01-01",
+    "status": "pass",
+    "reached": 8,
+    "expected": 8,
+    "contact_samples": 0,
+    "minimum_m": 0.03421449621082337,
+    "replan_timeouts": 8,
+    "landed": true
+  },
+  {
+    "tag": "missionA-powercheck-20261224-line-01-01",
+    "status": "fail",
+    "reached": 3,
+    "expected": 3,
+    "contact_samples": 26,
+    "minimum_m": -0.030821403126056635,
+    "replan_timeouts": 67,
+    "landed": true
+  },
+  {
+    "tag": "missionA-vizfix-20261224-1-01-01",
+    "status": "fail",
+    "reached": 8,
+    "expected": 8,
+    "contact_samples": 168,
+    "minimum_m": -0.02052491200737358,
+    "replan_timeouts": 1,
+    "landed": true
+  }
+]

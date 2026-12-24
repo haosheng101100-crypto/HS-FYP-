@@ -1,0 +1,21 @@
+{
+  "old_run": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-stage12-20261223-213152-f-corridor8x100_dense-4ms-r1-01-01",
+  "source": "local logs and pinned ArduPilot source; historical command outputs and user journal",
+  "findings": {
+    "sitl_last_line": "Exitting",
+    "lio_stop_line": "[INFO] [1798034973.106143733] [rclcpp]: signal_handler(SIGINT/SIGTERM)",
+    "sitl_exit_mechanism": "HAL_SITL_Class.cpp: SIGTERM sets Scheduler::_should_exit; main loop prints Exitting and exits 0",
+    "stopped_together": "SITL, LIO and planner around 2026-12-23 22:09:33 +08:00",
+    "window_destroy_event": "user journal: gnome-shell window destruction at 2026-12-23 22:09:32 +08:00; window identity unrecorded",
+    "specific_sender": "not recorded; RViz-close cancellation fits timing but not proven",
+    "new_corridor_eof_count": 0
+  },
+  "hashes": {
+    "sitl.log": "05677c7a0eddd6cf82dfaf6dfbfd833ebf70e9f4898c1c0c85691de6cf350cc7",
+    "lio.log": "6d7fbfea87fe356d422807b94e4af9df0d8a8e449c75f6f28c7b6a72e0983a74",
+    "traj.log": "0548747b4d0a3919b9c013dfd5f0ffe81cc0f9f33c6539b8646ccc2670e4bfe7",
+    "fcu_client.log": "000ce4a3aaff084c522caefb5795c36ea586fee16e64dd2dab7974f7b163e4c7",
+    "phase.csv": "ed4559d0efed671d51e4de24747bcebfc9959bd0beaba1c8f78dd9effe89da6f",
+    "manifest.json": "c2538e23396c04602d6f251361ebd695d68d9448464e932038cecce67add5ec7"
+  }
+}

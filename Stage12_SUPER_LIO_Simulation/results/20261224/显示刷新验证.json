@@ -1,0 +1,18 @@
+{
+  "/plan/cmd": {
+    "messages": 259,
+    "hz": 25.98799675008349
+  },
+  "/viz/lio_path": {
+    "messages": 76,
+    "hz": 9.944232153407402
+  },
+  "/viz/truth_path": {
+    "messages": 75,
+    "hz": 9.929436052099673
+  },
+  "/viz/plan_path": {
+    "messages": 75,
+    "hz": 9.983311848694173
+  }
+}
