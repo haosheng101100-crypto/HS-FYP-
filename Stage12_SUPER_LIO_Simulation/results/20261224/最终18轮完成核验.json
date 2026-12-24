@@ -1,0 +1,13 @@
+{
+  "matrix_positions": 18,
+  "total_actual_runs": 19,
+  "original18_pass": 7,
+  "original18_fail": 11,
+  "all_attempts_pass": 7,
+  "all_attempts_fail": 12,
+  "host_invalid_original_attempts": 1,
+  "host_validity_rechecks": 1,
+  "effective_matrix_pass": 7,
+  "effective_matrix_fail": 11,
+  "unscored": 0
+}

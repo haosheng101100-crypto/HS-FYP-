@@ -1,0 +1,232 @@
+{
+  "status": "fail",
+  "window_s": [
+    27.01419,
+    40.214741
+  ],
+  "clearance_window_s": [
+    27.01419,
+    47.524316
+  ],
+  "phase_end": "abort",
+  "land_phase_done": true,
+  "landing": {
+    "status": "completed",
+    "time_s": 47.524316,
+    "truth_time_s": 47.524316,
+    "fcu_armed": false,
+    "fcu_mode": "LAND",
+    "abs_height_change_m": 0.0,
+    "max_height_error_m": 0.15,
+    "speed_mps": 0.0,
+    "speed_limit_mps": 0.4
+  },
+  "waypoints": {
+    "reached": 1,
+    "expected": 6,
+    "radius_m": 0.5,
+    "targets_xyz_m": [
+      [
+        0.0,
+        0.0,
+        2.0
+      ],
+      [
+        -6.5,
+        -4.5,
+        2.0
+      ],
+      [
+        7.5,
+        -4.5,
+        2.0
+      ],
+      [
+        7.5,
+        5.5,
+        2.0
+      ],
+      [
+        -6.5,
+        5.5,
+        2.0
+      ],
+      [
+        -6.5,
+        -4.5,
+        2.0
+      ]
+    ],
+    "hits": [
+      {
+        "index": 4133,
+        "time_s": 30.456978999999997,
+        "error_m": 0.0005314000376365035
+      }
+    ]
+  },
+  "terminal": {
+    "mode": "pass",
+    "error_m": 7.9009576857510755,
+    "speed_mps": 0.005139262690308796,
+    "speed_limit_mps": null,
+    "ok": false
+  },
+  "clearance": {
+    "body_radius_m": 0.225,
+    "minimum_m": 1.0605143630702785,
+    "linear_interpolation_lower_bound_m": 1.0602973567975624,
+    "trunk_minimum_m": 1.0605143630702785,
+    "walls_ceiling_minimum_m": 2.051796,
+    "worst_xyz_m": [
+      0.002074,
+      -0.009855,
+      1.17894
+    ],
+    "contact_samples": 0,
+    "sample_count": 24623
+  },
+  "native_truth": {
+    "body_radius_m": 0.225,
+    "minimum_m": 1.0605146701412338,
+    "linear_interpolation_lower_bound_m": 1.0598634799939635,
+    "trunk_minimum_m": 1.0605146701412338,
+    "walls_ceiling_minimum_m": 2.0517959550358227,
+    "worst_xyz_m": [
+      0.0020712280625597383,
+      -0.009856476381838637,
+      1.17937427638961
+    ],
+    "contact_samples": 0,
+    "sample_count": 9068,
+    "source": "DataFlash SIM2.PE/PN/-PD, complete on-board recording",
+    "clock": "DataFlash TimeUS",
+    "time_range_s": [
+      24.983335999999998,
+      47.650932
+    ],
+    "max_sample_gap_s": 0.0033320000000003347,
+    "waypoints_reached": 1
+  },
+  "path": {
+    "flown_m": 2.395849698148008,
+    "nominal_m": 9.805718150420947,
+    "path_ratio": null,
+    "midleg_reverse_m": 0.0,
+    "midleg_speed_mps": null,
+    "midleg_speed_descending_mps": null,
+    "cross_track_m": null,
+    "altitude_error_m": null,
+    "legs": [
+      {
+        "waypoint": 1,
+        "reached": true,
+        "direct_m": 1.900024,
+        "flown_m": 1.9002503905988062,
+        "path_ratio": 1.0001191514416692,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      },
+      {
+        "waypoint": 2,
+        "reached": false,
+        "direct_m": 7.905694150420948,
+        "flown_m": 0.49559930754920184,
+        "path_ratio": null,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      }
+    ]
+  },
+  "horizontal_speed": {
+    "window_s": [
+      32.190452,
+      40.214741
+    ],
+    "duration_s": 8.024288999999996,
+    "distance_m": 0.033395871206221395,
+    "mean_mps": 0.0041618480099883505
+  },
+  "avoidance": {
+    "blocked_direct_legs": [
+      {
+        "from": 1,
+        "to": 2,
+        "minimum_trunk_clearance_m": -0.19212201057786027,
+        "xyz_m": [
+          -2.5630914826498423,
+          -1.774447949526814,
+          2.0
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -2.975,
+          -4.5,
+          2.0
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "minimum_trunk_clearance_m": -0.22045197295264685,
+        "xyz_m": [
+          7.5,
+          -2.4250000000000003,
+          2.0
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          5.025,
+          5.5,
+          2.0
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -6.5,
+          1.875,
+          2.0
+        ]
+      }
+    ]
+  },
+  "tracking": {
+    "timestamp": "setpoints.t_sim_us (latest LIO sample)",
+    "samples": 803,
+    "window_s": [
+      32.167128,
+      40.18392
+    ],
+    "xyz_m": {
+      "p50": 0.011350775920614216,
+      "p90": 0.01648024025029124
+    },
+    "horizontal_m": {
+      "p50": 0.004847169277011068,
+      "p90": 0.007734663867711491
+    },
+    "abs_vertical_m": {
+      "p50": 0.010238999999999887,
+      "p90": 0.01581740000000007
+    }
+  },
+  "run": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-final18-20261224-140738-f-forest_rect14x10_dense-4ms-r3-01-01",
+  "world": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-final18-20261224-140738-f-forest_rect14x10_dense-4ms-r3-01-01/world_used.yaml"
+}

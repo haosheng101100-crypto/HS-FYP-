@@ -1,0 +1,124 @@
+{
+  "tag": "boundaryprobe-20261224-213747",
+  "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-boundaryprobe-20261224-213747-01-01",
+  "launcher_exit_code": 2,
+  "monitoring_interval_s": 0.1,
+  "monitoring_cpu": 17,
+  "no_algorithm_or_parameter_change": true,
+  "lifecycle": [
+    {
+      "time_utc": "2026-12-24T13:37:48.499036+00:00",
+      "event": "launcher_started",
+      "detail": "fly",
+      "launcher_pid": 12660,
+      "tag": "boundaryprobe-20261224-213747",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T13:37:54.287875+00:00",
+      "event": "rviz_ready",
+      "detail": "12703",
+      "launcher_pid": 12660,
+      "tag": "boundaryprobe-20261224-213747",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T13:37:54.323382+00:00",
+      "event": "flight_started",
+      "detail": "13012",
+      "launcher_pid": 12660,
+      "tag": "boundaryprobe-20261224-213747",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T13:39:01.663582+00:00",
+      "event": "flight_finished",
+      "detail": "2",
+      "launcher_pid": 12660,
+      "tag": "boundaryprobe-20261224-213747",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-24T13:39:04.699667+00:00",
+      "event": "launcher_exit",
+      "detail": "2",
+      "launcher_pid": 12660,
+      "tag": "boundaryprobe-20261224-213747",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "power_profile": "performance"
+    }
+  ],
+  "elapsed_s": 78.44404560000021,
+  "scan_max_ms": 49.115,
+  "sensor_cpu_reported_min_khz": 798874,
+  "sensor_cpu_reported_max_khz": 3376281,
+  "max_temperature_millicelsius": 82050,
+  "min_memory_available_kb": 16347880,
+  "initial_resources": {
+    "monotonic_s": 1048.423748265,
+    "sensor_cpu_reported_khz": 2107708,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 51000,
+      "/sys/class/thermal/thermal_zone3/temp": 66050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 66000,
+      "/sys/class/thermal/thermal_zone4/temp": 66000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 0,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 0
+    },
+    "MemAvailable_kb": 18798528,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=24\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=23"
+  },
+  "final_resources": {
+    "monotonic_s": 1126.868085512,
+    "sensor_cpu_reported_khz": 800204,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 50000,
+      "/sys/class/thermal/thermal_zone3/temp": 70050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 69000,
+      "/sys/class/thermal/thermal_zone4/temp": 69000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 0,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 0
+    },
+    "MemAvailable_kb": 18825780,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=25\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=24"
+  },
+  "triggers": [],
+  "bounded_trigger_context": [],
+  "console_log": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/boundaryprobe-20261224-213747.log",
+  "score_summary": {
+    "status": "fail",
+    "land_phase_done": true,
+    "phase_end": "abort",
+    "reached": 1,
+    "expected": 6,
+    "contact_samples": 0,
+    "min_clearance_m": 1.064034445182354
+  },
+  "planner_log_summary": {
+    "timeout_count": 67,
+    "unknown_blocks": 9,
+    "constraint_violations": 0,
+    "unverified_brakes": 0
+  }
+}

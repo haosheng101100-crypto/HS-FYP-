@@ -1,0 +1,335 @@
+{
+  "scope": "lightweight result archive; no binaries, raw trajectories, bags, full scans or build caches",
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/README.md",
+      "bytes": 7795,
+      "sha256": "1b2f92989ad8f09b48a291b05667f4f85bc6f92f5e047abb8f4fdd1451ddd23a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/README.md",
+      "bytes": 3113,
+      "sha256": "b3dc21e59186f84d59c916f25be5d609fa2319620b002ea08c1511b8b11cc474"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/HANDOFF.md",
+      "bytes": 2388,
+      "sha256": "39b86c0a59e80aabb2d4dba1324dcb08da959743cc6261012c03fe0ad39ee203"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/README.md",
+      "bytes": 2708,
+      "sha256": "9480541a3373fe18aba11bfac37f85dccc81817a3a65897b1d5c93b736c72092"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/最终18轮正式实验总结.md",
+      "bytes": 3553,
+      "sha256": "a5267ffc3f080a34fe173bcaa95bf675535b087d559e4854c4d26d7c65080988"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/最终18轮结果.csv",
+      "bytes": 7799,
+      "sha256": "6d8de077aa693ac05304eef2fba81e21dcbad411986a7671f50c8e4107703386"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/最终批次全部尝试.csv",
+      "bytes": 8159,
+      "sha256": "8b303d6de294fa0f2012b01839472bfcf696589f26df22a49bb93e8bcdce558e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/最终18轮核对.json",
+      "bytes": 8846,
+      "sha256": "ad2ee98c7c4ba0c3a25edce18a57b03d6abb424b5f044d5f3c8ee79d33a03a67"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/最终18轮完成核验.json",
+      "bytes": 306,
+      "sha256": "b23e17dd9e91f2a8e8c0e88a5f3c3f4bc101006ac6e0ae36d1d1c13a0f3d9fc0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/主机异常补跑记录.json",
+      "bytes": 1238,
+      "sha256": "533d52e58fa04a7c001dc8c24fd62022114770b981c08284692609ba0c72c5a3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/主机异常补跑评分.json",
+      "bytes": 9651,
+      "sha256": "19b33968d47a5513b7bcd48ada75cba9f3ae72b812c35008301f8d2bb971f3cf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/高失败率原因核查.md",
+      "bytes": 7367,
+      "sha256": "de5961051b5a57c77ac13f70ffa6762be3ff46ebc5c0c7ad22d7d5d705fde7df"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/最终批次失败分层分析.json",
+      "bytes": 22087,
+      "sha256": "30188dc3a281433328ba8af81b4738a981d5a990cc3310d7342621747e0f16dd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/部署问题与算法问题处理结论.md",
+      "bytes": 7307,
+      "sha256": "930df79456201a8c425cfa5ec17ac73a32f83b7c60883654b39eccb95443f6a2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/部署与算法责任边界核验.json",
+      "bytes": 23992,
+      "sha256": "b8138c938500e4fd7a915d12f0cf06574a396c18cf19b9e314085c2ea9767268"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/雷达异常帧离线计算复验.json",
+      "bytes": 3171,
+      "sha256": "8ee1e5beaf2765e3ae5978aca0fc49c84d0d1369e3026ab95d5121906c6505d9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/可视化部署诊断复验.json",
+      "bytes": 4418,
+      "sha256": "7e540212e646039bec94cb0db0b60047f0610c24f1a3679d5cfbea25d52150bb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/第十二阶段接续记录.md",
+      "bytes": 19190,
+      "sha256": "5809f7694d8237cb28b15dbc586bc8c6a4ed30f977b5e05011a6302f402daf5a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-2ms-r1/score.json",
+      "bytes": 12140,
+      "sha256": "eb83aa02c495a5a37bbbaefe3281e1b4a485a477e5969acccc2fe7930d570a4c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-2ms-r1/manifest.json",
+      "bytes": 5454,
+      "sha256": "6538aa1733ade7980ea8599ed0680f07c9cbccdecf1836b343c0a1428f099bc3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-4ms-r1/score.json",
+      "bytes": 6636,
+      "sha256": "50b4422e3de024a76f46ca47b528b2f88e9c8ac2321457a2bfa9749799bc4f3e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-4ms-r1/manifest.json",
+      "bytes": 5468,
+      "sha256": "bc8be190d937b47a8132adf9f46e3dfec8d530ae6862e5e5603b0b7aa8b4ff7e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-2ms-r2/score.json",
+      "bytes": 12082,
+      "sha256": "bb58f5f68fa6c48f57c9b74b879823753fd09d9cda0ced1b9d9853847d3e8eeb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-2ms-r2/manifest.json",
+      "bytes": 5454,
+      "sha256": "19b9f0bd2e235ec85df0ecaff54068f3e53dffdc197dd9feeb62e024b43a17b1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-4ms-r2/score.json",
+      "bytes": 6629,
+      "sha256": "62666cca63a5b8648172633afa7da96920e771eec79e626d0b38d865c99383b2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-4ms-r2/manifest.json",
+      "bytes": 5468,
+      "sha256": "3d4cd14e79d6db79636f15e65ad65c4ba745a6cfa488e73867a68dc4e7f78002"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-2ms-r3/score.json",
+      "bytes": 12098,
+      "sha256": "329ba84cf36df0a031dec5995662cd45dab6dfe8936140177d0f6117f22a4baf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-2ms-r3/manifest.json",
+      "bytes": 5454,
+      "sha256": "3dec9014eb3b4b801fba23bdceb9355915f01bf09e6b0c3091128919372038a3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-4ms-r3/score.json",
+      "bytes": 12100,
+      "sha256": "d41a0b8db6c03f37f24c3c1445f627ce623f939abb1b782522d63110df1ddb4e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_hex20_dense-4ms-r3/manifest.json",
+      "bytes": 5468,
+      "sha256": "e3a7b2ad67e0cf7ec4f03942b7546c0f87e0e8b4141ee1655a5fbd964415a4c4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-2ms-r1/score.json",
+      "bytes": 9626,
+      "sha256": "280a90cc816c744cad19838e5df9e0d49c467795b572f463fd89023a682cf096"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-2ms-r1/manifest.json",
+      "bytes": 5470,
+      "sha256": "ef11ad1fe8e60723a4b66b11fc28c8b0fd2d72defcb7ae5ed43a23b3465070e3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-4ms-r1/score.json",
+      "bytes": 8665,
+      "sha256": "299cdf7c91a2987c56a206b09f54d8a877a9db52a1af379585e7b0899d455674"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-4ms-r1/manifest.json",
+      "bytes": 5484,
+      "sha256": "4abacab4aeae08d1d782bd485a006eadb6494ba89d491343722132997e685ad8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-2ms-r2/score.json",
+      "bytes": 7693,
+      "sha256": "219b66e2d4ce212ca2fa1ed93ef2f1ef218c5d3c63c14f0c2f68a36d990c1ac7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-2ms-r2/manifest.json",
+      "bytes": 5470,
+      "sha256": "b7be676b006c785c678a01ce7619e285335ba7fa2620e039610a6b83858e06e7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-4ms-r2/score.json",
+      "bytes": 9671,
+      "sha256": "e736d22d760ac081fcddb2b034518c9185f58fc18c4aa6492e7aff62ff23d5dc"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-4ms-r2/manifest.json",
+      "bytes": 5484,
+      "sha256": "11715d4f50b106692982452bed2f7cf12c6e81a6d1efd4ee3d1bc693b5645ce6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-2ms-r3/score.json",
+      "bytes": 9587,
+      "sha256": "9b136c48c28811c8d0f313cdc2bc86d026a7f9ef302f832cea43c870c9adec45"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-2ms-r3/manifest.json",
+      "bytes": 5470,
+      "sha256": "dd35a7240d19278747f8c0c28bdb9e25f22c7c77b063de880e6f837e3d6f9784"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-4ms-r3/score.json",
+      "bytes": 5201,
+      "sha256": "ea487b2c9e5e68e55f463cbad753c99c63e8eab545ab12348356a38c9d64d152"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-forest_rect14x10_dense-4ms-r3/manifest.json",
+      "bytes": 5484,
+      "sha256": "32c79014655980b99f873983038af5f3d5c91a9b246a1350b22b158fe7b6078d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-2ms-r1/score.json",
+      "bytes": 6078,
+      "sha256": "b5571ea9a768910a92f00548e20109f8fecc0c36270d74c41fbe14b2d3e0031b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-2ms-r1/manifest.json",
+      "bytes": 5458,
+      "sha256": "7d19070942ce90885040b8136fb6b46c57df0639246801c73cf4e60a6a106356"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-4ms-r1/score.json",
+      "bytes": 6035,
+      "sha256": "7330fdcf4eafdf710a0e4279cee1ad556569974651b84a19a6b576a019400de8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-4ms-r1/manifest.json",
+      "bytes": 5472,
+      "sha256": "e90abd1d3a3bf156e5fc893ff050e69abb78ca660b55bf5e26c9aeaf044c58e0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-2ms-r2/score.json",
+      "bytes": 5998,
+      "sha256": "df31aa573925460087d0e451dac52735d6635f59f37aa67bcd48955bc95bbda4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-2ms-r2/manifest.json",
+      "bytes": 5458,
+      "sha256": "2a00e9236ea9278995f1cce2ce707130674207c9c573ac73f9ebfeb15935780b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-4ms-r2/score.json",
+      "bytes": 6044,
+      "sha256": "bd02b4403f1d9965e3da3286e5f1053e1143038e64041cb689a85b765883ce2f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-4ms-r2/manifest.json",
+      "bytes": 5472,
+      "sha256": "fdc23d43438f2b74b09a9351a801f815549f002c023931b7672554b413f88d82"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-2ms-r3/score.json",
+      "bytes": 6066,
+      "sha256": "0f2bdc917e417c20db274ce36a79dfc55df39b5216787e496761b8c7e51f34eb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-2ms-r3/manifest.json",
+      "bytes": 5458,
+      "sha256": "540d30832fde4029cbf1818abaf6ef9f01194393d09596fa03435722a0446279"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-4ms-r3/score.json",
+      "bytes": 5866,
+      "sha256": "5e17769bab2e64df19babbe86a880024639a59facb77e866389bcb9f4f2c822f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-140738-f-corridor8x100_dense-4ms-r3/manifest.json",
+      "bytes": 5472,
+      "sha256": "83b45efcbfadac6187652f8a7fa7024be3398bfc67c6c5395949690a7e5aaa85"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-hostcheck-rect2-r2/score.json",
+      "bytes": 9651,
+      "sha256": "19b33968d47a5513b7bcd48ada75cba9f3ae72b812c35008301f8d2bb971f3cf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/final18-20261224-hostcheck-rect2-r2/manifest.json",
+      "bytes": 5430,
+      "sha256": "87e22090417ab0418e57a7b02a1d919a65d7cda64b125cac8cd5f16f1510e107"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/boundaryprobe-20261224-213747/score.json",
+      "bytes": 5156,
+      "sha256": "9ca04eabb02a86e46c9478868f83448694b33d0a1504b03a260babb652a5690e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/boundaryprobe-20261224-213747/manifest.json",
+      "bytes": 5418,
+      "sha256": "6aee775262f98aa0adf14d184fd887cf6148405d32df9538dc66f82ab4081023"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20_summary.json",
+      "bytes": 14966,
+      "sha256": "c387c902209f4e256bf876258ae2b37228859738b6cee4c3882d7091f7406bbe"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/latest20/key_failure_evidence.md",
+      "bytes": 3954,
+      "sha256": "c432c7ad6265582ac51b1bf921c8f78836e72a9d75e25cee2b4f43b65b6bf93b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/final18-20261224/run_final18.py",
+      "bytes": 2624,
+      "sha256": "26d6b76250680ebe4b47054aa2b5484d3d86953a9183ac506a5aba88bdd81801"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/final18-20261224/analyze_final_failures.py",
+      "bytes": 2938,
+      "sha256": "3b434c8990fb5f78d66b2b72cf621d8ab644063e82487b2f47e3532e2a135c9f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/final18-20261224/audit_deployment_boundary.py",
+      "bytes": 6187,
+      "sha256": "873d12793d5039912dd6cfff7fe33a20acb7690f6165188a364fea2ea76c9420"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/final18-20261224/recheck_sensor_cost.py",
+      "bytes": 2449,
+      "sha256": "09890692b44d0961fbfa24d856343315fd8fddcf966d6b82654a6e44bbad2e42"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/final18-20261224/run_boundary_probe.py",
+      "bytes": 5125,
+      "sha256": "d9727ef77d6bf9eca7c7b0f9b9ce392113fa1c4b1c01e8fcbdc7ce304ecf4664"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/final18-20261224/README.md",
+      "bytes": 1028,
+      "sha256": "69534e5f527712019a27c4a5ef23d2bccaddb4a993fc8b5e8cfe596d25042bcb"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "tag": "final18-20261224-140738-f-forest_hex20_dense-2ms-r1",
+    "health": "health: lio=17609 setpoints=5709 super_ref=6400 waypoints=8 rtf=1.0014 flight_rtf=1.0000 lidar[cast_p50_ms=18.534 cast_max_ms=37.956 skipped=0 coverage=622/622 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "eb83aa02c495a5a37bbbaefe3281e1b4a485a477e5969acccc2fe7930d570a4c"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_hex20_dense-4ms-r1",
+    "health": "health: lio=12952 setpoints=3756 super_ref=4350 waypoints=1 rtf=1.0019 flight_rtf=1.0001 lidar[cast_p50_ms=17.207 cast_max_ms=27.743 skipped=0 coverage=427/427 ticks]",
+    "launcher_failures": [
+      "NO: run-mission exited 1",
+      "NO: the supervisor aborted",
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "50b4422e3de024a76f46ca47b528b2f88e9c8ac2321457a2bfa9749799bc4f3e"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_hex20_dense-2ms-r2",
+    "health": "health: lio=16999 setpoints=5766 super_ref=5849 waypoints=8 rtf=1.0014 flight_rtf=1.0000 lidar[cast_p50_ms=19.612 cast_max_ms=42.194 skipped=0 coverage=628/628 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "bb58f5f68fa6c48f57c9b74b879823753fd09d9cda0ced1b9d9853847d3e8eeb"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_hex20_dense-4ms-r2",
+    "health": "health: lio=13554 setpoints=3758 super_ref=4308 waypoints=1 rtf=1.0018 flight_rtf=0.9998 lidar[cast_p50_ms=18.105 cast_max_ms=27.639 skipped=0 coverage=427/427 ticks]",
+    "launcher_failures": [
+      "NO: run-mission exited 1",
+      "NO: the supervisor aborted",
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "62666cca63a5b8648172633afa7da96920e771eec79e626d0b38d865c99383b2"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_hex20_dense-2ms-r3",
+    "health": "health: lio=17014 setpoints=5456 super_ref=6004 waypoints=8 rtf=1.0014 flight_rtf=0.9999 lidar[cast_p50_ms=19.103 cast_max_ms=27.530 skipped=0 coverage=597/597 ticks]",
+    "launcher_failures": [
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "329ba84cf36df0a031dec5995662cd45dab6dfe8936140177d0f6117f22a4baf"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_hex20_dense-4ms-r3",
+    "health": "health: lio=16223 setpoints=5014 super_ref=5062 waypoints=8 rtf=1.0015 flight_rtf=0.9999 lidar[cast_p50_ms=19.399 cast_max_ms=40.960 skipped=0 coverage=554/554 ticks]",
+    "launcher_failures": [
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "d41a0b8db6c03f37f24c3c1445f627ce623f939abb1b782522d63110df1ddb4e"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_rect14x10_dense-2ms-r1",
+    "health": "health: lio=15422 setpoints=4546 super_ref=4606 waypoints=6 rtf=1.0016 flight_rtf=0.9998 lidar[cast_p50_ms=20.110 cast_max_ms=44.350 skipped=0 coverage=506/506 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "280a90cc816c744cad19838e5df9e0d49c467795b572f463fd89023a682cf096"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_rect14x10_dense-4ms-r1",
+    "health": "health: lio=17608 setpoints=5877 super_ref=6425 waypoints=4 rtf=1.0014 flight_rtf=0.9998 lidar[cast_p50_ms=19.548 cast_max_ms=30.485 skipped=0 coverage=639/639 ticks]",
+    "launcher_failures": [
+      "NO: run-mission exited 1",
+      "NO: the supervisor aborted",
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "299cdf7c91a2987c56a206b09f54d8a877a9db52a1af379585e7b0899d455674"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_rect14x10_dense-2ms-r2",
+    "health": "health: lio=11016 setpoints=2412 super_ref=3012 waypoints=3 rtf=1.0022 flight_rtf=0.9998 lidar[cast_p50_ms=17.596 cast_max_ms=209.201 skipped=9 coverage=293/293 ticks]",
+    "launcher_failures": [
+      "NO: run-mission exited 1",
+      "NO: the supervisor aborted",
+      "NO: LiDAR needs complete flight scan records, a maximum of 100 ms/scan and at most 20 skips",
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [
+      "NO: LiDAR needs complete flight scan records, a maximum of 100 ms/scan and at most 20 skips"
+    ],
+    "tcp_eof": 0,
+    "score_sha256": "219b66e2d4ce212ca2fa1ed93ef2f1ef218c5d3c63c14f0c2f68a36d990c1ac7"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_rect14x10_dense-4ms-r2",
+    "health": "health: lio=14605 setpoints=4212 super_ref=4763 waypoints=6 rtf=1.0016 flight_rtf=0.9998 lidar[cast_p50_ms=19.572 cast_max_ms=32.226 skipped=0 coverage=473/473 ticks]",
+    "launcher_failures": [
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "e736d22d760ac081fcddb2b034518c9185f58fc18c4aa6492e7aff62ff23d5dc"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_rect14x10_dense-2ms-r3",
+    "health": "health: lio=15416 setpoints=4750 super_ref=4811 waypoints=6 rtf=1.0015 flight_rtf=1.0000 lidar[cast_p50_ms=17.681 cast_max_ms=27.346 skipped=0 coverage=527/527 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "9b136c48c28811c8d0f313cdc2bc86d026a7f9ef302f832cea43c870c9adec45"
+  },
+  {
+    "tag": "final18-20261224-140738-f-forest_rect14x10_dense-4ms-r3",
+    "health": "health: lio=7027 setpoints=804 super_ref=0 waypoints=1 rtf=1.0030 flight_rtf=1.0002 lidar[cast_p50_ms=16.638 cast_max_ms=26.624 skipped=0 coverage=132/132 ticks]",
+    "launcher_failures": [
+      "NO: run-mission exited 1",
+      "NO: SUPER published NO reference -- everything on the wire was my hold fallback",
+      "NO: the supervisor aborted",
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "ea487b2c9e5e68e55f463cbad753c99c63e8eab545ab12348356a38c9d64d152"
+  },
+  {
+    "tag": "final18-20261224-140738-f-corridor8x100_dense-2ms-r1",
+    "health": "health: lio=20167 setpoints=7212 super_ref=7818 waypoints=3 rtf=1.0012 flight_rtf=0.9999 lidar[cast_p50_ms=17.481 cast_max_ms=31.733 skipped=0 coverage=772/772 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "b5571ea9a768910a92f00548e20109f8fecc0c36270d74c41fbe14b2d3e0031b"
+  },
+  {
+    "tag": "final18-20261224-140738-f-corridor8x100_dense-4ms-r1",
+    "health": "health: lio=19399 setpoints=6831 super_ref=7410 waypoints=3 rtf=1.0013 flight_rtf=0.9998 lidar[cast_p50_ms=17.541 cast_max_ms=37.332 skipped=0 coverage=734/734 ticks]",
+    "launcher_failures": [
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "7330fdcf4eafdf710a0e4279cee1ad556569974651b84a19a6b576a019400de8"
+  },
+  {
+    "tag": "final18-20261224-140738-f-corridor8x100_dense-2ms-r2",
+    "health": "health: lio=21652 setpoints=8039 super_ref=8766 waypoints=3 rtf=1.0011 flight_rtf=1.0000 lidar[cast_p50_ms=19.980 cast_max_ms=30.241 skipped=0 coverage=856/856 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "df31aa573925460087d0e451dac52735d6635f59f37aa67bcd48955bc95bbda4"
+  },
+  {
+    "tag": "final18-20261224-140738-f-corridor8x100_dense-4ms-r2",
+    "health": "health: lio=22210 setpoints=8207 super_ref=8818 waypoints=3 rtf=1.0011 flight_rtf=0.9999 lidar[cast_p50_ms=20.099 cast_max_ms=36.865 skipped=0 coverage=872/872 ticks]",
+    "launcher_failures": [
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "bd02b4403f1d9965e3da3286e5f1053e1143038e64041cb689a85b765883ce2f"
+  },
+  {
+    "tag": "final18-20261224-140738-f-corridor8x100_dense-2ms-r3",
+    "health": "health: lio=21620 setpoints=7955 super_ref=8026 waypoints=3 rtf=1.0011 flight_rtf=0.9999 lidar[cast_p50_ms=19.891 cast_max_ms=34.029 skipped=0 coverage=847/847 ticks]",
+    "launcher_failures": [],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "0f2bdc917e417c20db274ce36a79dfc55df39b5216787e496761b8c7e51f34eb"
+  },
+  {
+    "tag": "final18-20261224-140738-f-corridor8x100_dense-4ms-r3",
+    "health": "health: lio=32598 setpoints=13214 super_ref=13790 waypoints=2 rtf=1.0008 flight_rtf=0.9999 lidar[cast_p50_ms=20.527 cast_max_ms=35.164 skipped=0 coverage=1373/1373 ticks]",
+    "launcher_failures": [
+      "NO: run-mission exited 1",
+      "NO: the supervisor aborted",
+      "NO: mission score did not pass"
+    ],
+    "host_gate_failures": [],
+    "tcp_eof": 0,
+    "score_sha256": "5e17769bab2e64df19babbe86a880024639a59facb77e866389bcb9f4f2c822f"
+  }
+]

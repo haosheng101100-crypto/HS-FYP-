@@ -1,0 +1,30 @@
+{
+  "row": {
+    "kind": "host_validity_recheck",
+    "world": "forest_rect14x10_dense.yaml",
+    "speed_mps": 2,
+    "repeat": 2,
+    "tag": "final18-20261224-hostcheck-rect2-r2",
+    "exit_code": 2,
+    "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-final18-20261224-hostcheck-rect2-r2-01-01",
+    "status": "fail",
+    "reached": 6,
+    "expected": 6,
+    "waypoint_pct": 100.0,
+    "landed": true,
+    "contact_samples": 51,
+    "min_clearance_m": -0.007875845532065412,
+    "duration_s": 58.63903500000001,
+    "mean_horizontal_mps": 1.179686818812873,
+    "flown_m": 65.33202469961523,
+    "tracking_p90_m": 0.07983783164050563,
+    "minco_rejections": 3,
+    "replan_timeout_count": 0,
+    "replan_timeout_mean_s": null,
+    "abort_reason": ""
+  },
+  "health": "health: lio=16281 setpoints=5351 super_ref=5412 waypoints=6 rtf=1.0020 flight_rtf=0.9999 lidar[cast_p50_ms=19.433 cast_max_ms=39.119 skipped=0 coverage=587/587 ticks]",
+  "replaces_validity_position": "forest_rect14x10_dense.yaml / 2 m/s / repeat 2",
+  "original_preserved": true,
+  "reason": "原轮单帧209.201ms超过100ms主机门限；补跑在获知结果前声明，不按成功与否筛选"
+}
