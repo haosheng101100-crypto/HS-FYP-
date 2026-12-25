@@ -1,0 +1,96 @@
+{
+  "attempted": 3,
+  "passed": 0,
+  "failed": 3,
+  "host_valid": 3,
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/README.md",
+      "sha256": "7a5f8904cba63c661b17bd8f79d968a5cf30cda0ef612cd79441c612032a21ed"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/HANDOFF.md",
+      "sha256": "13c60d8e89d89fa44ebadcfc5a948445361cadbd35787cfe20ec05996e07c5d7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/README.md",
+      "sha256": "e9961ae3a2a154e0457d6c51dcb4ef6d2ff9d6f4d037ef28c8b9932869de69b9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4米每秒修复后复测结论20261225.md",
+      "sha256": "1e3b9917ceefdc79832487abe68203c414b845f1aa27f70b08313a2df21eca51"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4米每秒修复后复测20261225.json",
+      "sha256": "9e11be9f583427e428a9de52d0dd981f9c1ab371ce3c936e80cb97a4904a81e6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4米每秒修复后复测20261225.csv",
+      "sha256": "4ff08379b8209f66ea0215df8023b76e2e2958accf6d517fc78a799921e7e6fa"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r1/score.json",
+      "sha256": "8bc808d636d89adc9533c83b6111517c576a81b80a90c7cd252b45d4ababee21"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r1/manifest.json",
+      "sha256": "98434e55d3798fd89414eed836b29eca1a4c3e6a5077421880841c0c6488556f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r1/scans.csv.diagnostics.jsonl",
+      "sha256": "f90300d19c197088a602c62f05ca4edfb9a33d08faca957a70e9de22a3eb95cf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r1/lifecycle.jsonl",
+      "sha256": "4f310f3998432cc0f9dd1f171c6c9e66fda48f01a2e9bd3019dc1296a894507b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r2/score.json",
+      "sha256": "d7969f48ff239a599cf2a7ea81841bac3cad18c85199bf048604ea6806d9fff1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r2/manifest.json",
+      "sha256": "6555ed90d4eebca3c50ecdf5617e0477c649557f5b992b6418f45584c982b90a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r2/scans.csv.diagnostics.jsonl",
+      "sha256": "e81e4dfebc64738282aae0ada4127b6f34fd3f02e5a4ae7550abd8d6cd2a581b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r2/lifecycle.jsonl",
+      "sha256": "d2df589345690df4479afaafa182e8ee1b33418505f62cec2f2ae93f0e20191a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r3/score.json",
+      "sha256": "2b5655daa6b4e05281b2648effaa58a60b6732747609245ff3fc87745c803492"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r3/manifest.json",
+      "sha256": "dd9bf26b54c1e7dd7cec94cf71c076244ee5315933059195e08036217820f717"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r3/scans.csv.diagnostics.jsonl",
+      "sha256": "7ca52ed48b27cd2d5c7a6b5adbc0581e985eb32d538bf2d147c952710b17054f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/retest4ms-20261225-104042-hex4-r3/lifecycle.jsonl",
+      "sha256": "8a952f1bb9bf723d01aa22fc1d4f85f356e1a42f473011fe8ade46a92b13e253"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/4ms-retest-20261225/run_4ms_retest.py",
+      "sha256": "f855802de9358520f4622b04e41b763eda098070f7c2fe9d19c92512d527683d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/4ms-retest-20261225/report_4ms_retest.py",
+      "sha256": "6b5a821b710e0ae09869bca89d0d0fe5c9e046a1610783fea0ef261bb79a5b72"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/4ms-retest-20261225/README.md",
+      "sha256": "c4c58ad0766959a7d83d345c97351199a376307723c08e04a32e3fa7a04a0bb0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4ms-retest-runs/campaign_config.json",
+      "sha256": "e80ce53977c2da6a41b47074b5ac12a0cf68bbb4d50714e8552df1ed3f65f128"
+    }
+  ]
+}
