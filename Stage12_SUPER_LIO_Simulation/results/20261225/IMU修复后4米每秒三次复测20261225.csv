@@ -1,0 +1,4 @@
+repeat,status,combined_acceptance_pass,reached,expected,contact_samples,min_clearance_m,raycast_max_ms,host_valid,imu_delivery_valid,mean_horizontal_mps,actual_horizontal_speed_max_mps,replan_timeout_count,unverified_brake_count,unknown_block_count,no_path_count,tag
+1,pass,True,8,8,0,0.008926233785659737,32.011,True,True,1.7336050178346072,4.039047972838401,4,4,4,1,imu4ms-20261225-120152-hex4-r1
+2,fail,False,8,8,40,-0.013868533869771521,34.217,True,True,1.7540999534815556,3.99010709915536,7,0,3,0,imu4ms-20261225-120152-hex4-r2
+3,pass,False,8,8,0,0.02308138894497297,33.791,True,False,1.728229093016243,4.023962088808119,9,0,3,0,imu4ms-20261225-120152-hex4-r3

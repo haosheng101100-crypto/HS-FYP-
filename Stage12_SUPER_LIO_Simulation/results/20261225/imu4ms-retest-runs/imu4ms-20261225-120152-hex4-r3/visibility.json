@@ -1,0 +1,7 @@
+{
+  "tag": "imu4ms-20261225-120152-hex4-r3",
+  "window_id": "0x1800106",
+  "viewable": true,
+  "window_info": "\nxwininfo: Window id: 0x1800106 \".build/stage12-current.rviz - RViz\"\n\n  Absolute upper-left X:  134\n  Absolute upper-left Y:  138\n  Relative upper-left X:  50\n  Relative upper-left Y:  124\n  Width: 1380\n  Height: 880\n  Depth: 24\n  Visual: 0x369\n  Visual Class: TrueColor\n  Border width: 0\n  Class: InputOutput\n  Colormap: 0x1800005 (not installed)\n  Bit Gravity State: NorthWestGravity\n  Window Gravity State: NorthWestGravity\n  Backing Store State: NotUseful\n  Save Under State: no\n  Map State: IsViewable\n  Override Redirect State: no\n  Corners:  +134+138  -2326+138  -2326-1142  +134-1142\n  -geometry 1380x880+84+14\n\n",
+  "time_utc": "2026-12-25T04:06:20.320848+00:00"
+}

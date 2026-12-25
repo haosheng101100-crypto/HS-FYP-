@@ -1,0 +1,50 @@
+[
+  {
+    "repeat": 1,
+    "tag": "imu4ms-20261225-120152-hex4-r1",
+    "status": "pass",
+    "aligned_reference_min_m": 0.04154237832806276,
+    "worst_time_sim_s": 69.058199,
+    "truth_min_m": 0.008926234592284144,
+    "reference_at_worst_m": 0.04955945223998967,
+    "aligned_reference_at_worst_m": 0.05784821752769151,
+    "truth_to_reference_at_worst_m": 0.07328405565284858,
+    "lio_error_at_worst_m": 0.045963046498474096,
+    "nav_age_flight_p99_ms": 6.356000000000041,
+    "bridge_delay_p99_ms": 11.26077999999999,
+    "matched_command_samples": 1470,
+    "matched_pva_max_abs": 0.0
+  },
+  {
+    "repeat": 2,
+    "tag": "imu4ms-20261225-120152-hex4-r2",
+    "status": "fail",
+    "aligned_reference_min_m": 0.03941841318615061,
+    "worst_time_sim_s": 36.439585,
+    "truth_min_m": -0.013883211757507341,
+    "reference_at_worst_m": 0.08545207976631072,
+    "aligned_reference_at_worst_m": 0.08148653755627697,
+    "truth_to_reference_at_worst_m": 0.10575331012559576,
+    "lio_error_at_worst_m": 0.009650224780095806,
+    "nav_age_flight_p99_ms": 6.4,
+    "bridge_delay_p99_ms": 7.570240000000002,
+    "matched_command_samples": 1434,
+    "matched_pva_max_abs": 0.0
+  },
+  {
+    "repeat": 3,
+    "tag": "imu4ms-20261225-120152-hex4-r3",
+    "status": "pass",
+    "aligned_reference_min_m": 0.05250970358306237,
+    "worst_time_sim_s": 38.720338999999996,
+    "truth_min_m": 0.02305983136823947,
+    "reference_at_worst_m": 0.058929643701711415,
+    "aligned_reference_at_worst_m": 0.055925251934289794,
+    "truth_to_reference_at_worst_m": 0.03833290201163541,
+    "lio_error_at_worst_m": 0.01582789937600664,
+    "nav_age_flight_p99_ms": 6.885000000000036,
+    "bridge_delay_p99_ms": 5.813640000000003,
+    "matched_command_samples": 1499,
+    "matched_pva_max_abs": 0.0
+  }
+]

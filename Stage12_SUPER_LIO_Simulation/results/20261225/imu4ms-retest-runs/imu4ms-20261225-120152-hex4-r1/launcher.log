@@ -1,0 +1,16 @@
+启动官方 RViz 2：forest_hex20_dense.yaml，4 m/s
+静态障碍地图单次发布：1（节点保持在线，支持重新订阅）。
+RViz 辅助轨迹缓存 8000 点，绿色真值航迹保留。
+RViz 与障碍场景已启动。
+开始真机 SITL：imu4ms-20261225-120152-hex4-r1 | forest_hex20_dense.yaml | 4 m/s
+CPU：SITL=0-1, LiDAR=4-5, LIO=6-9, SUPER=2,10, RViz=12-14
+MODE=sim WAYPOINTS="" WORLD_NAME=forest_hex20_dense.yaml TAG_PREFIX=imu4ms-20261225-120152-hex4-r1 bash scripts/arms/run_session.sh
+  note: no passwordless sudo -- net.core.rmem_max stays at 4194304
+=========== attempt 1/1  tag=imu4ms-20261225-120152-hex4-r1-01-01  what=super  arm=lio  world=forest_hex20_dense.yaml
+  launch         : PLANNER=/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/bridge_nodes/thin/planner_source_super.py LIDAR_POINTS=20000 LIDAR_SCHEDULER=new tag=imu4ms-20261225-120152-hex4-r1-01-01
+  RUN_EXIT=0
+  health: lio=15022 setpoints=4528 super_ref=4950 waypoints=8 rtf=1.0016 flight_rtf=0.9999 lidar[cast_p50_ms=19.567 cast_max_ms=32.011 skipped=0 coverage=505/505 ticks]
+  mission score: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu4ms-20261225-120152-hex4-r1-01-01/score.json
+  飞行图册: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu4ms-20261225-120152-hex4-r1-01-01/figures/index.html
+  ==> GRADEABLE: LIO alive, SUPER reference present, no abort, host kept real time. tag=imu4ms-20261225-120152-hex4-r1-01-01
+本次仿真结束，退出状态 0。

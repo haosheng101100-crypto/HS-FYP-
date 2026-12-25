@@ -1,0 +1,117 @@
+{
+  "tag": "imu4ms-20261225-120152-hex4-r3",
+  "mission_score": "pass",
+  "native_contacts": 0,
+  "producer_gap": {
+    "gap_ms": 339.6642340012477,
+    "before_source_us": 15891141,
+    "after_source_us": 15896139
+  },
+  "independent_receive_gap": {
+    "gap_ms": 339.7057219990529,
+    "before_source_us": 15891141,
+    "after_source_us": 15896139
+  },
+  "takeoff_source_us": 29417395,
+  "large_gap_before_takeoff": true,
+  "large_gaps_over_50ms_entire_run": 1,
+  "large_gaps_over_50ms_in_flight": 0,
+  "max_raycast_all_run_ms": 33.791,
+  "max_sensor_scan_all_run_ms": 41.687157,
+  "nearby_scans": [
+    {
+      "t_start_us": "15600000",
+      "cast_ms": "18.893",
+      "points": "20000",
+      "reason": "ok",
+      "cast_cpu_ms": "18.004"
+    },
+    {
+      "t_start_us": "15700000",
+      "cast_ms": "18.755",
+      "points": "20000",
+      "reason": "ok",
+      "cast_cpu_ms": "17.979"
+    },
+    {
+      "t_start_us": "15800000",
+      "cast_ms": "23.388",
+      "points": "20000",
+      "reason": "ok",
+      "cast_cpu_ms": "20.181"
+    },
+    {
+      "t_start_us": "15900000",
+      "cast_ms": "23.027",
+      "points": "20000",
+      "reason": "ok",
+      "cast_cpu_ms": "20.080"
+    },
+    {
+      "t_start_us": "16000000",
+      "cast_ms": "-1.000",
+      "points": "0",
+      "reason": "behind",
+      "cast_cpu_ms": "-1.000"
+    },
+    {
+      "t_start_us": "16100000",
+      "cast_ms": "23.386",
+      "points": "20000",
+      "reason": "ok",
+      "cast_cpu_ms": "20.495"
+    },
+    {
+      "t_start_us": "16200000",
+      "cast_ms": "19.398",
+      "points": "20000",
+      "reason": "ok",
+      "cast_cpu_ms": "18.361"
+    }
+  ],
+  "diagnostic_summary": {
+    "kind": "summary",
+    "frames": 831,
+    "over_threshold_frames": 0,
+    "saved_events": 0,
+    "max_sensor_scan_ms": 41.687157,
+    "stages": {
+      "_cast_trunks_flat": {
+        "calls": 831,
+        "wall_ms": 3.265004999999999,
+        "thread_cpu_ms": 3.447173,
+        "max_wall_ms": 0.013113
+      },
+      "_cast_obbs_flat": {
+        "calls": 6648,
+        "wall_ms": 11595.536510000007,
+        "thread_cpu_ms": 11115.20673800002,
+        "max_wall_ms": 6.247041
+      },
+      "_cast_obbs_banded": {
+        "calls": 831,
+        "wall_ms": 14260.461165,
+        "thread_cpu_ms": 13616.104183999993,
+        "max_wall_ms": 29.086707
+      },
+      "cast": {
+        "calls": 831,
+        "wall_ms": 16393.163336999998,
+        "thread_cpu_ms": 15555.725932000001,
+        "max_wall_ms": 33.775988
+      }
+    },
+    "final_state": {
+      "reported_khz": 4500000,
+      "core_throttle_count": 14896,
+      "package_throttle_count": 38721,
+      "max_rss_kb": 141312
+    }
+  },
+  "kernel_log_query": {
+    "exit_code": 0,
+    "output": "-- No entries --\n"
+  },
+  "conclusion": "confirmed pre-takeoff publication/delivery gap without corresponding 339ms raycast; exact input/scheduling/publish boundary unproven; retain and exclude from full-run continuity acceptance",
+  "no_new_flight_or_parameter_fix": true
+}

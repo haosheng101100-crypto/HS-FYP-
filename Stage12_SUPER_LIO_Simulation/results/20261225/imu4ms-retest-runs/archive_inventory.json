@@ -1,0 +1,265 @@
+{
+  "campaign": "imu4ms-20261225-120152",
+  "paths_before_inventory": 51,
+  "combined_passes": 1,
+  "failed": 2,
+  "all_attempts_retained": true,
+  "raw_matrix_unchanged": true,
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU修复后4米每秒三次复测结论20261225.md",
+      "bytes": 4312,
+      "sha256": "93478fbb19c517a85bddd96f9639e2a89214f3553b2aded82327f7c71a328231"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU修复后4米每秒三次复测20261225.json",
+      "bytes": 22469,
+      "sha256": "f0883f5f97e3e1d182f211ffda3b15c1168a4fa8e5e7b3c09f54da842de03c0b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU修复后4米每秒三次复测20261225.csv",
+      "bytes": 665,
+      "sha256": "aa493f3df47ed2e9e989f95bd8d79a54e33f0b5b39487045430d759590491d35"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU修复后4米每秒几何诊断20261225.json",
+      "bytes": 1790,
+      "sha256": "2624a36d33385ced761a93f9ee1c1d624b9a62c0ea29822e1f6523d395ef6dbd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU启动期空档核验20261225.json",
+      "bytes": 3005,
+      "sha256": "d2e86c7197ea8601d7e84618b41fdf844372381c2669538165a16fd0ca98ea5f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/README.md",
+      "bytes": 6633,
+      "sha256": "0ba9146f37aadfbb7136057e0aca3fd86d1ba44342b7e8555ce7a746161cf009"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/HANDOFF.md",
+      "bytes": 8013,
+      "sha256": "d38f1649c82d7ea4dfd636334b784e3a787f4a8902c7c35d7f533daaf044acfe"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/README.md",
+      "bytes": 12363,
+      "sha256": "4ea05ae9d4efb01ab5629801a2f5ad5ba9738c8a9ab9a319afc004d4e6c8cfab"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/score.json",
+      "bytes": 12073,
+      "sha256": "bef98544bd301927e9873517940324ae0e02f769e64424eaafb568ef9af78d78"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/manifest.json",
+      "bytes": 5727,
+      "sha256": "166b7a3cc8d9c098bd1af10d72388a2c21b85633bb8d2139db90b09dfc966862"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/phase.csv",
+      "bytes": 1246,
+      "sha256": "2387b20fd2905272b71ecbdef6000511093df8d4b02f36fb0561f5be20aeb5be"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/scans.csv",
+      "bytes": 25973,
+      "sha256": "a75e7cc4f14026600ba82a70b77a1ac560bf0d7a5c77c50660c4302faee99a03"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/scans.csv.imu-delivery.json",
+      "bytes": 1226,
+      "sha256": "e4532685ab80789968c133ab89f1ac235c6a739f818a57ed40f40254518512a4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/scans.csv.diagnostics.jsonl",
+      "bytes": 1114,
+      "sha256": "90c6ad1cc32361df1230f7e229504f328daa05fd55e393d533854e9ba6af83bd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/imu-receiver.json",
+      "bytes": 1346,
+      "sha256": "2819f26138fdb4b82a3f92d8ed2ec0cbf5c25a6f33c41ffe0f88f0924ca9173f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/visibility.json",
+      "bytes": 872,
+      "sha256": "620e3ca123fa988227c6e8fccabeb19b165be6f09655f1c68024801404ee25f6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/lifecycle.jsonl",
+      "bytes": 1843,
+      "sha256": "e99001d7e3dd671ae28cc0c81c5b1955e6ddab6444e80ac0cbe4f43f9cadb577"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/launcher.log",
+      "bytes": 1614,
+      "sha256": "740ae37d60df5a2be0d60934bee22a93de5d523194cf48248342d058bcf6c021"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r1/planner-events.json",
+      "bytes": 2317,
+      "sha256": "bcf8e2131783871ce2315a6311c6737293aae0cd216c70bcb20ee21fb7d2b3ed"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/score.json",
+      "bytes": 12086,
+      "sha256": "2aa72e32f6bd9e60e1a18ce7dad1a68002f4a94ac0726307be2a3543332d6600"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/manifest.json",
+      "bytes": 5727,
+      "sha256": "92fd4776020308826a118d32023ac64e8b33b92c4f79d533f60f7ac5f27f7aed"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/phase.csv",
+      "bytes": 1249,
+      "sha256": "b4b7cf530091e5843066fc93982c7e33964ddb0df4acf967bbf38cdfa7b1f295"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/scans.csv",
+      "bytes": 25942,
+      "sha256": "def23f46d2973ce2db9522dce01937ddab5ee7271ccfb528aae89aca9b6d363a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/scans.csv.imu-delivery.json",
+      "bytes": 1227,
+      "sha256": "f777cc7ff3d9f5a55d3da12cfd342b7ebbc81148b840e45f66f953cb7a758e67"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/scans.csv.diagnostics.jsonl",
+      "bytes": 1117,
+      "sha256": "1faca9fcddc58d2019dec07f2d9dc58e3f79ecbff4b09231636107ac32fb57e8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/imu-receiver.json",
+      "bytes": 1345,
+      "sha256": "bb9d5bd1c1a98ba6a7d558832ae6dcaf838c2a233a1b48c7f9f054ddaf4f2ba2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/visibility.json",
+      "bytes": 811,
+      "sha256": "ebcaf7ff24e1932a280bfb3052cf3ce591ae3a2331feefef09015bcbeab19a25"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/lifecycle.jsonl",
+      "bytes": 1843,
+      "sha256": "0a6b616c77d2889778e816e693dd22c56d052b9ca62ebf8f6a5725f351ceca09"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/launcher.log",
+      "bytes": 1592,
+      "sha256": "4325bbe8cf9ec2a27f07aa6ddf72f116eefa382b3cce4034fb04714ce2b580c0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r2/planner-events.json",
+      "bytes": 1691,
+      "sha256": "36bccb8bbf0db1c8cd12c4932ba4a5ba7b9f7884a07ba4b3375bf7a6f5ed3c09"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/score.json",
+      "bytes": 12026,
+      "sha256": "55fd105aa703abcb8403ec5f384f92a3c92ac43e46164df0c1318ccae77c619d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/manifest.json",
+      "bytes": 5727,
+      "sha256": "5ba40906b752d98b5d0e0a973c6b22e2e3968848c74e677d86943c5eef038cc9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/phase.csv",
+      "bytes": 1246,
+      "sha256": "850fe0420826738405c051a35bccf5f4bab0fc634e7972338f31ef74e432ac78"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/scans.csv",
+      "bytes": 26613,
+      "sha256": "92592522d85b4f64fa67bcdaff250789ac6ace1fccf891196ea37b1d3e5ef693"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/scans.csv.imu-delivery.json",
+      "bytes": 1219,
+      "sha256": "f71c13a8c675705d5e21757e23f62a5fc55fc4c2ff03a99bd8f096e0f464157e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/scans.csv.diagnostics.jsonl",
+      "bytes": 1103,
+      "sha256": "4a32a96bf2b3d54369727b6d5cc199eb35d2e1e97f942b38bcf9dd2ae60c9ae7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/imu-receiver.json",
+      "bytes": 1349,
+      "sha256": "ad0944d788d37102c1dc3927f85b91ce0f74c40b322144b6c9c0ff178880edd9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/visibility.json",
+      "bytes": 811,
+      "sha256": "6698fae391d4bbab4471fae10a9809c009142b2ba6092cbac43a89eddb46064f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/lifecycle.jsonl",
+      "bytes": 1843,
+      "sha256": "89b7e482f51585bdd56434f045a66aff29f3e2b8ac2aa269bbb7fa3f2b40fcdf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/launcher.log",
+      "bytes": 1614,
+      "sha256": "12dfe24d534065eee281510d3e65dad53cb4e1fea5f6d8b633f62d88b4f6beec"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/planner-events.json",
+      "bytes": 1691,
+      "sha256": "99119faea0524c2249f42ddc5ba808aa108c27d868e186bfb99d39ffa9164623"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/lidar_imu.log",
+      "bytes": 5329,
+      "sha256": "1c6d323b3bb6940c9d8400c6bcbee46b24dec81e60f1187a261dc2be7a755b1f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/imu4ms-20261225-120152-hex4-r3/lio.log",
+      "bytes": 1667,
+      "sha256": "fbaf9da739cd0ecd63953ceb809f7f6fc497370aa8040ed7ac30bd7e359e4e43"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/campaign_config.json",
+      "bytes": 787,
+      "sha256": "ce8003f4e4b080a88dcc5cea59810954627416b6396576bc2b7b5e717cf9b06c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/recorder_note.md",
+      "bytes": 815,
+      "sha256": "ac81f0817242d343e37d0a281e80cc4928703f9555730e0516b54b17ff69af3e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu4ms-retest-runs/console.log",
+      "bytes": 11945,
+      "sha256": "689393a56da9a8c5d4a33daa68b9fd01553feee54e5c0ebe37cd9cd694423fd4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu4ms-retest-20261225/run_imu4ms_retest.py",
+      "bytes": 11566,
+      "sha256": "411db0e3e7b719a798bbf4a4889752e6e38203e1fa7fdb56a4e1577f36879c3a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu4ms-retest-20261225/report_imu4ms_retest.py",
+      "bytes": 8703,
+      "sha256": "f6f2e967fb131513a286e99388e03c003b53fdc2bbfa9bcdd1ba6336080d25e0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu4ms-retest-20261225/analyze_imu4ms_geometry.py",
+      "bytes": 3314,
+      "sha256": "341d9b854de8e875bcc9fcd200d751e7dc9e63e8a39a1fd66db95d29a342eb19"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu4ms-retest-20261225/probe_imu_topic.py",
+      "bytes": 1822,
+      "sha256": "8ea404cecd72de115234778a1ce4d7a4f5132abd7ed6da38c83bd4566b5186ad"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu4ms-retest-20261225/README.md",
+      "bytes": 602,
+      "sha256": "8cde2232f0017fbe38d5ea26552ee6d74cd330e85f9317ecb131afc6e914240b"
+    }
+  ]
+}

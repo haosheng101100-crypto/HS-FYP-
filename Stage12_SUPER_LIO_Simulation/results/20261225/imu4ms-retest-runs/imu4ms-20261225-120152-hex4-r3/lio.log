@@ -1,0 +1,14 @@
+[WARN] [1798171593.488596717] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798171593.488628021] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I20261225 12:06:33.496586 129894108585536 ROSWrapper.cpp:15] [32m ---> [Param] map/save_map: false[0m
+I20261225 12:06:33.496790 129894108585536 ROSWrapper.cpp:201] [32m ---> [Params]: Load from ROS2 parameter server.[0m
+I20261225 12:06:33.496793 129894108585536 ROSWrapper.cpp:285] [32m ---> Using Lidar type: VELO16[0m
+ ---> OctVoxMap init. Resolution: 0.25 Capacity: 2000000
+I20261225 12:06:33.500480 129894108585536 super_lio.cpp:196] [32m ---> [SuperLIO]: initialized.[0m
+I20261225 12:06:36.670663 129894108585536 super_lio.cpp:265] [SuperLIO] IMU initialization: 573 samples over 3.03379 s, gyro mean rad/s [ 0.00184403 0.000812219 -0.00370164], accelerometer mean m/s^2 [  -6.92413 0.00933958    6.94438]
+I20261225 12:06:36.671264 129894108585536 super_lio.cpp:291] [SuperLIO] Launch floor leveling: 0.113669 deg, supports 2502/2501, accelerometer bias m/s^2 [0.0117054 0.0102443 0.0116849]
+I20261225 12:06:36.671290 129894108585536 super_lio.cpp:297] [SuperLIO] Tracking the measured level floor at z=-0.100006 m
+I20261225 12:06:36.671305 129894108585536 super_lio.cpp:204] [32m ---> [SuperLIO]: KF init done[0m
+I20261225 12:06:37.067260 129894108585536 super_lio.cpp:213] [32m ---> [SuperLIO]: Map init done[0m
+[INFO] [1798171675.723075987] [rclcpp]: signal_handler(SIGINT/SIGTERM)

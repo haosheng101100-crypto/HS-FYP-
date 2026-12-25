@@ -1,0 +1,28 @@
+{
+  "planned_attempts": 3,
+  "world": "forest_hex20_dense.yaml",
+  "speed_mps": 4,
+  "comparison": "post IMU isolation; same hex map/profile as pre-fix 0/3, observational comparison only",
+  "imu_worker": 1,
+  "raycast_cpu_pulse_ms": 0,
+  "receive_probe": true,
+  "baseline_checks": {
+    "planner_binary": true,
+    "planner_config": true,
+    "lio_binary": true,
+    "world": true,
+    "calib": true,
+    "fcu_params": true,
+    "sitl": true,
+    "hku_super/super_planner/src/super_core/super_planner.cpp": true,
+    "sim/src/raycast.py": true,
+    "scripts/score_sitl.py": true
+  },
+  "static_world_once": 1,
+  "batch_world_prisms": 1,
+  "rviz_fps": 30,
+  "planner_cores": "2,10",
+  "power_profile": "performance",
+  "scan_diagnostics": 1,
+  "no_parameter_or_scoring_changes": true
+}

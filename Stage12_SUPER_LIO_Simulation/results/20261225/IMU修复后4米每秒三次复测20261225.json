@@ -1,0 +1,674 @@
+{
+  "campaign": "imu4ms-20261225-120152",
+  "scope": "post-IMU-isolation 4m/s profile, three same-map visible repeats",
+  "planned": 3,
+  "attempted": 3,
+  "mission_score_passes": 2,
+  "combined_acceptance_passes": 1,
+  "failed": 2,
+  "host_valid_runs": 3,
+  "imu_delivery_valid_runs": 2,
+  "config": {
+    "planned_attempts": 3,
+    "world": "forest_hex20_dense.yaml",
+    "speed_mps": 4,
+    "comparison": "post IMU isolation; same hex map/profile as pre-fix 0/3, observational comparison only",
+    "imu_worker": 1,
+    "raycast_cpu_pulse_ms": 0,
+    "receive_probe": true,
+    "baseline_checks": {
+      "planner_binary": true,
+      "planner_config": true,
+      "lio_binary": true,
+      "world": true,
+      "calib": true,
+      "fcu_params": true,
+      "sitl": true,
+      "hku_super/super_planner/src/super_core/super_planner.cpp": true,
+      "sim/src/raycast.py": true,
+      "scripts/score_sitl.py": true
+    },
+    "static_world_once": 1,
+    "batch_world_prisms": 1,
+    "rviz_fps": 30,
+    "planner_cores": "2,10",
+    "power_profile": "performance",
+    "scan_diagnostics": 1,
+    "no_parameter_or_scoring_changes": true
+  },
+  "rows": [
+    {
+      "kind": "post_imu_isolation_retest",
+      "world": "forest_hex20_dense.yaml",
+      "speed_mps": 4,
+      "repeat": 1,
+      "tag": "imu4ms-20261225-120152-hex4-r1",
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu4ms-20261225-120152-hex4-r1-01-01",
+      "status": "pass",
+      "reached": 8,
+      "expected": 8,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.008926233785659737,
+      "duration_s": 50.452310999999995,
+      "mean_horizontal_mps": 1.7336050178346072,
+      "flown_m": 80.85471231440755,
+      "tracking_p90_m": 0.13016636714251828,
+      "minco_rejections": 11,
+      "replan_timeout_count": 4,
+      "replan_timeout_mean_s": 0.1437690258026123,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "health": "health: lio=15022 setpoints=4528 super_ref=4950 waypoints=8 rtf=1.0016 flight_rtf=0.9999 lidar[cast_p50_ms=19.567 cast_max_ms=32.011 skipped=0 coverage=505/505 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9999,
+      "raycast_p50_ms": 19.567,
+      "raycast_max_ms": 32.011,
+      "skipped_scans": 0,
+      "scan_coverage": "505/505",
+      "unverified_brake_count": 4,
+      "no_path_count": 1,
+      "unknown_block_count": 4,
+      "rviz_ready_recorded": true,
+      "imu_producer": {
+        "published": 16257,
+        "max_publish_gap_ms": 11.181291003595106,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 2,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 11.181291003595106,
+            "before_source_us": 59497025,
+            "after_source_us": 59502023
+          },
+          {
+            "gap_ms": 10.020804998930544,
+            "before_source_us": 49406063,
+            "after_source_us": 49411061
+          },
+          {
+            "gap_ms": 9.887607004202437,
+            "before_source_us": 55218737,
+            "after_source_us": 55223735
+          },
+          {
+            "gap_ms": 9.462668000196572,
+            "before_source_us": 35206745,
+            "after_source_us": 35211743
+          },
+          {
+            "gap_ms": 9.333112997410353,
+            "before_source_us": 25700549,
+            "after_source_us": 25705547
+          },
+          {
+            "gap_ms": 9.318952994362917,
+            "before_source_us": 42203945,
+            "after_source_us": 42208943
+          },
+          {
+            "gap_ms": 9.304243998485617,
+            "before_source_us": 11201351,
+            "after_source_us": 11206349
+          },
+          {
+            "gap_ms": 9.249137998267543,
+            "before_source_us": 50510621,
+            "after_source_us": 50515619
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "imu_receiver": {
+        "max_publish_gap_ms": 10.940612999547739,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.940612999547739,
+            "before_source_us": 59497025,
+            "after_source_us": 59502023
+          },
+          {
+            "gap_ms": 10.81242800137261,
+            "before_source_us": 49406063,
+            "after_source_us": 49411061
+          },
+          {
+            "gap_ms": 10.12330999947153,
+            "before_source_us": 55218737,
+            "after_source_us": 55223735
+          },
+          {
+            "gap_ms": 10.118796999449842,
+            "before_source_us": 55468637,
+            "after_source_us": 55473635
+          },
+          {
+            "gap_ms": 9.650797997892369,
+            "before_source_us": 35206745,
+            "after_source_us": 35211743
+          },
+          {
+            "gap_ms": 9.349460000521503,
+            "before_source_us": 85306697,
+            "after_source_us": 85311695
+          },
+          {
+            "gap_ms": 9.335768001619726,
+            "before_source_us": 11201351,
+            "after_source_us": 11206349
+          },
+          {
+            "gap_ms": 9.321918994828593,
+            "before_source_us": 25700549,
+            "after_source_us": 25705547
+          }
+        ],
+        "received_count": 16254,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4454051,
+        "last_source_us": 85686545,
+        "wall_duration_s": 114.5944943650029
+      },
+      "receive_probe_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/imu4ms-20261225-120152/imu4ms-20261225-120152-hex4-r1-imu-receiver.json",
+      "imu_delivery_valid": true,
+      "manifest_mode_valid": true,
+      "combined_acceptance_pass": true,
+      "actual_horizontal_speed_max_mps": 4.039047972838401,
+      "actual_horizontal_speed_p95_mps": 3.6869692495123965,
+      "score_sha256": "bef98544bd301927e9873517940324ae0e02f769e64424eaafb568ef9af78d78",
+      "imu_large_gap_before_takeoff": true,
+      "takeoff_source_us": 28464443.0
+    },
+    {
+      "kind": "post_imu_isolation_retest",
+      "world": "forest_hex20_dense.yaml",
+      "speed_mps": 4,
+      "repeat": 2,
+      "tag": "imu4ms-20261225-120152-hex4-r2",
+      "exit_code": 2,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu4ms-20261225-120152-hex4-r2-01-01",
+      "status": "fail",
+      "reached": 8,
+      "expected": 8,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 40,
+      "min_clearance_m": -0.013868533869771521,
+      "duration_s": 49.596819999999994,
+      "mean_horizontal_mps": 1.7540999534815556,
+      "flown_m": 80.23524493166596,
+      "tracking_p90_m": 0.1240248649997291,
+      "minco_rejections": 7,
+      "replan_timeout_count": 7,
+      "replan_timeout_mean_s": 0.14549003328595841,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "health": "health: lio=15018 setpoints=4446 super_ref=4489 waypoints=8 rtf=1.0015 flight_rtf=0.9999 lidar[cast_p50_ms=19.671 cast_max_ms=34.217 skipped=0 coverage=495/495 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9999,
+      "raycast_p50_ms": 19.671,
+      "raycast_max_ms": 34.217,
+      "skipped_scans": 0,
+      "scan_coverage": "495/495",
+      "unverified_brake_count": 0,
+      "no_path_count": 0,
+      "unknown_block_count": 3,
+      "rviz_ready_recorded": true,
+      "imu_producer": {
+        "published": 16247,
+        "max_publish_gap_ms": 13.399165000009816,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 13.399165000009816,
+            "before_source_us": 33831462,
+            "after_source_us": 33836460
+          },
+          {
+            "gap_ms": 11.183526999957394,
+            "before_source_us": 60210906,
+            "after_source_us": 60215904
+          },
+          {
+            "gap_ms": 10.49053699534852,
+            "before_source_us": 78418620,
+            "after_source_us": 78423618
+          },
+          {
+            "gap_ms": 10.029605000454467,
+            "before_source_us": 20996598,
+            "after_source_us": 21001596
+          },
+          {
+            "gap_ms": 9.607484003936406,
+            "before_source_us": 51214506,
+            "after_source_us": 51219504
+          },
+          {
+            "gap_ms": 9.507069000392221,
+            "before_source_us": 41113548,
+            "after_source_us": 41118546
+          },
+          {
+            "gap_ms": 9.330578002845868,
+            "before_source_us": 69562164,
+            "after_source_us": 69567162
+          },
+          {
+            "gap_ms": 9.223453998856712,
+            "before_source_us": 56017584,
+            "after_source_us": 56022582
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "imu_receiver": {
+        "max_publish_gap_ms": 14.01923899538815,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 14.01923899538815,
+            "before_source_us": 33831462,
+            "after_source_us": 33836460
+          },
+          {
+            "gap_ms": 11.236844999075402,
+            "before_source_us": 60210906,
+            "after_source_us": 60215904
+          },
+          {
+            "gap_ms": 10.67878399771871,
+            "before_source_us": 78418620,
+            "after_source_us": 78423618
+          },
+          {
+            "gap_ms": 10.138931997062173,
+            "before_source_us": 20996598,
+            "after_source_us": 21001596
+          },
+          {
+            "gap_ms": 9.998221998102963,
+            "before_source_us": 25219908,
+            "after_source_us": 25224906
+          },
+          {
+            "gap_ms": 9.68438799463911,
+            "before_source_us": 81517380,
+            "after_source_us": 81522378
+          },
+          {
+            "gap_ms": 9.611772002244834,
+            "before_source_us": 51214506,
+            "after_source_us": 51219504
+          },
+          {
+            "gap_ms": 9.560924998368137,
+            "before_source_us": 41113548,
+            "after_source_us": 41118546
+          }
+        ],
+        "received_count": 16244,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4488204,
+        "last_source_us": 85670718,
+        "wall_duration_s": 111.67626828100038
+      },
+      "receive_probe_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/imu4ms-20261225-120152/imu4ms-20261225-120152-hex4-r2-imu-receiver.json",
+      "imu_delivery_valid": true,
+      "manifest_mode_valid": true,
+      "combined_acceptance_pass": false,
+      "actual_horizontal_speed_max_mps": 3.99010709915536,
+      "actual_horizontal_speed_p95_mps": 3.5599319974832384,
+      "score_sha256": "2aa72e32f6bd9e60e1a18ce7dad1a68002f4a94ac0726307be2a3543332d6600",
+      "imu_large_gap_before_takeoff": true,
+      "takeoff_source_us": 29000895.0
+    },
+    {
+      "kind": "post_imu_isolation_retest",
+      "world": "forest_hex20_dense.yaml",
+      "speed_mps": 4,
+      "repeat": 3,
+      "tag": "imu4ms-20261225-120152-hex4-r3",
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu4ms-20261225-120152-hex4-r3-01-01",
+      "status": "pass",
+      "reached": 8,
+      "expected": 8,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.02308138894497297,
+      "duration_s": 51.177853999999996,
+      "mean_horizontal_mps": 1.728229093016243,
+      "flown_m": 81.88758243898792,
+      "tracking_p90_m": 0.1139197207805847,
+      "minco_rejections": 2,
+      "replan_timeout_count": 9,
+      "replan_timeout_mean_s": 0.14656432469685873,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "health": "health: lio=15432 setpoints=4605 super_ref=4647 waypoints=8 rtf=1.0016 flight_rtf=0.9998 lidar[cast_p50_ms=19.906 cast_max_ms=33.791 skipped=0 coverage=511/511 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9998,
+      "raycast_p50_ms": 19.906,
+      "raycast_max_ms": 33.791,
+      "skipped_scans": 0,
+      "scan_coverage": "511/511",
+      "unverified_brake_count": 0,
+      "no_path_count": 0,
+      "unknown_block_count": 3,
+      "rviz_ready_recorded": true,
+      "imu_producer": {
+        "published": 16652,
+        "max_publish_gap_ms": 339.6642340012477,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 2,
+        "gaps_over_20ms": 1,
+        "gaps_over_50ms": 1,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 339.6642340012477,
+            "before_source_us": 15891141,
+            "after_source_us": 15896139
+          },
+          {
+            "gap_ms": 10.39916300214827,
+            "before_source_us": 55925121,
+            "after_source_us": 55930119
+          },
+          {
+            "gap_ms": 9.879293000267353,
+            "before_source_us": 54215805,
+            "after_source_us": 54220803
+          },
+          {
+            "gap_ms": 9.697476998553611,
+            "before_source_us": 38402133,
+            "after_source_us": 38407131
+          },
+          {
+            "gap_ms": 9.572957998898346,
+            "before_source_us": 80260383,
+            "after_source_us": 80265381
+          },
+          {
+            "gap_ms": 9.51812799758045,
+            "before_source_us": 34408731,
+            "after_source_us": 34413729
+          },
+          {
+            "gap_ms": 9.44550900021568,
+            "before_source_us": 6804777,
+            "after_source_us": 6809775
+          },
+          {
+            "gap_ms": 9.419340996828396,
+            "before_source_us": 78805965,
+            "after_source_us": 78810963
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "imu_receiver": {
+        "max_publish_gap_ms": 339.7057219990529,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 8,
+        "gaps_over_20ms": 1,
+        "gaps_over_50ms": 1,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 339.7057219990529,
+            "before_source_us": 15891141,
+            "after_source_us": 15896139
+          },
+          {
+            "gap_ms": 10.85678199888207,
+            "before_source_us": 80565261,
+            "after_source_us": 80570259
+          },
+          {
+            "gap_ms": 10.76193799963221,
+            "before_source_us": 60573261,
+            "after_source_us": 60578259
+          },
+          {
+            "gap_ms": 10.723828003392555,
+            "before_source_us": 55925121,
+            "after_source_us": 55930119
+          },
+          {
+            "gap_ms": 10.299907000444364,
+            "before_source_us": 72498489,
+            "after_source_us": 72503487
+          },
+          {
+            "gap_ms": 10.290512000210583,
+            "before_source_us": 80260383,
+            "after_source_us": 80265381
+          },
+          {
+            "gap_ms": 10.220724005193915,
+            "before_source_us": 17420529,
+            "after_source_us": 17425527
+          },
+          {
+            "gap_ms": 10.070533004181925,
+            "before_source_us": 79940511,
+            "after_source_us": 79945509
+          }
+        ],
+        "received_count": 16648,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4475709,
+        "last_source_us": 87677415,
+        "wall_duration_s": 114.62256410899863
+      },
+      "receive_probe_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/imu4ms-20261225-120152/imu4ms-20261225-120152-hex4-r3-imu-receiver.json",
+      "imu_delivery_valid": false,
+      "manifest_mode_valid": true,
+      "combined_acceptance_pass": false,
+      "actual_horizontal_speed_max_mps": 4.023962088808119,
+      "actual_horizontal_speed_p95_mps": 3.3735085090867933,
+      "score_sha256": "55fd105aa703abcb8403ec5f384f92a3c92ac43e46164df0c1318ccae77c619d",
+      "imu_large_gap_before_takeoff": true,
+      "takeoff_source_us": 29417395.0
+    }
+  ],
+  "previous_same_map_campaign": "retest4ms-20261225-104042",
+  "previous_same_map_score_passes": 0,
+  "original_matrix_unchanged": true,
+  "all_attempts_retained": true,
+  "deliberate_fault_injection": false,
+  "inference_limit": "small non-paired sample; cannot attribute score change exclusively to IMU fix",
+  "recorder_note": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/imu4ms-20261225-120152/recorder_note.md",
+  "offline_geometry": [
+    {
+      "repeat": 1,
+      "tag": "imu4ms-20261225-120152-hex4-r1",
+      "status": "pass",
+      "aligned_reference_min_m": 0.04154237832806276,
+      "worst_time_sim_s": 69.058199,
+      "truth_min_m": 0.008926234592284144,
+      "reference_at_worst_m": 0.04955945223998967,
+      "aligned_reference_at_worst_m": 0.05784821752769151,
+      "truth_to_reference_at_worst_m": 0.07328405565284858,
+      "lio_error_at_worst_m": 0.045963046498474096,
+      "nav_age_flight_p99_ms": 6.356000000000041,
+      "bridge_delay_p99_ms": 11.26077999999999,
+      "matched_command_samples": 1470,
+      "matched_pva_max_abs": 0.0
+    },
+    {
+      "repeat": 2,
+      "tag": "imu4ms-20261225-120152-hex4-r2",
+      "status": "fail",
+      "aligned_reference_min_m": 0.03941841318615061,
+      "worst_time_sim_s": 36.439585,
+      "truth_min_m": -0.013883211757507341,
+      "reference_at_worst_m": 0.08545207976631072,
+      "aligned_reference_at_worst_m": 0.08148653755627697,
+      "truth_to_reference_at_worst_m": 0.10575331012559576,
+      "lio_error_at_worst_m": 0.009650224780095806,
+      "nav_age_flight_p99_ms": 6.4,
+      "bridge_delay_p99_ms": 7.570240000000002,
+      "matched_command_samples": 1434,
+      "matched_pva_max_abs": 0.0
+    },
+    {
+      "repeat": 3,
+      "tag": "imu4ms-20261225-120152-hex4-r3",
+      "status": "pass",
+      "aligned_reference_min_m": 0.05250970358306237,
+      "worst_time_sim_s": 38.720338999999996,
+      "truth_min_m": 0.02305983136823947,
+      "reference_at_worst_m": 0.058929643701711415,
+      "aligned_reference_at_worst_m": 0.055925251934289794,
+      "truth_to_reference_at_worst_m": 0.03833290201163541,
+      "lio_error_at_worst_m": 0.01582789937600664,
+      "nav_age_flight_p99_ms": 6.885000000000036,
+      "bridge_delay_p99_ms": 5.813640000000003,
+      "matched_command_samples": 1499,
+      "matched_pva_max_abs": 0.0
+    }
+  ],
+  "startup_gap_audit": {
+    "tag": "imu4ms-20261225-120152-hex4-r3",
+    "mission_score": "pass",
+    "native_contacts": 0,
+    "producer_gap": {
+      "gap_ms": 339.6642340012477,
+      "before_source_us": 15891141,
+      "after_source_us": 15896139
+    },
+    "independent_receive_gap": {
+      "gap_ms": 339.7057219990529,
+      "before_source_us": 15891141,
+      "after_source_us": 15896139
+    },
+    "takeoff_source_us": 29417395,
+    "large_gap_before_takeoff": true,
+    "large_gaps_over_50ms_entire_run": 1,
+    "large_gaps_over_50ms_in_flight": 0,
+    "max_raycast_all_run_ms": 33.791,
+    "max_sensor_scan_all_run_ms": 41.687157,
+    "nearby_scans": [
+      {
+        "t_start_us": "15600000",
+        "cast_ms": "18.893",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "18.004"
+      },
+      {
+        "t_start_us": "15700000",
+        "cast_ms": "18.755",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "17.979"
+      },
+      {
+        "t_start_us": "15800000",
+        "cast_ms": "23.388",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "20.181"
+      },
+      {
+        "t_start_us": "15900000",
+        "cast_ms": "23.027",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "20.080"
+      },
+      {
+        "t_start_us": "16000000",
+        "cast_ms": "-1.000",
+        "points": "0",
+        "reason": "behind",
+        "cast_cpu_ms": "-1.000"
+      },
+      {
+        "t_start_us": "16100000",
+        "cast_ms": "23.386",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "20.495"
+      },
+      {
+        "t_start_us": "16200000",
+        "cast_ms": "19.398",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "18.361"
+      }
+    ],
+    "diagnostic_summary": {
+      "kind": "summary",
+      "frames": 831,
+      "over_threshold_frames": 0,
+      "saved_events": 0,
+      "max_sensor_scan_ms": 41.687157,
+      "stages": {
+        "_cast_trunks_flat": {
+          "calls": 831,
+          "wall_ms": 3.265004999999999,
+          "thread_cpu_ms": 3.447173,
+          "max_wall_ms": 0.013113
+        },
+        "_cast_obbs_flat": {
+          "calls": 6648,
+          "wall_ms": 11595.536510000007,
+          "thread_cpu_ms": 11115.20673800002,
+          "max_wall_ms": 6.247041
+        },
+        "_cast_obbs_banded": {
+          "calls": 831,
+          "wall_ms": 14260.461165,
+          "thread_cpu_ms": 13616.104183999993,
+          "max_wall_ms": 29.086707
+        },
+        "cast": {
+          "calls": 831,
+          "wall_ms": 16393.163336999998,
+          "thread_cpu_ms": 15555.725932000001,
+          "max_wall_ms": 33.775988
+        }
+      },
+      "final_state": {
+        "reported_khz": 4500000,
+        "core_throttle_count": 14896,
+        "package_throttle_count": 38721,
+        "max_rss_kb": 141312
+      }
+    },
+    "kernel_log_query": {
+      "exit_code": 0,
+      "output": "-- No entries --\n"
+    },
+    "conclusion": "confirmed pre-takeoff publication/delivery gap without corresponding 339ms raycast; exact input/scheduling/publish boundary unproven; retain and exclude from full-run continuity acceptance",
+    "no_new_flight_or_parameter_fix": true
+  }
+}

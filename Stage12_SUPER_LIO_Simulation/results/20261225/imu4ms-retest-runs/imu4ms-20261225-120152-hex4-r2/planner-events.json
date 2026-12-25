@@ -1,0 +1,33 @@
+[
+  {
+    "pattern": "Replan over time",
+    "total": 7,
+    "first_examples": [
+      "[WARN] [1798171483.339786270] [fsm_node]:  -- [SUPER] Replan over time(0.15500903129577637 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171502.108580549] [fsm_node]:  -- [SUPER] Replan over time(0.12158417701721191 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171508.382673790] [fsm_node]:  -- [SUPER] Replan over time(0.15412163734436035 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171508.513199424] [fsm_node]:  -- [SUPER] Replan over time(0.12966537475585938 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171508.634400734] [fsm_node]:  -- [SUPER] Replan over time(0.12073707580566406 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171508.822489027] [fsm_node]:  -- [SUPER] Replan over time(0.1875443458557129 s) > limit(0.12 s)!!!! Return FAILED"
+    ]
+  },
+  {
+    "pattern": "COMMITTED-BRAKE: no verified full stop",
+    "total": 0,
+    "first_examples": []
+  },
+  {
+    "pattern": "Path search failed with [NO_PATH]",
+    "total": 0,
+    "first_examples": []
+  },
+  {
+    "pattern": "UNKNOWN",
+    "total": 3,
+    "first_examples": [
+      "[WARN] [1798171477.871489902] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 1.34 s p=[0.10,-5.20,1.88], radius=0.25 m, grid=UNKNOWN.",
+      "[WARN] [1798171480.533828775] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 2.12 s p=[0.02,-8.69,1.88], radius=0.25 m, grid=UNKNOWN.",
+      "[WARN] [1798171483.568484649] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 2.49 s p=[3.33,-8.42,1.88], radius=0.25 m, grid=UNKNOWN."
+    ]
+  }
+]

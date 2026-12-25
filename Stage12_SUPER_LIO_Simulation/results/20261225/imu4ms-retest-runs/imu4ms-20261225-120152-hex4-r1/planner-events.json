@@ -1,0 +1,39 @@
+[
+  {
+    "pattern": "Replan over time",
+    "total": 4,
+    "first_examples": [
+      "[WARN] [1798171387.518685906] [fsm_node]:  -- [SUPER] Replan over time(0.13604736328125 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171388.260789380] [fsm_node]:  -- [SUPER] Replan over time(0.15544629096984863 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171390.030376009] [fsm_node]:  -- [SUPER] Replan over time(0.14748597145080566 s) > limit(0.12 s)!!!! Return FAILED",
+      "[WARN] [1798171395.421219657] [fsm_node]:  -- [SUPER] Replan over time(0.13609647750854492 s) > limit(0.12 s)!!!! Return FAILED"
+    ]
+  },
+  {
+    "pattern": "COMMITTED-BRAKE: no verified full stop",
+    "total": 4,
+    "first_examples": [
+      "[ERROR] [1798171397.136892862] [fsm_node]:  -- [SUPER] COMMITTED-BRAKE: no verified full stop, braking continuously (occupied sample in 0.17 s).",
+      "[ERROR] [1798171397.183556884] [fsm_node]:  -- [SUPER] COMMITTED-BRAKE: no verified full stop, braking continuously (occupied sample in 0.12 s).",
+      "[ERROR] [1798171397.282346198] [fsm_node]:  -- [SUPER] COMMITTED-BRAKE: no verified full stop, braking continuously (occupied sample in 0.02 s).",
+      "[ERROR] [1798171397.382280665] [fsm_node]:  -- [SUPER] COMMITTED-BRAKE: no verified full stop, braking continuously (occupied sample in -0.00 s)."
+    ]
+  },
+  {
+    "pattern": "Path search failed with [NO_PATH]",
+    "total": 1,
+    "first_examples": [
+      "[ERROR] [1798171397.183179443] [fsm_node]:  -- [SUPER] Path search failed with [NO_PATH], force return."
+    ]
+  },
+  {
+    "pattern": "UNKNOWN",
+    "total": 4,
+    "first_examples": [
+      "[WARN] [1798171356.445755961] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 2.06 s p=[-0.33,-5.05,1.88], radius=0.25 m, grid=UNKNOWN.",
+      "[WARN] [1798171360.624879453] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 0.91 s p=[0.38,-8.39,1.88], radius=0.25 m, grid=UNKNOWN.",
+      "[WARN] [1798171364.449162454] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 2.39 s p=[3.28,-8.42,1.88], radius=0.25 m, grid=UNKNOWN.",
+      "[WARN] [1798171382.542816291] [fsm_node]:  -- [SUPER] BODY-CLEARANCE: blocked full trajectory at 3.13 s p=[-6.27,6.62,1.88], radius=0.25 m, grid=UNKNOWN."
+    ]
+  }
+]
