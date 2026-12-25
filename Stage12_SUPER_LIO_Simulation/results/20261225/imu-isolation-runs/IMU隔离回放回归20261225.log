@@ -1,0 +1,12 @@
+test_cpu_slow_scan_does_not_block_imu_delivery (test_imu_delivery_isolation.ImuIsolationTest.test_cpu_slow_scan_does_not_block_imu_delivery) ... /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/src/lidar_imu.py:592: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/worlds/forest_rect14x10_dense.yaml' mode='r' encoding='UTF-8'>
+  cfg = yaml.safe_load(open(args.world)) or {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+{"imu_worker": 1, "real_sensor_loop": true, "flight": false, "pulse_count": 1, "injected_fault": [{"extra_geometry_calls": 8, "wall_ms": 241.80961000092793, "thread_cpu_ms": 226.93968600000014}], "exit_code": 1, "published": 407, "max_publish_gap_ms": 10.917432999121957, "p99_publish_gap_ms": 6.4692069518059725, "monotonic_source_stamps": true, "source_stamp_spacing_p50_us": 4998.0, "gaps_over_50ms": 0}
+ok
+test_five_cpu_slow_scans_do_not_block_imu_delivery (test_imu_delivery_isolation.ImuIsolationTest.test_five_cpu_slow_scans_do_not_block_imu_delivery) ... {"imu_worker": 1, "real_sensor_loop": true, "flight": false, "pulse_count": 5, "injected_fault": [{"extra_geometry_calls": 8, "wall_ms": 258.14280600025086, "thread_cpu_ms": 238.16163700000016}, {"extra_geometry_calls": 8, "wall_ms": 238.94417699921178, "thread_cpu_ms": 222.93534200000042}, {"extra_geometry_calls": 9, "wall_ms": 251.54330000077607, "thread_cpu_ms": 235.93984400000068}, {"extra_geometry_calls": 8, "wall_ms": 257.67602099949727, "thread_cpu_ms": 232.226689}, {"extra_geometry_calls": 9, "wall_ms": 233.22692499641562, "thread_cpu_ms": 212.45565900000062}], "exit_code": 1, "published": 458, "max_publish_gap_ms": 10.495016002096236, "p99_publish_gap_ms": 6.455500042357016, "monotonic_source_stamps": true, "source_stamp_spacing_p50_us": 4998.0, "gaps_over_50ms": 0}
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.603s
+
+OK

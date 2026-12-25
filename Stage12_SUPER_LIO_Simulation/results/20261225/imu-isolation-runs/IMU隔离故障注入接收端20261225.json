@@ -1,0 +1,55 @@
+{
+  "max_publish_gap_ms": 12.329479999607429,
+  "p99_gap_bucket_upper_ms": 8.0,
+  "gaps_over_10ms": 11,
+  "gaps_over_20ms": 0,
+  "gaps_over_50ms": 0,
+  "non_monotonic_source_stamps": 0,
+  "largest_gaps": [
+    {
+      "gap_ms": 12.329479999607429,
+      "before_source_us": 63059766,
+      "after_source_us": 63064764
+    },
+    {
+      "gap_ms": 10.895047002122737,
+      "before_source_us": 10245900,
+      "after_source_us": 10250898
+    },
+    {
+      "gap_ms": 10.729939000157174,
+      "before_source_us": 52903830,
+      "after_source_us": 52908828
+    },
+    {
+      "gap_ms": 10.623038004268892,
+      "before_source_us": 70296870,
+      "after_source_us": 70301868
+    },
+    {
+      "gap_ms": 10.616291998303495,
+      "before_source_us": 33681522,
+      "after_source_us": 33686520
+    },
+    {
+      "gap_ms": 10.50473700161092,
+      "before_source_us": 36160530,
+      "after_source_us": 36165528
+    },
+    {
+      "gap_ms": 10.399000995676033,
+      "before_source_us": 27888840,
+      "after_source_us": 27893838
+    },
+    {
+      "gap_ms": 10.30006300425157,
+      "before_source_us": 22985802,
+      "after_source_us": 22990800
+    }
+  ],
+  "received_count": 16583,
+  "measurement": "independent ROS subscriber callback timing",
+  "first_source_us": 4813074,
+  "last_source_us": 87689910,
+  "wall_duration_s": 122.17909608999616
+}

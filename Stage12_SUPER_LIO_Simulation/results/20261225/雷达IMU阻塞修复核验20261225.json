@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-25",
+  "confirmed_defect": "legacy main thread blocks IMU publication while raycasting",
+  "fix": "independent bounded IMU publication from unchanged real truth samples",
+  "original_209ms_trigger": "not proven; not declared cured",
+  "same_version_ab": {
+    "only_variable": "STAGE12_IMU_WORKER=0 vs 1",
+    "input": "same recorded truth, 20000-ray original geometry, no noise for equality/control",
+    "no_flight": true,
+    "legacy": {
+      "imu_worker": 0,
+      "real_sensor_loop": true,
+      "flight": false,
+      "pulse_count": 1,
+      "injected_fault": [
+        {
+          "extra_geometry_calls": 11,
+          "wall_ms": 220.53677900112234,
+          "thread_cpu_ms": 220.08076099999997
+        }
+      ],
+      "exit_code": 1,
+      "published": 387,
+      "max_publish_gap_ms": 248.67662099859444,
+      "p99_publish_gap_ms": 26.593407651307643,
+      "monotonic_source_stamps": true,
+      "source_stamp_spacing_p50_us": 4998.0,
+      "gaps_over_50ms": 1
+    },
+    "independent": {
+      "imu_worker": 1,
+      "real_sensor_loop": true,
+      "flight": false,
+      "pulse_count": 1,
+      "injected_fault": [
+        {
+          "extra_geometry_calls": 11,
+          "wall_ms": 228.2912459995714,
+          "thread_cpu_ms": 221.8960509999999
+        }
+      ],
+      "exit_code": 1,
+      "published": 392,
+      "max_publish_gap_ms": 7.505098998080939,
+      "p99_publish_gap_ms": 5.783858294307722,
+      "monotonic_source_stamps": true,
+      "source_stamp_spacing_p50_us": 4998.0,
+      "gaps_over_50ms": 0
+    },
+    "both_faults_are_real_repeated_geometry_cpu_work": true,
+    "original_host_and_score_thresholds_unchanged": true
+  },
+  "consecutive_cpu_pulses": {
+    "imu_worker": 1,
+    "real_sensor_loop": true,
+    "flight": false,
+    "pulse_count": 5,
+    "injected_fault": [
+      {
+        "extra_geometry_calls": 8,
+        "wall_ms": 258.14280600025086,
+        "thread_cpu_ms": 238.16163700000016
+      },
+      {
+        "extra_geometry_calls": 8,
+        "wall_ms": 238.94417699921178,
+        "thread_cpu_ms": 222.93534200000042
+      },
+      {
+        "extra_geometry_calls": 9,
+        "wall_ms": 251.54330000077607,
+        "thread_cpu_ms": 235.93984400000068
+      },
+      {
+        "extra_geometry_calls": 8,
+        "wall_ms": 257.67602099949727,
+        "thread_cpu_ms": 232.226689
+      },
+      {
+        "extra_geometry_calls": 9,
+        "wall_ms": 233.22692499641562,
+        "thread_cpu_ms": 212.45565900000062
+      }
+    ],
+    "exit_code": 1,
+    "published": 458,
+    "max_publish_gap_ms": 10.495016002096236,
+    "p99_publish_gap_ms": 6.455500042357016,
+    "monotonic_source_stamps": true,
+    "source_stamp_spacing_p50_us": 4998.0,
+    "gaps_over_50ms": 0
+  },
+  "core_math_config_and_scoring_unchanged": {
+    "hku_super/super_planner/src/super_core/super_planner.cpp": true,
+    "hku_super/config/super_planner_sitl_2ms.yaml": true,
+    "hku_super/config/super_planner_sitl_4ms.yaml": true,
+    "sim/src/raycast.py": true,
+    "calib/calib.json": true,
+    "scripts/score_sitl.py": true
+  },
+  "full_gate_pass": true,
+  "default_mode": "independent",
+  "rollback": "STAGE12_IMU_WORKER=0",
+  "normal_fault_injection_default_ms": 0,
+  "noise_parameters_unchanged": true,
+  "noise_draw_interleaving_may_differ": true,
+  "previous_4ms_retest_precedes_this_fix": true,
+  "runs": [
+    {
+      "tag": "imu-isolation-pulse-20261225",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-isolation-pulse-20261225-01-01",
+      "deliberate_fault_injection": true,
+      "fault": {
+        "kind": "explicit_validation_cpu_pulse",
+        "requested_cpu_ms": 210.0,
+        "scan_index": 320,
+        "extra_identical_geometry_calls": 11,
+        "wall_ms": 239.12480299622985,
+        "thread_cpu_ms": 227.15675000000067
+      },
+      "mission_score": "pass",
+      "landed": true,
+      "waypoints": [
+        6,
+        6
+      ],
+      "tap_contacts": 0,
+      "native_contacts": 0,
+      "native_min_clearance_m": 0.00791430281798805,
+      "host_gate_pass": false,
+      "combined_acceptance_pass": false,
+      "health": "health: lio=15244 setpoints=4846 super_ref=5351 waypoints=6 rtf=1.0016 flight_rtf=0.9998 lidar[cast_p50_ms=20.325 cast_max_ms=259.591 skipped=1 coverage=536/536 ticks]",
+      "producer": {
+        "published": 16653,
+        "max_publish_gap_ms": 10.660199994163122,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 6,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.660199994163122,
+            "before_source_us": 52903830,
+            "after_source_us": 52908828
+          },
+          {
+            "gap_ms": 10.653632001776714,
+            "before_source_us": 70296870,
+            "after_source_us": 70301868
+          },
+          {
+            "gap_ms": 10.535264998907223,
+            "before_source_us": 40503792,
+            "after_source_us": 40508790
+          },
+          {
+            "gap_ms": 10.180859004321974,
+            "before_source_us": 19312272,
+            "after_source_us": 19317270
+          },
+          {
+            "gap_ms": 10.124078005901538,
+            "before_source_us": 87210102,
+            "after_source_us": 87215100
+          },
+          {
+            "gap_ms": 10.099466999236029,
+            "before_source_us": 19907034,
+            "after_source_us": 19912032
+          },
+          {
+            "gap_ms": 9.907334002491552,
+            "before_source_us": 41098554,
+            "after_source_us": 41103552
+          },
+          {
+            "gap_ms": 9.725791001983453,
+            "before_source_us": 21996198,
+            "after_source_us": 22001196
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "independent_receiver": {
+        "max_publish_gap_ms": 12.329479999607429,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 11,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 12.329479999607429,
+            "before_source_us": 63059766,
+            "after_source_us": 63064764
+          },
+          {
+            "gap_ms": 10.895047002122737,
+            "before_source_us": 10245900,
+            "after_source_us": 10250898
+          },
+          {
+            "gap_ms": 10.729939000157174,
+            "before_source_us": 52903830,
+            "after_source_us": 52908828
+          },
+          {
+            "gap_ms": 10.623038004268892,
+            "before_source_us": 70296870,
+            "after_source_us": 70301868
+          },
+          {
+            "gap_ms": 10.616291998303495,
+            "before_source_us": 33681522,
+            "after_source_us": 33686520
+          },
+          {
+            "gap_ms": 10.50473700161092,
+            "before_source_us": 36160530,
+            "after_source_us": 36165528
+          },
+          {
+            "gap_ms": 10.399000995676033,
+            "before_source_us": 27888840,
+            "after_source_us": 27893838
+          },
+          {
+            "gap_ms": 10.30006300425157,
+            "before_source_us": 22985802,
+            "after_source_us": 22990800
+          }
+        ],
+        "received_count": 16583,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4813074,
+        "last_source_us": 87689910,
+        "wall_duration_s": 122.17909608999616
+      },
+      "planner_timeout_logs": 2,
+      "unknown_blocks": 5,
+      "classification": "explicit fault-injection validation; excluded from success statistics"
+    },
+    {
+      "tag": "imu-isolation-normal-20261225",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-isolation-normal-20261225-01-01",
+      "deliberate_fault_injection": false,
+      "fault": null,
+      "mission_score": "fail",
+      "landed": true,
+      "waypoints": [
+        1,
+        6
+      ],
+      "tap_contacts": 0,
+      "native_contacts": 0,
+      "native_min_clearance_m": 1.066165788492101,
+      "host_gate_pass": true,
+      "combined_acceptance_pass": false,
+      "health": "health: lio=7585 setpoints=805 super_ref=0 waypoints=1 rtf=1.0030 flight_rtf=0.9998 lidar[cast_p50_ms=18.107 cast_max_ms=20.763 skipped=0 coverage=132/132 ticks]",
+      "producer": {
+        "published": 8842,
+        "max_publish_gap_ms": 10.366319998865947,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 1,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.366319998865947,
+            "before_source_us": 13697852,
+            "after_source_us": 13702850
+          },
+          {
+            "gap_ms": 9.813145996304229,
+            "before_source_us": 33215042,
+            "after_source_us": 33220040
+          },
+          {
+            "gap_ms": 9.795272999326698,
+            "before_source_us": 13248032,
+            "after_source_us": 13253030
+          },
+          {
+            "gap_ms": 9.789471994736232,
+            "before_source_us": 26197850,
+            "after_source_us": 26202848
+          },
+          {
+            "gap_ms": 9.697574998426717,
+            "before_source_us": 6465746,
+            "after_source_us": 6470744
+          },
+          {
+            "gap_ms": 9.62917099968763,
+            "before_source_us": 30271220,
+            "after_source_us": 30276218
+          },
+          {
+            "gap_ms": 9.474874001170974,
+            "before_source_us": 45520118,
+            "after_source_us": 45525116
+          },
+          {
+            "gap_ms": 9.38570099970093,
+            "before_source_us": 34009724,
+            "after_source_us": 34014722
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "independent_receiver": {
+        "max_publish_gap_ms": 10.653475997969508,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 5,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.653475997969508,
+            "before_source_us": 39517520,
+            "after_source_us": 39522518
+          },
+          {
+            "gap_ms": 10.646075003023725,
+            "before_source_us": 42306404,
+            "after_source_us": 42311402
+          },
+          {
+            "gap_ms": 10.538850001466926,
+            "before_source_us": 13697852,
+            "after_source_us": 13702850
+          },
+          {
+            "gap_ms": 10.158245000638999,
+            "before_source_us": 30271220,
+            "after_source_us": 30276218
+          },
+          {
+            "gap_ms": 10.0558730046032,
+            "before_source_us": 13248032,
+            "after_source_us": 13253030
+          },
+          {
+            "gap_ms": 9.906048995617311,
+            "before_source_us": 34849388,
+            "after_source_us": 34854386
+          },
+          {
+            "gap_ms": 9.874151997792069,
+            "before_source_us": 37508324,
+            "after_source_us": 37513322
+          },
+          {
+            "gap_ms": 9.848198002146091,
+            "before_source_us": 33215042,
+            "after_source_us": 33220040
+          }
+        ],
+        "received_count": 8838,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4501532,
+        "last_source_us": 48668858,
+        "wall_duration_s": 123.37038820900489
+      },
+      "planner_timeout_logs": 0,
+      "unknown_blocks": 15,
+      "classification": "normal nominal sensor validation; original mission failure retained"
+    }
+  ],
+  "review_hardening": {
+    "admission_close_race_fixed": true,
+    "optional_diagnostic_io_preserves_primary_error": true,
+    "ros_cleanup_after_worker_stop": true,
+    "worker_tests_passed": 4,
+    "cleanup_tests_passed": 2,
+    "new_boundary_tests_failed_before_fix": 3,
+    "independent_reviewer_approved_both_findings": true,
+    "full_gate_rerun_after_hardening": true,
+    "replay_rerun_after_hardening": true,
+    "live_flights_precede_shutdown_hardening": true
+  }
+}

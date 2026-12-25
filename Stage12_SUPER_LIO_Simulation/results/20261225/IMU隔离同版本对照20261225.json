@@ -1,0 +1,47 @@
+{
+  "only_variable": "STAGE12_IMU_WORKER=0 vs 1",
+  "input": "same recorded truth, 20000-ray original geometry, no noise for equality/control",
+  "no_flight": true,
+  "legacy": {
+    "imu_worker": 0,
+    "real_sensor_loop": true,
+    "flight": false,
+    "pulse_count": 1,
+    "injected_fault": [
+      {
+        "extra_geometry_calls": 11,
+        "wall_ms": 220.53677900112234,
+        "thread_cpu_ms": 220.08076099999997
+      }
+    ],
+    "exit_code": 1,
+    "published": 387,
+    "max_publish_gap_ms": 248.67662099859444,
+    "p99_publish_gap_ms": 26.593407651307643,
+    "monotonic_source_stamps": true,
+    "source_stamp_spacing_p50_us": 4998.0,
+    "gaps_over_50ms": 1
+  },
+  "independent": {
+    "imu_worker": 1,
+    "real_sensor_loop": true,
+    "flight": false,
+    "pulse_count": 1,
+    "injected_fault": [
+      {
+        "extra_geometry_calls": 11,
+        "wall_ms": 228.2912459995714,
+        "thread_cpu_ms": 221.8960509999999
+      }
+    ],
+    "exit_code": 1,
+    "published": 392,
+    "max_publish_gap_ms": 7.505098998080939,
+    "p99_publish_gap_ms": 5.783858294307722,
+    "monotonic_source_stamps": true,
+    "source_stamp_spacing_p50_us": 4998.0,
+    "gaps_over_50ms": 0
+  },
+  "both_faults_are_real_repeated_geometry_cpu_work": true,
+  "original_host_and_score_thresholds_unchanged": true
+}

@@ -1,0 +1,26 @@
+test_optional_diagnostic_failure_does_not_abort_normal_cleanup (test_imu_shutdown.ImuShutdownTest.test_optional_diagnostic_failure_does_not_abort_normal_cleanup) ... /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/src/lidar_imu.py:592: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/worlds/forest_rect14x10_dense.yaml' mode='r' encoding='UTF-8'>
+  cfg = yaml.safe_load(open(args.world)) or {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup (test_imu_shutdown.ImuShutdownTest.test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup) ... FAIL
+
+======================================================================
+FAIL: test_optional_diagnostic_failure_does_not_abort_normal_cleanup (test_imu_shutdown.ImuShutdownTest.test_optional_diagnostic_failure_does_not_abort_normal_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_shutdown.py", line 57, in test_optional_diagnostic_failure_does_not_abort_normal_cleanup
+    self.assertIsNone(error)
+AssertionError: IsADirectoryError(21, 'Is a directory') is not None
+
+======================================================================
+FAIL: test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup (test_imu_shutdown.ImuShutdownTest.test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_shutdown.py", line 49, in test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup
+    self.assertIsInstance(error,RuntimeError)
+AssertionError: IsADirectoryError(21, 'Is a directory') is not an instance of <class 'RuntimeError'>
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.814s
+
+FAILED (failures=2)

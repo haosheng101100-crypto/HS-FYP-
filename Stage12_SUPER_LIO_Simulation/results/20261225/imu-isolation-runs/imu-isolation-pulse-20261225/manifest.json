@@ -1,0 +1,116 @@
+{
+ "tag": "imu-isolation-pulse-20261225-01-01",
+ "repo": {
+  "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm",
+  "head": "16d40cb63d73c996e641eca7b4d34a5b08f79c8b",
+  "dirty_files": 8,
+  "dirty_paths": [
+   "hku_super/rog_map/CMakeLists.txt",
+   "scripts/viz_bridge.py",
+   "sim/src/lidar_imu.py",
+   "sim/src/world_markers.py",
+   "sim/src/imu_delivery.py",
+   "sim/src/raycast_cpu_pulse.py",
+   "sim/src/scan_diagnostics.py",
+   "sim/worlds/stage12_diag_open.yaml"
+  ]
+ },
+ "paths": {
+  "DSH_ROOT": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm",
+  "SUPER_PLANNER_ROOT": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/hku_super",
+  "SLAM_ROOT": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/slam",
+  "SIM_ROOT": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim",
+  "ARDUPILOT_DIR": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/fcu_interface",
+  "WS_SUPER": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ws_super",
+  "LIO_WS": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/lio_ws",
+  "ARDUPILOT_ROOT": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot",
+  "LIO_LOGS": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs",
+  "CALIB_FILE": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/calib/calib.json",
+  "MID360_PATTERN": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/pattern/mid360_pattern.csv",
+  "PLANNER": "custom",
+  "SUPER_CONFIG": "super_planner_sitl_2ms.yaml",
+  "WORLD_NAME": "forest_rect14x10_dense.yaml",
+  "WAYPOINTS": "",
+  "LAPS": "1",
+  "Z_M": null,
+  "BRIDGE_FIELDS": "posvelacc",
+  "NAV_LEAD_S": "0",
+  "NAV_GATE_MPS": null,
+  "NAV_SKIP_MAX": null,
+  "LIDAR_POINTS": "20000",
+  "GEOFENCE_M": "9.0",
+  "TRUTH_SRC": "tap",
+  "TAP_FANOUT_DECIMATE": "2",
+  "SUPER_SITL_TILT_LEAD_S": "0.060",
+  "PASS_BY_M": "0.34",
+  "PASS_BY_LONG_M": "0.55",
+  "PRE_GOAL_M": null,
+  "ARRIVE_M": "0.36",
+  "FINAL_ARRIVE_M": null,
+  "ADVANCE_LOOKAHEAD_S": null,
+  "ADVANCE_MARGIN_M": null,
+  "DISPATCH_LOOKAHEAD": null,
+  "GOAL_SWITCH_YAW_GATE_DEG": null,
+  "GOAL_SWITCH_YAW_GATE_HOLD_S": null,
+  "REF_WASHOUT_TAU": null,
+  "REF_WASHOUT_VMAX": null,
+  "REF_NO_RETRACT": null,
+  "REF_ALONG_FLOOR": null,
+  "REF_GOV_ALONG": null,
+  "REF_MAX_MPS": null,
+  "REPLAN_RATE": null,
+  "GOAL_PVA": null,
+  "CORNER_MODE": null,
+  "CORNER_SPEED": null,
+  "CORNER_SPEED_LIST": null,
+  "SETTLE_S": "0.6",
+  "SETTLE_SPEED": "0.30",
+  "HOLD_S": "0",
+  "WARMUP_SECS": null,
+  "EXTRA_PARMS": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/fcu_interface/params/guided_limits_pva_2ms_pos22.parm"
+ },
+ "planner": {
+  "fsm_node": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ws_super/install/super_planner/lib/super_planner/fsm_node",
+  "fsm_node_sha256": "77f9250424c4a31c2814e995710436259fb56f466ab8e59d43c6a99850213c69",
+  "config_src": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/hku_super/config/super_planner_sitl_2ms.yaml",
+  "config_sha256": "59e2b6fc830e49bee77acc6ddf200289709522feeeb14d0d5a96b3cc33c2435f"
+ },
+ "lio": {
+  "node": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/lio_ws/install/super_lio/lib/super_lio/super_lio_node",
+  "sha256": "f00cc82f667bd34d7b8776179159371134ab56796198bcb500ea3e32c07677ee"
+ },
+ "world": {
+  "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/worlds/forest_rect14x10_dense.yaml",
+  "sha256": "f0d4edc6ffa99fe143748784aa0fe4e7ca5062c409d4cf99e1e4cccc745585b7"
+ },
+ "calib": {
+  "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/calib/calib.json",
+  "sha256": "5509ccfeb901ab3475fb7ccd144b06bb1e5099b3a9dbedabbdcc2f8fa28550b5"
+ },
+ "parms": [
+  {
+   "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/fcu_interface/params/phase_a_mission_fast.parm",
+   "sha256": "e437e5bfc1af88ee5db6a21d1712e0baa94e1c7ce520fbce69b163f1e269a8dc"
+  },
+  {
+   "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/fcu_interface/params/phase_a_posz_lio.parm",
+   "sha256": "4f546e56567271c103feb15aad7e5d05eb12dd412b6c2118d49de97e1b5f9ec2"
+  },
+  {
+   "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/fcu_interface/params/guided_limits_pva_2ms_pos22.parm",
+   "sha256": "a40320b18b1c0abe51c4083589f20d54e2578ebbb8682b40343284acdbaf90ea"
+  }
+ ],
+ "ardupilot": {
+  "root": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot",
+  "rev": "dbe7921"
+ },
+ "argv": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/scripts/run-mission.sh imu-isolation-pulse-20261225-01-01",
+ "extra": [
+  {
+   "path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot/build/sitl/bin/arducopter.tap-patched",
+   "sha256": "adddb5b0299305f18a2e9325f655cd5ad2dde91556afbf3d3a20796ff553fe6a"
+  }
+ ],
+ "python": "3.12.16"
+}

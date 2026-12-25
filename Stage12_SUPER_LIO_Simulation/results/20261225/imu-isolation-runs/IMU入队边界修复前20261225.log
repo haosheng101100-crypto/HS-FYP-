@@ -1,0 +1,24 @@
+test_concurrent_close_does_not_leave_accepted_sample_after_sentinel (test_independent_imu_stream.IndependentImuTest.test_concurrent_close_does_not_leave_accepted_sample_after_sentinel) ... FAIL
+test_queue_overload_is_bounded_and_reported (test_independent_imu_stream.IndependentImuTest.test_queue_overload_is_bounded_and_reported) ... ok
+test_recorded_order_and_housing_values_match_serial_sensor (test_independent_imu_stream.IndependentImuTest.test_recorded_order_and_housing_values_match_serial_sensor) ... ok
+test_worker_errors_are_reported_to_owner (test_independent_imu_stream.IndependentImuTest.test_worker_errors_are_reported_to_owner) ... ok
+
+======================================================================
+FAIL: test_concurrent_close_does_not_leave_accepted_sample_after_sentinel (test_independent_imu_stream.IndependentImuTest.test_concurrent_close_does_not_leave_accepted_sample_after_sentinel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_independent_imu_stream.py", line 43, in test_concurrent_close_does_not_leave_accepted_sample_after_sentinel
+    self.assertEqual(processed,['last sample'])
+AssertionError: Lists differ: [] != ['last sample']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'last sample'
+
+- []
++ ['last sample']
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.085s
+
+FAILED (failures=1)

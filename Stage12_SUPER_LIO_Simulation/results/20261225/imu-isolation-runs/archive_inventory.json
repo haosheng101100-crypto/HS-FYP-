@@ -1,0 +1,256 @@
+{
+  "scope": "confirmed scan/IMU coupling defect, independent publication fix, bounded evidence",
+  "live_validation_cases": 2,
+  "deliberate_fault_cases": 1,
+  "nominal_cases": 1,
+  "nominal_mission_passes": 0,
+  "original_209ms_trigger": "unproven",
+  "prior_4ms_retest_precedes_fix": true,
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/README.md",
+      "bytes": 5554,
+      "sha256": "3e63c22dfb3df9ce5a04e3541abcbb4c1e718ad1dd712cb6e703ed36b0226a00"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/HANDOFF.md",
+      "bytes": 6931,
+      "sha256": "35b8ebbd48b8ab6e8c1132964b8ca450880e192c06f2e60f8609fc0431f7866e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/README.md",
+      "bytes": 11301,
+      "sha256": "ce8cfca8ea88991a3e7e1f165b6cead8c14673b55f727e39482a4e7ce3b237fe"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/README.md",
+      "bytes": 3785,
+      "sha256": "71432342c8447ef9333c2e6e3375dfb3034983d3fecd32b9e0cef9bc7bb06b5b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/4米每秒修复后复测结论20261225.md",
+      "bytes": 4421,
+      "sha256": "781a969fc52fd7fa6928f8dd2258bce52458f59db7cd26903e9be5222ff05a1e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261224/部署问题与算法问题处理结论.md",
+      "bytes": 7647,
+      "sha256": "24ea08d0a3a67e31d5e03d13629438ebdc447665f6702a427fe31e2f03917f1b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达慢帧与IMU断流修复结论20261225.md",
+      "bytes": 7770,
+      "sha256": "f81c7e9f37c463409ac9d415a1e8ab3372170ff887ac39a23933e8cb64f19167"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达IMU阻塞修复核验20261225.json",
+      "bytes": 12412,
+      "sha256": "a050b8c0435549d4d3e10f484dc82228bfc9f284ac482ddeeb26002ac70a9753"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU隔离同版本对照20261225.json",
+      "bytes": 1316,
+      "sha256": "e1b3cc5b1da586f5be8b3ac8ac8250e04892a21c2b0dd2c97804a74daeb99245"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/IMU连续慢帧隔离复现20261225.json",
+      "bytes": 956,
+      "sha256": "4feb707b85155b5b0c225afabfa611e26f03ab0c4017af18f9b6637b502bee03"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/雷达IMU阻塞累计修复20261225.patch",
+      "bytes": 27977,
+      "sha256": "e741e2b322fbe174e3d792b96f1293713f472431476e7c4cdff3d5d7f9596581"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/score.json",
+      "bytes": 9623,
+      "sha256": "b8e69b151dfb5c2d90d043ee5ff9d02ca6e0b0beb3261def2f10cb3ecb3c4c8a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/manifest.json",
+      "bytes": 5573,
+      "sha256": "b0e7e160dca0b166cd9ce9a9d4f32ef6270c51a1fb297927d8cf5d8b78496ed9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/phase.csv",
+      "bytes": 1071,
+      "sha256": "c9e6e43f867b8e377db6dc83d2a9d70d611077482fc820d3dc97852585db7ea7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/scans.csv",
+      "bytes": 26615,
+      "sha256": "19e9d35f5e72ef7e9bc2a9210dae3e9eb399ba1c9baf6c84a2174b64e92fc6fe"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/scans.csv.imu-delivery.json",
+      "bytes": 1230,
+      "sha256": "62cc9c54de35dec0f7f27625e7cdcf91b7c67c104387af3c85b5f9645dcaee1b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/scans.csv.diagnostics.jsonl",
+      "bytes": 14835,
+      "sha256": "2f679cd2c5eecd36f390a6a7a743972d093b5bee640e830261617bafce4c9cde"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/scans.csv.cpu-pulse.json",
+      "bytes": 208,
+      "sha256": "ff2993d0d50420b1f6cba23ab4aa343064445989cd069ec92e512c4fee352e1f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-pulse-20261225/lifecycle.jsonl",
+      "bytes": 1613,
+      "sha256": "0e7849c128e8032f0f166078fb6fd685b91954c7b3390445f539030faf4a6a80"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/score.json",
+      "bytes": 5164,
+      "sha256": "622cf204feab2216c62caf9eb536b652686a59540b244a2bdf0dea95d009c5ea"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/manifest.json",
+      "bytes": 5719,
+      "sha256": "cb1c2ac61837e95644dce690bffd0c63ca2f8f476e2e0999d0b7a9690dcb5fbd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/phase.csv",
+      "bytes": 795,
+      "sha256": "bb5de3a64b1258a9ee086d12f8883e82637a163026902b0d7c31bdb46dd739a3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/scans.csv",
+      "bytes": 14102,
+      "sha256": "6e906c612afa610eee584ecf1bb030d5a421158489f28caf9a7684646576310a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/scans.csv.imu-delivery.json",
+      "bytes": 1220,
+      "sha256": "0d9d67fe0a3c78e55e40f4605318597018c50dd3100123e16fb1dcd49030cb34"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/scans.csv.diagnostics.jsonl",
+      "bytes": 1112,
+      "sha256": "c99dc252ccf9dd055156b2a4501589097904e39a97b52efe09d0e740ba41d763"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/imu-isolation-normal-20261225/lifecycle.jsonl",
+      "bytes": 1858,
+      "sha256": "28358f57087f146e4267f0fd7325872e94537d27e7a5d64f99d7e237615bb86f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离故障注入接收端20261225.json",
+      "bytes": 1352,
+      "sha256": "804eefa1f589f6e9d198e805552a142ab96c8555586c7167b083359e47564a56"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离正常飞行接收端20261225.json",
+      "bytes": 1347,
+      "sha256": "2a3fe031c492cde71a5f35906965fe954dabfd631937799cfae1ba2a58386dda"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离故障注入飞行20261225.json",
+      "bytes": 78200,
+      "sha256": "8428d69845e31b95dad7dce9e8154877f1005b7e6f990ab67a4c81bc30dda633"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离正常飞行20261225.json",
+      "bytes": 4833,
+      "sha256": "e69f64465a2344f1d8d2b08ac342e2c3a55aabcd396850b15deec92c55ad0091"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离完整回归20261225.log",
+      "bytes": 9361,
+      "sha256": "0a979d7f2d4c927d9baac1172d621ba9eff5f31031d62c1997a6c705e7d133ac"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离回放回归20261225.log",
+      "bytes": 2038,
+      "sha256": "d7942f687cad44162366d822bd1c502839484038b3d12f210a45f637b6341089"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU退出边界修复前20261225.log",
+      "bytes": 2216,
+      "sha256": "1731c5d294cfd2f2dda572bbb8a075d2a8b868698636577eb5350d74e1265ebe"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU入队边界修复前20261225.log",
+      "bytes": 1520,
+      "sha256": "6356c24d9c7734cb1ebe207951dc9a5bd180c5bb3addd99988b2775bff96eca4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/imu-isolation-runs/IMU隔离代码复审20261225.md",
+      "bytes": 1494,
+      "sha256": "59b9de198f36e934415498b7eef086e9099ef26aa4c6242375c6c8afcb2a67cb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261225/详细接续记录.md",
+      "bytes": 26385,
+      "sha256": "080d36f483361e625488cd457f1d2c345bef86249174ddb0fcaa5ae235bbaea1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/run_stage12_current.sh",
+      "bytes": 1727,
+      "sha256": "afc0c25374fd5b6df6b3377f35eed089cc1798af8192cc6dbb16d00139081306"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/run_stage12_visual.sh",
+      "bytes": 9115,
+      "sha256": "495f9d1d68c9f67ba607ca900afcfb38adb9512a5dd48af836ffcde0dd0b5b99"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/sim/src/lidar_imu.py",
+      "bytes": 61625,
+      "sha256": "a787de70081f71f664cedabaa74216fd064a910b9e2788e8fd26b85c535f2fb6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/sim/src/imu_delivery.py",
+      "bytes": 5377,
+      "sha256": "26bc67eca0c8af759812e9298f84be614b73aa32ed2ac51972e84f3a061619ad"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/sim/src/raycast_cpu_pulse.py",
+      "bytes": 1053,
+      "sha256": "7b2ec25099d4a456b7b4d9aa8be98edf1cf3b4274b2235c235d41e7b3d470dbd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/sim/src/scan_diagnostics.py",
+      "bytes": 6437,
+      "sha256": "3034e3c082239d018d08570ef59878df1af831dc5b69eb75429c9b95f0d49669"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/scripts/write_manifest.py",
+      "bytes": 6392,
+      "sha256": "2610cae4124067519f24c0b9a7f4e6d7ac93f8b93850002632395001eb10ec70"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/test_independent_imu_stream.py",
+      "bytes": 4883,
+      "sha256": "4d13d1bf6e61807704de270c6c85436e0d05d9d61a532058a1c8967fe0945400"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/test_imu_shutdown.py",
+      "bytes": 3005,
+      "sha256": "da9aca3a20e554e443b8b2733a5206283db3f1d7ee4a1edd444a1b5be6edafe2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/test_imu_delivery_isolation.py",
+      "bytes": 5167,
+      "sha256": "3382d02faec0bf10013c3899edae8c6dbd5357a970359eebda28ca0bfbdee595"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/compare_imu_modes.py",
+      "bytes": 911,
+      "sha256": "22e7ac24e62458d223e443734c887413db2620ce3f2be166145f6e5c4affc19f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/probe_imu_topic.py",
+      "bytes": 1822,
+      "sha256": "8ea404cecd72de115234778a1ce4d7a4f5132abd7ed6da38c83bd4566b5186ad"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/imu-isolation-20261225/README.md",
+      "bytes": 2269,
+      "sha256": "484ea5642830180547ca966585c400ba657b98ef623df6636f65b672d4b3f509"
+    }
+  ]
+}

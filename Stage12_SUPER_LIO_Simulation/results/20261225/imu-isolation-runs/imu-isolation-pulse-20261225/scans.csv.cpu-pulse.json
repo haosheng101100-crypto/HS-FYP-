@@ -1,0 +1,8 @@
+{
+  "kind": "explicit_validation_cpu_pulse",
+  "requested_cpu_ms": 210.0,
+  "scan_index": 320,
+  "extra_identical_geometry_calls": 11,
+  "wall_ms": 239.12480299622985,
+  "thread_cpu_ms": 227.15675000000067
+}

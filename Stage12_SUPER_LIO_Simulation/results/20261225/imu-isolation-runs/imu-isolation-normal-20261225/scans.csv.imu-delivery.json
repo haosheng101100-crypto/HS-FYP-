@@ -1,0 +1,53 @@
+{
+  "published": 8842,
+  "max_publish_gap_ms": 10.366319998865947,
+  "p99_gap_bucket_upper_ms": 8.0,
+  "gaps_over_10ms": 1,
+  "gaps_over_20ms": 0,
+  "gaps_over_50ms": 0,
+  "non_monotonic_source_stamps": 0,
+  "largest_gaps": [
+    {
+      "gap_ms": 10.366319998865947,
+      "before_source_us": 13697852,
+      "after_source_us": 13702850
+    },
+    {
+      "gap_ms": 9.813145996304229,
+      "before_source_us": 33215042,
+      "after_source_us": 33220040
+    },
+    {
+      "gap_ms": 9.795272999326698,
+      "before_source_us": 13248032,
+      "after_source_us": 13253030
+    },
+    {
+      "gap_ms": 9.789471994736232,
+      "before_source_us": 26197850,
+      "after_source_us": 26202848
+    },
+    {
+      "gap_ms": 9.697574998426717,
+      "before_source_us": 6465746,
+      "after_source_us": 6470744
+    },
+    {
+      "gap_ms": 9.62917099968763,
+      "before_source_us": 30271220,
+      "after_source_us": 30276218
+    },
+    {
+      "gap_ms": 9.474874001170974,
+      "before_source_us": 45520118,
+      "after_source_us": 45525116
+    },
+    {
+      "gap_ms": 9.38570099970093,
+      "before_source_us": 34009724,
+      "after_source_us": 34014722
+    }
+  ],
+  "mode": "independent",
+  "worker_error": null
+}

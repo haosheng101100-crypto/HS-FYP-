@@ -1,0 +1,134 @@
+{
+  "tag": "imu-isolation-normal-20261225",
+  "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-isolation-normal-20261225-01-01",
+  "launcher_exit_code": 2,
+  "monitoring_interval_s": 0.1,
+  "monitoring_cpu": 17,
+  "no_algorithm_or_parameter_change": true,
+  "lifecycle": [
+    {
+      "time_utc": "2026-12-25T03:18:50.920619+00:00",
+      "event": "launcher_started",
+      "detail": "fly",
+      "launcher_pid": 40359,
+      "tag": "imu-isolation-normal-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "imu_worker": "1",
+      "raycast_cpu_pulse_ms": "0",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:18:56.494063+00:00",
+      "event": "rviz_ready",
+      "detail": "40406",
+      "launcher_pid": 40359,
+      "tag": "imu-isolation-normal-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "imu_worker": "1",
+      "raycast_cpu_pulse_ms": "0",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:18:56.518889+00:00",
+      "event": "flight_started",
+      "detail": "40512",
+      "launcher_pid": 40359,
+      "tag": "imu-isolation-normal-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "imu_worker": "1",
+      "raycast_cpu_pulse_ms": "0",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:19:57.722016+00:00",
+      "event": "flight_finished",
+      "detail": "2",
+      "launcher_pid": 40359,
+      "tag": "imu-isolation-normal-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "imu_worker": "1",
+      "raycast_cpu_pulse_ms": "0",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:20:00.742345+00:00",
+      "event": "launcher_exit",
+      "detail": "2",
+      "launcher_pid": 40359,
+      "tag": "imu-isolation-normal-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "imu_worker": "1",
+      "raycast_cpu_pulse_ms": "0",
+      "power_profile": "performance"
+    }
+  ],
+  "elapsed_s": 71.13553875799698,
+  "scan_max_ms": 22.873,
+  "sensor_cpu_reported_min_khz": 797982,
+  "sensor_cpu_reported_max_khz": 4677735,
+  "max_temperature_millicelsius": 102050,
+  "min_memory_available_kb": 15973808,
+  "initial_resources": {
+    "monotonic_s": 37790.833202213,
+    "sensor_cpu_reported_khz": 1776086,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 48000,
+      "/sys/class/thermal/thermal_zone3/temp": 64050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 64000,
+      "/sys/class/thermal/thermal_zone4/temp": 64000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 9109,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 21897
+    },
+    "MemAvailable_kb": 18563632,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=50\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=49"
+  },
+  "final_resources": {
+    "monotonic_s": 37861.968942509,
+    "sensor_cpu_reported_khz": 1195029,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 48000,
+      "/sys/class/thermal/thermal_zone3/temp": 65050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 65000,
+      "/sys/class/thermal/thermal_zone4/temp": 65000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 9556,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 24717
+    },
+    "MemAvailable_kb": 18411628,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=50\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=49"
+  },
+  "triggers": [],
+  "bounded_trigger_context": [],
+  "console_log": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/imu-isolation-normal-20261225.log"
+}

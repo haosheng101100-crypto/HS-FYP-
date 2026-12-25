@@ -1,0 +1,610 @@
+diff --git a/scripts/write_manifest.py b/scripts/write_manifest.py
+index 7c4dc76..2ef50ba 100644
+--- a/scripts/write_manifest.py
++++ b/scripts/write_manifest.py
+@@ -67,6 +67,7 @@ def main():
+             "WS_SUPER", "LIO_WS", "ARDUPILOT_ROOT", "LIO_LOGS", "CALIB_FILE", "MID360_PATTERN",
+             "PLANNER", "SUPER_CONFIG", "WORLD_NAME", "WAYPOINTS", "LAPS", "Z_M", "BRIDGE_FIELDS",
+             "NAV_LEAD_S", "NAV_GATE_MPS", "NAV_SKIP_MAX", "LIDAR_POINTS", "GEOFENCE_M",
++            "STAGE12_IMU_WORKER", "STAGE12_RAYCAST_CPU_PULSE_MS", "STAGE12_RAYCAST_CPU_PULSE_INDEX",
+             "TRUTH_SRC", "TAP_FANOUT_DECIMATE", "SUPER_SITL_TILT_LEAD_S",
+             "PASS_BY_M", "PASS_BY_LONG_M", "PRE_GOAL_M", "ARRIVE_M", "FINAL_ARRIVE_M",
+             "ADVANCE_LOOKAHEAD_S", "ADVANCE_MARGIN_M", "DISPATCH_LOOKAHEAD",
+@@ -75,6 +76,9 @@ def main():
+             "REF_GOV_ALONG", "REF_MAX_MPS", "REPLAN_RATE",
+             "GOAL_PVA", "CORNER_MODE", "CORNER_SPEED", "CORNER_SPEED_LIST", "SETTLE_S",
+             "SETTLE_SPEED", "HOLD_S", "WARMUP_SECS", "EXTRA_PARMS")}
++    for key,default in [('STAGE12_IMU_WORKER','1'),('STAGE12_RAYCAST_CPU_PULSE_MS','0'),
++                        ('STAGE12_RAYCAST_CPU_PULSE_INDEX','320')]:
++        env[key]=os.environ.get(key,default)
+ 
+     # the planner binary actually run (the built fsm_node), and the config it reads
+     fsm = os.path.join(env.get("WS_SUPER") or "", "install/super_planner/lib/super_planner/fsm_node")
+diff --git a/sim/src/lidar_imu.py b/sim/src/lidar_imu.py
+index 1feff27..100cfbc 100644
+--- a/sim/src/lidar_imu.py
++++ b/sim/src/lidar_imu.py
+@@ -41,6 +41,7 @@ import os
+ import socket
+ import sys
+ import time
++import threading
+ 
+ import numpy as np
+ 
+@@ -66,6 +67,17 @@ except ImportError:                            # pragma: no cover
+ 
+ 
+ # --------------------------------------------------------------------------- truth buffer
++def decode_truth_sample(data):
++    if isinstance(data, tuple):
++        _, stamp, p, v, q, gyro, accel = data
++        return (int(stamp), *(np.asarray(x,dtype=float) for x in (p,v,q,gyro,accel)))
++    parts = data.decode("ascii", "replace").split()
++    if len(parts) != 19 or parts[0] != "TAP":
++        return None
++    values = np.array(parts[2:19],dtype=float)
++    return int(values[0]), values[1:4], values[4:7], values[7:11], values[11:14], values[14:17]
++
++
+ class TruthBuffer:
+     """The tap's samples, with pose interpolation at any instant inside the window.
+ 
+@@ -663,16 +675,31 @@ def main() -> int:
+                     gyro_bias=0.0 if args.no_noise else args.gyro_bias,
+                     accel_bias=0.0 if args.no_noise else args.accel_bias,
+                     rate_hz=args.imu_hz)
++    if os.environ.get('STAGE12_SCAN_DIAGNOSTICS') == '1' and args.scan_csv:
++        import scan_diagnostics
++        scan_diagnostics.attach(raycast, sensor, args.scan_csv + '.diagnostics.jsonl')
++    pulse_ms=float(os.environ.get('STAGE12_RAYCAST_CPU_PULSE_MS','0'))
++    if pulse_ms>0:
++        import raycast_cpu_pulse
++        raycast_cpu_pulse.install(raycast,pulse_ms,int(os.environ.get('STAGE12_RAYCAST_CPU_PULSE_INDEX','320')),
++            args.scan_csv+'.cpu-pulse.json' if args.scan_csv else None)
+     print("noise: range sigma %.4f m, gyro %.4f rad/s, accel %.4f m/s^2 per sample (density "
+           "%.4f / %.3f at %.1f Hz), bias gyro %.4f accel %.4f%s"
+           % (sensor.range_noise, sensor.gyro_sigma, sensor.accel_sigma, args.gyro_noise,
+              args.accel_noise, args.imu_hz, args.gyro_bias, args.accel_bias,
+              "  [DISABLED]" if args.no_noise else ""), flush=True)
+     incoming = []
++    imu_stream = None
++    truth_lock = threading.Lock()
++    def enqueue_truth(data):
++        with truth_lock:
++            incoming.append(data)
++            if imu_stream is not None:
++                imu_stream.submit(data)
+     if args.truth_topic:
+         # PHASE 1b: the reconstructed SIM_STATE truth arrives over ROS from our own MAVLink client.
+         def _truth_cb(t_us, p, v, q, w, a):
+-            incoming.append(("ros", t_us, p, v, q, w, a))
++            enqueue_truth(("ros", t_us, p, v, q, w, a))
+             if os.environ.get("TRUTH_DEBUG") and not getattr(_truth_cb, "_dbg", False):
+                 _truth_cb._dbg = True
+                 print("  TRUTH_DEBUG first paired sample t_us=%d queue=%d" % (t_us, len(incoming)),
+@@ -682,6 +709,21 @@ def main() -> int:
+                      truth_cb=_truth_cb)
+     else:
+         out = RosOut(args.cloud_topic, args.imu_topic, args.frame)
++    from imu_delivery import ImuDeliveryStats, IndependentImu
++    delivery_stats = ImuDeliveryStats()
++    original_imu = out.imu
++    def tracked_imu(stamp, gyro, accel):
++        original_imu(stamp,gyro,accel)
++        delivery_stats.observe(stamp)
++    out.imu = tracked_imu
++    if os.environ.get('STAGE12_IMU_WORKER','1') == '1':
++        with truth_lock:
++            imu_stream = IndependentImu(sensor,decode_truth_sample,out.imu,args.imu_hz,imu_decimation)
++            for item in incoming:
++                imu_stream.submit(item)
++        print('  IMU delivery: independent publisher; raycast remains on the scan thread',flush=True)
++    else:
++        print('  IMU delivery: legacy shared scan/publish thread',flush=True)
+     stop = install_stop_handler()
+ 
+     sock = None
+@@ -700,7 +742,6 @@ def main() -> int:
+         # starved the LIO, which made the FCU report "VisOdom: not healthy", which aborted every flight.
+         # A thread that only reads the socket and appends parsed samples cannot be starved by the caster,
+         # and the parsing is light enough to interleave with numpy's GIL-free stretches.
+-        import threading
+         stop_reader = threading.Event()
+ 
+         def reader():
+@@ -711,7 +752,7 @@ def main() -> int:
+                     continue
+                 except OSError:
+                     break
+-                incoming.append(data)
++                enqueue_truth(data)
+ 
+         reader_thread = threading.Thread(target=reader, daemon=True)
+         reader_thread.start()
+@@ -761,28 +802,18 @@ def main() -> int:
+           flush=True)
+ 
+     # ==========================================================================================
+-    # THE LOOP IS SPLIT IN TWO, AND THE ORDER IS THE WHOLE POINT
+-    #
+-    # MEASURED (docs/FLIGHT-ANALYSIS.md 17.11): raycast.cast is a BLAS-thread-parallel kernel that
+-    # takes ~15 ms on a good run and ~130 ms when its thread pool cannot rendezvous, and
+-    # Sensor.scan additionally pays pose_at over every point (6.8 ms).  The old loop interleaved
+-    # that work with the IMU stream ONE TAP LINE AT A TIME, so one slow scan stalled the IMU for
+-    # exactly as long as the scan ran.  MEASURED on the same report line: `cast 122 ms` with
+-    # `imu 65 Hz`, versus `imu 196 Hz` whenever the cast was 16 ms.
+-    #
+-    # That coupling is the wrong way round.  A lidar-inertial filter tolerates a slow -- or even
+-    # a DROPPED -- scan; it does NOT tolerate an irregular IMU, because both the point de-skew
+-    # and the propagation between scans are driven by IMU timestamps.  So the cheap, must-be-
+-    # steady stream is served first and never waits.
+-    #
+-    # The sensor rates are NOT touched here.  10 Hz scan / 200 Hz IMU / 20000 points come from
+-    # the hardware and from the command line.
++    # The legacy ordered loop still blocks IMU delivery while casting. Its rollback path is
++    # retained below, but default IMU delivery now runs from the same truth input on its own
++    # worker. A scan overrun therefore does not withhold the next real IMU samples.
++    # No samples are invented or interpolated; rates and noise parameters remain unchanged.
+     # ==========================================================================================
+     scan_win_us = int(round(times[-1] * 1e6))
+     MAX_DRAIN = 400            # bound one catch-up so the report/stop checks still run promptly
+ 
+     try:
+         while not stop["flag"]:
++            if imu_stream is not None:
++                imu_stream.check()
+             # The truth thread owns callbacks. The main loop only publishes.
+             drained = 0
+             t_last = None
+@@ -791,32 +822,16 @@ def main() -> int:
+             #      ~31 us of arithmetic per line, no ROS spin, no scan.  Nothing here can block.
+             while incoming and drained < MAX_DRAIN:
+                 data = incoming.pop(0)
+-                if isinstance(data, tuple):
+-                    # ROS truth item from RosOut._truth_cb: already in the tap's NED/FRD convention
+-                    _, t_us, p_ned, v_ned, q_ned, gyro, accel = data
+-                    t_us = int(t_us)
+-                    p_ned = np.asarray(p_ned, float)
+-                    v_ned = np.asarray(v_ned, float)
+-                    q_ned = np.asarray(q_ned, float)
+-                    gyro = np.asarray(gyro, float)
+-                    accel = np.asarray(accel, float)
+-                else:
+-                    parts = data.decode("ascii", "replace").split()
+-                    if len(parts) != 19 or parts[0] != "TAP":
+-                        continue
+-                    # ONE conversion for the 17 numbers, instead of 18 float() calls spread over
+-                    # six list comprehensions (this is on the 200 Hz path, so it is worth it)
+-                    vals = np.array(parts[2:19], dtype=float)
+-                    t_us = int(vals[0])
+-                    p_ned, v_ned = vals[1:4], vals[4:7]
+-                    q_ned = vals[7:11]
+-                    gyro, accel = vals[11:14], vals[14:17]
++                sample = decode_truth_sample(data)
++                if sample is None:
++                    continue
++                t_us, p_ned, v_ned, q_ned, gyro, accel = sample
+                 p_w, v_w, q_w = frames.wire_to_world(p_ned, v_ned, q_ned)
+                 buf.add(t_us, p_w, v_w, q_w, gyro, accel)
+                 drained += 1
+                 t_last = t_us
+ 
+-                if imu_every is None:
++                if imu_stream is None and imu_every is None:
+                     rate_probe.append(t_us)
+                     if len(rate_probe) >= 40 and rate_probe[-1] > rate_probe[0]:
+                         tap_hz = (len(rate_probe) - 1) * 1e6 / (rate_probe[-1] - rate_probe[0])
+@@ -831,13 +846,16 @@ def main() -> int:
+ 
+                 # IMU: decimate the tap (never interpolate across real samples)
+                 imu_counter += 1
+-                if imu_every is not None and imu_counter % imu_every == 0:
++                if imu_stream is None and imu_every is not None and imu_counter % imu_every == 0:
+                     i = len(buf.t) - 1
+                     t_i, w_i, a_i = sensor.imu_sample(buf, i)
+                     out.imu(t_i, w_i, a_i)
+                     imu_published += 1
+ 
+             now = time.monotonic()
++            if imu_stream is not None:
++                imu_every, imu_rate_hz = imu_stream.imu_every, imu_stream.imu_rate_hz
++                rate_probe, imu_published = imu_stream.rate_probe, imu_stream.published
+ 
+             if drained == 0:
+                 if now - t_start_wall > 20.0 and scans == 0:
+@@ -918,14 +936,57 @@ def main() -> int:
+     except KeyboardInterrupt:
+         print("\ninterrupted", flush=True)
+     finally:
++        primary_error = sys.exc_info()[1]
++        cleanup_errors = []
++        def cleanup(action):
++            try:
++                action()
++            except Exception as exc:
++                cleanup_errors.append(exc)
++                print("  WARNING: sensor cleanup failed: %s" % exc, flush=True)
+         if sock is not None:
+             stop_reader.set()
+-            sock.close()
+-        if scan_fh is not None:
+-            scan_fh.flush()
+-            scan_fh.close()
++            cleanup(sock.close)
++            cleanup(lambda: reader_thread.join(timeout=1))
++        if imu_stream is not None:
++            cleanup(imu_stream.close)
++            imu_every, imu_rate_hz = imu_stream.imu_every, imu_stream.imu_rate_hz
++            rate_probe, imu_published = imu_stream.rate_probe, imu_stream.published
++        try:
++            if args.scan_csv:
++                import json
++                summary=delivery_stats.summary()
++                summary['mode']='independent' if imu_stream is not None else 'legacy'
++                summary['worker_error']=None if imu_stream is None or imu_stream.error is None else repr(imu_stream.error)
++                try:
++                    with open(args.scan_csv+'.imu-delivery.json','w') as handle:
++                        json.dump(summary,handle,indent=2)
++                except OSError as exc:
++                    print("  WARNING: cannot write IMU delivery summary: %s" % exc, flush=True)
++        finally:
++            try:
++                if scan_fh is not None:
++                    try:
++                        scan_fh.flush()
++                    finally:
++                        scan_fh.close()
++            except OSError as exc:
++                print("  WARNING: cannot finish scan CSV: %s" % exc, flush=True)
++            finally:
++                if imu_stream is None or not imu_stream.thread.is_alive():
++                    cleanup(out.shutdown)
++                else:
++                    # Never destroy ROS underneath a publisher that has not stopped.
++                    cleanup_errors.append(RuntimeError('IMU worker still active; ROS teardown withheld'))
++        if primary_error is None:
++            if imu_stream is not None:
++                imu_stream.check()
++            if cleanup_errors:
++                raise cleanup_errors[0]
+ 
+     wall = time.monotonic() - t_start_wall
++    if imu_stream is not None:
++        imu_stream.check()
+     print("\nsim/lidar_imu report")
+     print("  scans          %d in %.2f s wall (%.2f Hz)" % (scans, wall, scans / max(1e-9, wall)))
+     print("  points         %d total, %d per scan HIT of %d rays (%.1f %% of the rays return)"
+@@ -953,7 +1014,6 @@ def main() -> int:
+     hit_frac = per_scan / max(1, len(rays))
+     ok = (scans >= 1 and skipped_scans == 0 and 0.05 <= hit_frac <= 1.0 and per_scan >= 500.0)
+     print("GATE: %s" % ("PASS" if ok else "FAIL"))
+-    out.shutdown()
+     return 0 if ok else 1
+ 
+ 
+diff --git a/sim/src/imu_delivery.py b/sim/src/imu_delivery.py
+new file mode 100644
+index 0000000..5862dd9
+--- /dev/null
++++ b/sim/src/imu_delivery.py
+@@ -0,0 +1,127 @@
++"""Bounded independent IMU delivery; no fabricated, reordered or interpolated samples."""
++import heapq
++import math
++import queue
++import threading
++import time
++from types import SimpleNamespace
++import numpy as np
++
++
++class ImuDeliveryStats:
++    def __init__(self):
++        self.count=0
++        self.previous=None
++        self.histogram=[0]*2001
++        self.maximum_ms=0.0
++        self.over_10=self.over_20=self.over_50=self.non_monotonic=0
++        self.largest=[]
++
++    def observe(self,stamp):
++        now=time.monotonic()
++        self.count+=1
++        if self.previous is not None:
++            wall,old_stamp=self.previous
++            gap=(now-wall)*1000
++            self.maximum_ms=max(self.maximum_ms,gap)
++            self.histogram[min(int(gap/.5),2000)]+=1
++            self.over_10+=gap>10
++            self.over_20+=gap>20
++            self.over_50+=gap>50
++            self.non_monotonic+=stamp<=old_stamp
++            item=(gap,int(old_stamp),int(stamp))
++            if len(self.largest)<8:heapq.heappush(self.largest,item)
++            elif item>self.largest[0]:heapq.heapreplace(self.largest,item)
++        self.previous=(now,int(stamp))
++
++    def summary(self):
++        target=math.ceil(sum(self.histogram)*.99)
++        cumulative=0
++        p99=None
++        for index,count in enumerate(self.histogram):
++            cumulative+=count
++            if target and cumulative>=target:p99=(index+1)*.5;break
++        return dict(published=self.count,max_publish_gap_ms=self.maximum_ms,
++            p99_gap_bucket_upper_ms=p99,gaps_over_10ms=self.over_10,gaps_over_20ms=self.over_20,
++            gaps_over_50ms=self.over_50,non_monotonic_source_stamps=self.non_monotonic,
++            largest_gaps=[dict(gap_ms=g,before_source_us=a,after_source_us=b)
++                          for g,a,b in sorted(self.largest,reverse=True)])
++
++
++class IndependentImu:
++    def __init__(self,sensor,decode,publish,want_hz,decimation,max_queue=4096):
++        self.sensor,self.decode,self.publish=sensor,decode,publish
++        self.want_hz,self.decimation=want_hz,decimation
++        self.queue=queue.Queue(maxsize=max_queue)
++        self.received=self.published=0
++        self.imu_every=self.imu_rate_hz=None
++        self.rate_probe=[]
++        self.previous=None
++        self.error=None
++        self.accepting=True
++        self.state_lock=threading.Lock()
++        self.thread=threading.Thread(target=self._run,name='sim-imu-publisher',daemon=True)
++        self.thread.start()
++
++    def submit(self,data):
++        # Admission and closing share a lock: accepted data must precede the sentinel.
++        with self.state_lock:
++            if not self.accepting:return False
++            try:self.queue.put_nowait(data);return True
++            except queue.Full:
++                self.error=RuntimeError('independent IMU queue full; stopping instead of silently losing samples')
++                self.accepting=False
++                return False
++
++    def _process(self,sample):
++        if sample is None:return
++        stamp,_,_,_,gyro,accel=sample
++        stamp=int(stamp)
++        self.received+=1
++        if self.imu_every is None:
++            self.rate_probe.append(stamp)
++            if len(self.rate_probe)>=40 and self.rate_probe[-1]>self.rate_probe[0]:
++                rate=(len(self.rate_probe)-1)*1e6/(self.rate_probe[-1]-self.rate_probe[0])
++                self.imu_every=self.decimation(rate,self.want_hz)
++                self.imu_rate_hz=rate/self.imu_every
++        if self.previous is None:
++            history=SimpleNamespace(t=np.array([stamp],dtype=np.int64),
++                gyro=np.asarray(gyro,dtype=float)[None,:],accel=np.asarray(accel,dtype=float)[None,:])
++        else:
++            old_stamp,old_gyro,old_accel=self.previous
++            history=SimpleNamespace(t=np.array([old_stamp,stamp],dtype=np.int64),
++                gyro=np.stack([old_gyro,gyro]),accel=np.stack([old_accel,accel]))
++        if self.imu_every is not None and self.received%self.imu_every==0:
++            # Same transform, lever arm, bias and noise. NumPy serializes shared Generator draws;
++            # the concurrent channel interleaving can differ from the legacy scheduling.
++            t,w,a=self.sensor.imu_sample(history,len(history.t)-1)
++            self.publish(t,w,a)
++            self.published+=1
++        self.previous=(stamp,np.asarray(gyro,dtype=float).copy(),np.asarray(accel,dtype=float).copy())
++
++    def _run(self):
++        try:
++            while True:
++                item=self.queue.get()
++                if item is None:break
++                self._process(self.decode(item))
++                if self.error is not None:break
++        except Exception as exc:
++            with self.state_lock:
++                if self.error is None:self.error=exc
++                self.accepting=False
++
++    def check(self):
++        if self.error is not None:raise RuntimeError('independent IMU delivery failed') from self.error
++
++    def close(self):
++        with self.state_lock:
++            self.accepting=False
++        # Do not hold the state lock while waiting for the worker or queue space.
++        if self.thread.is_alive():
++            try:self.queue.put(None,timeout=1)
++            except queue.Full:pass
++            self.thread.join(timeout=3)
++        with self.state_lock:
++            if self.thread.is_alive() and self.error is None:
++                self.error=RuntimeError('independent IMU publisher did not stop')
+diff --git a/sim/src/raycast_cpu_pulse.py b/sim/src/raycast_cpu_pulse.py
+new file mode 100644
+index 0000000..0ad2195
+--- /dev/null
++++ b/sim/src/raycast_cpu_pulse.py
+@@ -0,0 +1,24 @@
++"""Explicit validation-only CPU pulse; every extra cast computes the same exact geometry."""
++import json
++from pathlib import Path
++import time
++
++
++def install(caster, milliseconds, scan_index, output_path):
++    original=caster.cast
++    calls=0
++    def injected(*args,**kwargs):
++        nonlocal calls
++        calls+=1
++        result=original(*args,**kwargs)
++        if calls==scan_index:
++            cpu=time.thread_time();wall=time.monotonic();extra=0
++            while (time.thread_time()-cpu)*1000<milliseconds:
++                result=original(*args,**kwargs);extra+=1
++            record=dict(kind='explicit_validation_cpu_pulse',requested_cpu_ms=milliseconds,
++                scan_index=scan_index,extra_identical_geometry_calls=extra,
++                wall_ms=(time.monotonic()-wall)*1000,thread_cpu_ms=(time.thread_time()-cpu)*1000)
++            print('  VALIDATION ONLY CPU PULSE: '+json.dumps(record),flush=True)
++            if output_path:Path(output_path).write_text(json.dumps(record,indent=2)+'\n')
++        return result
++    caster.cast=injected
+diff --git a/sim/src/scan_diagnostics.py b/sim/src/scan_diagnostics.py
+new file mode 100644
+index 0000000..6808a73
+--- /dev/null
++++ b/sim/src/scan_diagnostics.py
+@@ -0,0 +1,156 @@
++"""Opt-in, bounded measurements around unchanged simulated LiDAR calculations."""
++import atexit
++from collections import deque
++import functools
++import gc
++import json
++import os
++from pathlib import Path
++import resource
++import threading
++import time
++
++
++def _number(path):
++    try:
++        return int(Path(path).read_text().strip())
++    except (OSError, ValueError):
++        return None
++
++
++def _state():
++    base = '/sys/devices/system/cpu/cpu4'
++    return dict(
++        reported_khz=_number(base + '/cpufreq/scaling_cur_freq'),
++        core_throttle_count=_number(base + '/thermal_throttle/core_throttle_count'),
++        package_throttle_count=_number(base + '/thermal_throttle/package_throttle_count'),
++        max_rss_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++    )
++
++
++def _usage():
++    r = resource.getrusage(resource.RUSAGE_THREAD)
++    return dict(minor_faults=r.ru_minflt, major_faults=r.ru_majflt,
++                voluntary_switches=r.ru_nvcsw, involuntary_switches=r.ru_nivcsw)
++
++
++class Probe:
++    def __init__(self, caster, sensor, path, threshold_ms, max_events):
++        self.path = Path(path)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        self.file = self.path.open('w', buffering=1)
++        self.threshold_ms = threshold_ms
++        self.max_events = max_events
++        self.frames = self.slow = self.saved = 0
++        self.maximum_ms = 0.0
++        self.previous = deque(maxlen=3)
++        self.stage_totals = {}
++        self.restores = []
++        self.frame = None
++        self.thread_ident = threading.get_ident()
++        self.gc_begin = None
++        self.closed = False
++        self._write(dict(kind='metadata', pid=os.getpid(), tid=threading.get_native_id(),
++                         affinity=sorted(os.sched_getaffinity(0)), threshold_ms=threshold_ms,
++                         max_events=max_events, state=_state(),
++                         thread_environment={k:os.environ.get(k) for k in
++                             ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')}))
++        for name in ('cast', '_cast_trunks_flat', '_cast_obbs_banded', '_cast_obbs_flat'):
++            if hasattr(caster, name):
++                self._wrap(caster, name)
++        original = sensor.scan
++        self.restores.append((sensor, 'scan', original))
++
++        @functools.wraps(original)
++        def scan(buf, stamp):
++            before = _state()
++            usage = _usage()
++            frame = dict(t_start_us=int(stamp), stages=[], gc=[])
++            self.frame = frame
++            wall = time.perf_counter_ns()
++            cpu = time.thread_time_ns()
++            try:
++                return original(buf, stamp)
++            finally:
++                frame['wall_ms'] = (time.perf_counter_ns() - wall) / 1e6
++                frame['thread_cpu_ms'] = (time.thread_time_ns() - cpu) / 1e6
++                self.frame = None
++                frame['usage_delta'] = {k:v - usage[k] for k,v in _usage().items()}
++                self.frames += 1
++                self.maximum_ms = max(self.maximum_ms, frame['wall_ms'])
++                if frame['wall_ms'] > self.threshold_ms:
++                    self.slow += 1
++                    if self.saved < self.max_events:
++                        self.saved += 1
++                        self._write(dict(kind='slow_scan', before=before, after=_state(),
++                                         previous=list(self.previous), frame=frame))
++                self.previous.append(frame)
++        sensor.scan = scan
++        gc.callbacks.append(self._gc)
++        atexit.register(self.close)
++
++    def _write(self, record):
++        if self.file is not None:
++            try:
++                self.file.write(json.dumps(record, ensure_ascii=False) + '\n')
++            except OSError:
++                # Diagnostic I/O must not stop the sensor or alter its numerical result.
++                try:
++                    self.file.close()
++                except OSError:
++                    pass
++                self.file = None
++
++    def _gc(self, phase, info):
++        if threading.get_ident() != self.thread_ident or self.frame is None:
++            return
++        if phase == 'start':
++            self.gc_begin = time.perf_counter_ns()
++        elif self.gc_begin is not None:
++            if len(self.frame['gc']) < 8:
++                self.frame['gc'].append(dict(generation=info.get('generation'),
++                    wall_ms=(time.perf_counter_ns()-self.gc_begin)/1e6,
++                    collected=info.get('collected')))
++            self.gc_begin = None
++
++    def _wrap(self, owner, name):
++        original = getattr(owner, name)
++        self.restores.append((owner, name, original))
++
++        @functools.wraps(original)
++        def measured(*args, **kwargs):
++            wall = time.perf_counter_ns()
++            cpu = time.thread_time_ns()
++            try:
++                return original(*args, **kwargs)
++            finally:
++                elapsed = (time.perf_counter_ns()-wall)/1e6
++                elapsed_cpu = (time.thread_time_ns()-cpu)/1e6
++                summary = self.stage_totals.setdefault(name, dict(calls=0, wall_ms=0.0, thread_cpu_ms=0.0, max_wall_ms=0.0))
++                summary['calls'] += 1
++                summary['wall_ms'] += elapsed
++                summary['thread_cpu_ms'] += elapsed_cpu
++                summary['max_wall_ms'] = max(summary['max_wall_ms'], elapsed)
++                if self.frame is not None and len(self.frame['stages']) < 64:
++                    self.frame['stages'].append(dict(name=name, wall_ms=elapsed,
++                        thread_cpu_ms=elapsed_cpu, shapes=[list(getattr(a,'shape',())) for a in args[:4]]))
++        setattr(owner, name, measured)
++
++    def close(self):
++        if self.closed:
++            return
++        self.closed = True
++        if self._gc in gc.callbacks:
++            gc.callbacks.remove(self._gc)
++        for owner, name, original in reversed(self.restores):
++            setattr(owner, name, original)
++        self._write(dict(kind='summary', frames=self.frames, over_threshold_frames=self.slow,
++                         saved_events=self.saved, max_sensor_scan_ms=self.maximum_ms,
++                         stages=self.stage_totals, final_state=_state()))
++        if self.file is not None:
++            self.file.close()
++        atexit.unregister(self.close)
++
++
++def attach(caster, sensor, path, threshold_ms=100.0, max_events=4):
++    return Probe(caster, sensor, path, threshold_ms, max_events)

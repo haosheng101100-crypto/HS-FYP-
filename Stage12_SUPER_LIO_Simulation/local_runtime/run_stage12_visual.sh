@@ -48,6 +48,8 @@ record=dict(time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             static_world_once=os.environ.get('STAGE12_STATIC_WORLD_ONCE','1'),
             batch_world_prisms=os.environ.get('STAGE12_BATCH_WORLD_PRISMS','1'),
             rviz_fps=os.environ.get('STAGE12_RVIZ_FPS','30'),
+            imu_worker=os.environ.get('STAGE12_IMU_WORKER','1'),
+            raycast_cpu_pulse_ms=os.environ.get('STAGE12_RAYCAST_CPU_PULSE_MS','0'),
             power_profile=os.environ.get('STAGE12_POWER_PROFILE','unspecified'))
 with open(sys.argv[1],'a') as f: f.write(json.dumps(record,ensure_ascii=False)+'\n')
 PYEVENT

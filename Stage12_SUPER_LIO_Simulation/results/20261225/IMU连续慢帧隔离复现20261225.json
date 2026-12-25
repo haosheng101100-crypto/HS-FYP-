@@ -1,0 +1,40 @@
+{
+  "imu_worker": 1,
+  "real_sensor_loop": true,
+  "flight": false,
+  "pulse_count": 5,
+  "injected_fault": [
+    {
+      "extra_geometry_calls": 8,
+      "wall_ms": 258.14280600025086,
+      "thread_cpu_ms": 238.16163700000016
+    },
+    {
+      "extra_geometry_calls": 8,
+      "wall_ms": 238.94417699921178,
+      "thread_cpu_ms": 222.93534200000042
+    },
+    {
+      "extra_geometry_calls": 9,
+      "wall_ms": 251.54330000077607,
+      "thread_cpu_ms": 235.93984400000068
+    },
+    {
+      "extra_geometry_calls": 8,
+      "wall_ms": 257.67602099949727,
+      "thread_cpu_ms": 232.226689
+    },
+    {
+      "extra_geometry_calls": 9,
+      "wall_ms": 233.22692499641562,
+      "thread_cpu_ms": 212.45565900000062
+    }
+  ],
+  "exit_code": 1,
+  "published": 458,
+  "max_publish_gap_ms": 10.495016002096236,
+  "p99_publish_gap_ms": 6.455500042357016,
+  "monotonic_source_stamps": true,
+  "source_stamp_spacing_p50_us": 4998.0,
+  "gaps_over_50ms": 0
+}

@@ -1,0 +1,1736 @@
+{
+  "tag": "imu-isolation-pulse-20261225",
+  "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-isolation-pulse-20261225-01-01",
+  "launcher_exit_code": 2,
+  "monitoring_interval_s": 0.1,
+  "monitoring_cpu": 17,
+  "no_algorithm_or_parameter_change": true,
+  "lifecycle": [
+    {
+      "time_utc": "2026-12-25T03:14:05.800105+00:00",
+      "event": "launcher_started",
+      "detail": "fly",
+      "launcher_pid": 39241,
+      "tag": "imu-isolation-pulse-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:14:11.362892+00:00",
+      "event": "rviz_ready",
+      "detail": "39285",
+      "launcher_pid": 39241,
+      "tag": "imu-isolation-pulse-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:14:11.387370+00:00",
+      "event": "flight_started",
+      "detail": "39385",
+      "launcher_pid": 39241,
+      "tag": "imu-isolation-pulse-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:15:55.732485+00:00",
+      "event": "flight_finished",
+      "detail": "2",
+      "launcher_pid": 39241,
+      "tag": "imu-isolation-pulse-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    },
+    {
+      "time_utc": "2026-12-25T03:15:58.757739+00:00",
+      "event": "launcher_exit",
+      "detail": "2",
+      "launcher_pid": 39241,
+      "tag": "imu-isolation-pulse-20261225",
+      "world": "forest_rect14x10_dense.yaml",
+      "planner_cores": "2,10",
+      "static_world_once": "1",
+      "batch_world_prisms": "1",
+      "rviz_fps": "30",
+      "power_profile": "performance"
+    }
+  ],
+  "elapsed_s": 114.31887078400177,
+  "scan_max_ms": 259.591,
+  "sensor_cpu_reported_min_khz": 770272,
+  "sensor_cpu_reported_max_khz": 4628513,
+  "max_temperature_millicelsius": 103050,
+  "min_memory_available_kb": 15875112,
+  "initial_resources": {
+    "monotonic_s": 37505.656883273,
+    "sensor_cpu_reported_khz": 3759313,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 46000,
+      "/sys/class/thermal/thermal_zone3/temp": 58050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 58000,
+      "/sys/class/thermal/thermal_zone4/temp": 58000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6527,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 16874
+    },
+    "MemAvailable_kb": 18533192,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=48\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+  },
+  "final_resources": {
+    "monotonic_s": 37619.97613935,
+    "sensor_cpu_reported_khz": 1416768,
+    "thermal_millicelsius": {
+      "/sys/class/thermal/thermal_zone2/temp": 20000,
+      "/sys/class/thermal/thermal_zone0/temp": 27800,
+      "/sys/class/thermal/thermal_zone5/temp": 48000,
+      "/sys/class/thermal/thermal_zone3/temp": 65050,
+      "/sys/class/thermal/thermal_zone1/temp": 10000,
+      "/sys/class/thermal/thermal_zone6/temp": 65000,
+      "/sys/class/thermal/thermal_zone4/temp": 65000
+    },
+    "throttle_count": {
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 8455,
+      "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 21243
+    },
+    "MemAvailable_kb": 18464940,
+    "SwapFree_kb": 8388604,
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+  },
+  "triggers": [
+    {
+      "observed_monotonic_s": 37552.222025812,
+      "scan": {
+        "t_start_us": "36300000",
+        "cast_ms": "259.591",
+        "points": "20000",
+        "reason": "ok",
+        "cast_cpu_ms": "246.641"
+      }
+    }
+  ],
+  "bounded_trigger_context": [
+    {
+      "monotonic_s": 37548.240674083,
+      "sensor_cpu_reported_khz": 1648913,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 92050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 92000,
+        "/sys/class/thermal/thermal_zone4/temp": 92000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6846,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17561
+      },
+      "MemAvailable_kb": 16035228,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.343318349,
+      "sensor_cpu_reported_khz": 4349548,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 95050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 96000,
+        "/sys/class/thermal/thermal_zone4/temp": 96000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6847,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17565
+      },
+      "MemAvailable_kb": 16022684,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.445451473,
+      "sensor_cpu_reported_khz": 2161507,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 89050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 89000,
+        "/sys/class/thermal/thermal_zone4/temp": 89000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6849,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17569
+      },
+      "MemAvailable_kb": 16013724,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.548285197,
+      "sensor_cpu_reported_khz": 4354573,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 90050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 90000,
+        "/sys/class/thermal/thermal_zone4/temp": 90000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6850,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17573
+      },
+      "MemAvailable_kb": 16001188,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.650224631,
+      "sensor_cpu_reported_khz": 4288396,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 98000,
+        "/sys/class/thermal/thermal_zone4/temp": 96000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6851,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17577
+      },
+      "MemAvailable_kb": 15995088,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.752733184,
+      "sensor_cpu_reported_khz": 4482646,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 95050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 95000,
+        "/sys/class/thermal/thermal_zone4/temp": 95000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6851,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17578
+      },
+      "MemAvailable_kb": 15987096,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.854765553,
+      "sensor_cpu_reported_khz": 800576,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 100050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 100000,
+        "/sys/class/thermal/thermal_zone4/temp": 100000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6852,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17585
+      },
+      "MemAvailable_kb": 16000532,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37548.957031567,
+      "sensor_cpu_reported_khz": 2896469,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 98000,
+        "/sys/class/thermal/thermal_zone4/temp": 98000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6853,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17587
+      },
+      "MemAvailable_kb": 16000488,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.059008246,
+      "sensor_cpu_reported_khz": 3447499,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 98000,
+        "/sys/class/thermal/thermal_zone4/temp": 98000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6854,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17589
+      },
+      "MemAvailable_kb": 16067584,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.161408427,
+      "sensor_cpu_reported_khz": 797799,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 94050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 94000,
+        "/sys/class/thermal/thermal_zone4/temp": 94000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6856,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17593
+      },
+      "MemAvailable_kb": 16053172,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.263362882,
+      "sensor_cpu_reported_khz": 2356404,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 99000,
+        "/sys/class/thermal/thermal_zone4/temp": 99000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6857,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17597
+      },
+      "MemAvailable_kb": 16049756,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.365566431,
+      "sensor_cpu_reported_khz": 801359,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 99050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 99000,
+        "/sys/class/thermal/thermal_zone4/temp": 99000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6857,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17600
+      },
+      "MemAvailable_kb": 16044832,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.467551252,
+      "sensor_cpu_reported_khz": 3513206,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 91050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 91000,
+        "/sys/class/thermal/thermal_zone4/temp": 91000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6858,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17602
+      },
+      "MemAvailable_kb": 16034772,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.570093451,
+      "sensor_cpu_reported_khz": 1690311,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 86050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 88000,
+        "/sys/class/thermal/thermal_zone4/temp": 88000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6859,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17603
+      },
+      "MemAvailable_kb": 16029640,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.671827601,
+      "sensor_cpu_reported_khz": 3769661,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 86050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 86000,
+        "/sys/class/thermal/thermal_zone4/temp": 87000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6859,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17604
+      },
+      "MemAvailable_kb": 16019416,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.773792701,
+      "sensor_cpu_reported_khz": 2621771,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 90050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 90000,
+        "/sys/class/thermal/thermal_zone4/temp": 90000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6859,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17607
+      },
+      "MemAvailable_kb": 16010676,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.875126829,
+      "sensor_cpu_reported_khz": 4376868,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 82050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 82000,
+        "/sys/class/thermal/thermal_zone4/temp": 82000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6860,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17614
+      },
+      "MemAvailable_kb": 16016252,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37549.976521329,
+      "sensor_cpu_reported_khz": 2866912,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 93050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 93000,
+        "/sys/class/thermal/thermal_zone4/temp": 93000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6861,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17615
+      },
+      "MemAvailable_kb": 16003460,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.078549018,
+      "sensor_cpu_reported_khz": 3432800,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 77050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 77000,
+        "/sys/class/thermal/thermal_zone4/temp": 77000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6863,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17619
+      },
+      "MemAvailable_kb": 16054460,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.180578151,
+      "sensor_cpu_reported_khz": 4391822,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 48000,
+        "/sys/class/thermal/thermal_zone3/temp": 80050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 80000,
+        "/sys/class/thermal/thermal_zone4/temp": 80000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6865,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17622
+      },
+      "MemAvailable_kb": 16053212,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.28209421,
+      "sensor_cpu_reported_khz": 3943441,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 48000,
+        "/sys/class/thermal/thermal_zone3/temp": 77050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 77000,
+        "/sys/class/thermal/thermal_zone4/temp": 77000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6866,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17625
+      },
+      "MemAvailable_kb": 16040036,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.384297455,
+      "sensor_cpu_reported_khz": 1051878,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 48000,
+        "/sys/class/thermal/thermal_zone3/temp": 80050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 80000,
+        "/sys/class/thermal/thermal_zone4/temp": 80000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6867,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17628
+      },
+      "MemAvailable_kb": 16028940,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.485654515,
+      "sensor_cpu_reported_khz": 800000,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 48000,
+        "/sys/class/thermal/thermal_zone3/temp": 79050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 79000,
+        "/sys/class/thermal/thermal_zone4/temp": 79000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6867,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17630
+      },
+      "MemAvailable_kb": 16022172,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.587924866,
+      "sensor_cpu_reported_khz": 2712235,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 48000,
+        "/sys/class/thermal/thermal_zone3/temp": 79050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 79000,
+        "/sys/class/thermal/thermal_zone4/temp": 79000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6868,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17632
+      },
+      "MemAvailable_kb": 16024468,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.689969019,
+      "sensor_cpu_reported_khz": 4458916,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 48000,
+        "/sys/class/thermal/thermal_zone3/temp": 81050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 77000,
+        "/sys/class/thermal/thermal_zone4/temp": 77000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6871,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17637
+      },
+      "MemAvailable_kb": 16026664,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.792028856,
+      "sensor_cpu_reported_khz": 3746017,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 83050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 83000,
+        "/sys/class/thermal/thermal_zone4/temp": 83000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6872,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17640
+      },
+      "MemAvailable_kb": 16011940,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.894095609,
+      "sensor_cpu_reported_khz": 800000,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 79050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 79000,
+        "/sys/class/thermal/thermal_zone4/temp": 79000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6873,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17644
+      },
+      "MemAvailable_kb": 16003608,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37550.996453962,
+      "sensor_cpu_reported_khz": 1712656,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 75050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 75000,
+        "/sys/class/thermal/thermal_zone4/temp": 78000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6874,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17647
+      },
+      "MemAvailable_kb": 15997660,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.098583883,
+      "sensor_cpu_reported_khz": 800618,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 76050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 76000,
+        "/sys/class/thermal/thermal_zone4/temp": 76000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6875,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17651
+      },
+      "MemAvailable_kb": 16054472,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.201183545,
+      "sensor_cpu_reported_khz": 2274080,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 77050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 77000,
+        "/sys/class/thermal/thermal_zone4/temp": 77000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6876,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17655
+      },
+      "MemAvailable_kb": 16023652,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.302728189,
+      "sensor_cpu_reported_khz": 3304822,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 80050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 80000,
+        "/sys/class/thermal/thermal_zone4/temp": 80000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6877,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17657
+      },
+      "MemAvailable_kb": 16027780,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.405218014,
+      "sensor_cpu_reported_khz": 4239710,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 85050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 85000,
+        "/sys/class/thermal/thermal_zone4/temp": 85000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6877,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17659
+      },
+      "MemAvailable_kb": 16022396,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.506756823,
+      "sensor_cpu_reported_khz": 4557282,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 88050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 88000,
+        "/sys/class/thermal/thermal_zone4/temp": 88000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6878,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17660
+      },
+      "MemAvailable_kb": 16032172,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.608729536,
+      "sensor_cpu_reported_khz": 4465086,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 90050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 90000,
+        "/sys/class/thermal/thermal_zone4/temp": 90000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6880,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17664
+      },
+      "MemAvailable_kb": 16024692,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.711433188,
+      "sensor_cpu_reported_khz": 4433524,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 90050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 90000,
+        "/sys/class/thermal/thermal_zone4/temp": 90000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6883,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17668
+      },
+      "MemAvailable_kb": 16005636,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.813567231,
+      "sensor_cpu_reported_khz": 4522772,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 90050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 90000,
+        "/sys/class/thermal/thermal_zone4/temp": 90000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6885,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17672
+      },
+      "MemAvailable_kb": 16020864,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37551.9155505,
+      "sensor_cpu_reported_khz": 4412905,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 92050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 92000,
+        "/sys/class/thermal/thermal_zone4/temp": 92000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6886,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17676
+      },
+      "MemAvailable_kb": 16027408,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.017758933,
+      "sensor_cpu_reported_khz": 4200000,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 97050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 97000,
+        "/sys/class/thermal/thermal_zone4/temp": 99000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6906,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17696
+      },
+      "MemAvailable_kb": 16072416,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.119716895,
+      "sensor_cpu_reported_khz": 4109053,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 96050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 96000,
+        "/sys/class/thermal/thermal_zone4/temp": 97000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6923,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17713
+      },
+      "MemAvailable_kb": 16061572,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.222025812,
+      "sensor_cpu_reported_khz": 4000145,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 95050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 95000,
+        "/sys/class/thermal/thermal_zone4/temp": 99000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6941,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17732
+      },
+      "MemAvailable_kb": 16057712,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.222025812,
+      "sensor_cpu_reported_khz": 4000145,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 95050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 95000,
+        "/sys/class/thermal/thermal_zone4/temp": 99000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6941,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17732
+      },
+      "MemAvailable_kb": 16057712,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.323612856,
+      "sensor_cpu_reported_khz": 4482560,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 97050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 97000,
+        "/sys/class/thermal/thermal_zone4/temp": 97000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6946,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17738
+      },
+      "MemAvailable_kb": 16041780,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.425051558,
+      "sensor_cpu_reported_khz": 4292090,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 95050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 95000,
+        "/sys/class/thermal/thermal_zone4/temp": 97000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6947,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17742
+      },
+      "MemAvailable_kb": 16030600,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.527019549,
+      "sensor_cpu_reported_khz": 4521464,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 96050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 96000,
+        "/sys/class/thermal/thermal_zone4/temp": 96000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6948,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17743
+      },
+      "MemAvailable_kb": 16022664,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.629231764,
+      "sensor_cpu_reported_khz": 4494050,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 100050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 100000,
+        "/sys/class/thermal/thermal_zone4/temp": 100000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6952,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17750
+      },
+      "MemAvailable_kb": 16019520,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.731652533,
+      "sensor_cpu_reported_khz": 4011751,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 91050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 91000,
+        "/sys/class/thermal/thermal_zone4/temp": 91000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6954,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17754
+      },
+      "MemAvailable_kb": 16021540,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.833809501,
+      "sensor_cpu_reported_khz": 4265182,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 88050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 87000,
+        "/sys/class/thermal/thermal_zone4/temp": 87000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6958,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17761
+      },
+      "MemAvailable_kb": 16007500,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37552.936104895,
+      "sensor_cpu_reported_khz": 1404617,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 86050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 86000,
+        "/sys/class/thermal/thermal_zone4/temp": 86000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6959,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17764
+      },
+      "MemAvailable_kb": 15990416,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.038654492,
+      "sensor_cpu_reported_khz": 4277245,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 91050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 91000,
+        "/sys/class/thermal/thermal_zone4/temp": 91000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6960,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17767
+      },
+      "MemAvailable_kb": 16045892,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.140800507,
+      "sensor_cpu_reported_khz": 4009713,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 94050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 94000,
+        "/sys/class/thermal/thermal_zone4/temp": 94000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6961,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17770
+      },
+      "MemAvailable_kb": 16036528,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.243620065,
+      "sensor_cpu_reported_khz": 1096450,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 92050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 92000,
+        "/sys/class/thermal/thermal_zone4/temp": 92000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6962,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17773
+      },
+      "MemAvailable_kb": 16026780,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.345195725,
+      "sensor_cpu_reported_khz": 3783691,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 93050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 94000,
+        "/sys/class/thermal/thermal_zone4/temp": 94000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6963,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17777
+      },
+      "MemAvailable_kb": 16014440,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.447854938,
+      "sensor_cpu_reported_khz": 4438704,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 95050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 95000,
+        "/sys/class/thermal/thermal_zone4/temp": 95000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6965,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17781
+      },
+      "MemAvailable_kb": 16017416,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.549899371,
+      "sensor_cpu_reported_khz": 4375018,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 98000,
+        "/sys/class/thermal/thermal_zone4/temp": 97000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6967,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17786
+      },
+      "MemAvailable_kb": 16009588,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.652621601,
+      "sensor_cpu_reported_khz": 2992596,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 98000,
+        "/sys/class/thermal/thermal_zone4/temp": 98000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6968,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17789
+      },
+      "MemAvailable_kb": 16000600,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.754037862,
+      "sensor_cpu_reported_khz": 4487830,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 99050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 100000,
+        "/sys/class/thermal/thermal_zone4/temp": 101000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6969,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17791
+      },
+      "MemAvailable_kb": 15988764,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.85602814,
+      "sensor_cpu_reported_khz": 3939049,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 101050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 100000,
+        "/sys/class/thermal/thermal_zone4/temp": 101000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6970,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17795
+      },
+      "MemAvailable_kb": 15992672,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37553.958058177,
+      "sensor_cpu_reported_khz": 3675167,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 100050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 100000,
+        "/sys/class/thermal/thermal_zone4/temp": 100000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6970,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17796
+      },
+      "MemAvailable_kb": 15983728,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.060248702,
+      "sensor_cpu_reported_khz": 4317314,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 96050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 96000,
+        "/sys/class/thermal/thermal_zone4/temp": 96000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6971,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17798
+      },
+      "MemAvailable_kb": 16056684,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.162578212,
+      "sensor_cpu_reported_khz": 3077194,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 94050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 94000,
+        "/sys/class/thermal/thermal_zone4/temp": 94000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6973,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17804
+      },
+      "MemAvailable_kb": 16046064,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.265367577,
+      "sensor_cpu_reported_khz": 3503364,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 47000,
+        "/sys/class/thermal/thermal_zone3/temp": 98050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 98000,
+        "/sys/class/thermal/thermal_zone4/temp": 98000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6973,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17806
+      },
+      "MemAvailable_kb": 16045184,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.367537591,
+      "sensor_cpu_reported_khz": 800000,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 92050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 92000,
+        "/sys/class/thermal/thermal_zone4/temp": 92000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6973,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17811
+      },
+      "MemAvailable_kb": 16032508,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.469650598,
+      "sensor_cpu_reported_khz": 1289414,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 93050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 93000,
+        "/sys/class/thermal/thermal_zone4/temp": 93000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6974,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17813
+      },
+      "MemAvailable_kb": 16041760,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.571975051,
+      "sensor_cpu_reported_khz": 4129667,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 97050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 97000,
+        "/sys/class/thermal/thermal_zone4/temp": 97000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6975,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17816
+      },
+      "MemAvailable_kb": 16021220,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.674105837,
+      "sensor_cpu_reported_khz": 800579,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 92050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 93000,
+        "/sys/class/thermal/thermal_zone4/temp": 93000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6975,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17821
+      },
+      "MemAvailable_kb": 16009260,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.776406071,
+      "sensor_cpu_reported_khz": 3809175,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 90050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 90000,
+        "/sys/class/thermal/thermal_zone4/temp": 90000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6977,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17826
+      },
+      "MemAvailable_kb": 15999588,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.878796886,
+      "sensor_cpu_reported_khz": 3625786,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 82050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 82000,
+        "/sys/class/thermal/thermal_zone4/temp": 82000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6978,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17828
+      },
+      "MemAvailable_kb": 16026788,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37554.981229988,
+      "sensor_cpu_reported_khz": 4168470,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 91050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 91000,
+        "/sys/class/thermal/thermal_zone4/temp": 91000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6979,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17831
+      },
+      "MemAvailable_kb": 16022084,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.08340818,
+      "sensor_cpu_reported_khz": 3413740,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 78050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 79000,
+        "/sys/class/thermal/thermal_zone4/temp": 79000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6981,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17836
+      },
+      "MemAvailable_kb": 16082128,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.185491248,
+      "sensor_cpu_reported_khz": 4461305,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 81050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 81000,
+        "/sys/class/thermal/thermal_zone4/temp": 81000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6983,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17839
+      },
+      "MemAvailable_kb": 16063952,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.2876334,
+      "sensor_cpu_reported_khz": 800097,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 81050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 81000,
+        "/sys/class/thermal/thermal_zone4/temp": 81000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6984,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17842
+      },
+      "MemAvailable_kb": 16054488,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.390264795,
+      "sensor_cpu_reported_khz": 3596396,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 96050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 96000,
+        "/sys/class/thermal/thermal_zone4/temp": 96000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6985,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17846
+      },
+      "MemAvailable_kb": 16049788,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.49234424,
+      "sensor_cpu_reported_khz": 3992949,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 91050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 91000,
+        "/sys/class/thermal/thermal_zone4/temp": 91000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6985,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17850
+      },
+      "MemAvailable_kb": 16026808,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.594906434,
+      "sensor_cpu_reported_khz": 3277430,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 77050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 77000,
+        "/sys/class/thermal/thermal_zone4/temp": 77000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6985,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17856
+      },
+      "MemAvailable_kb": 16024596,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.697074417,
+      "sensor_cpu_reported_khz": 1761313,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 78050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 78000,
+        "/sys/class/thermal/thermal_zone4/temp": 78000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6986,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17858
+      },
+      "MemAvailable_kb": 16014452,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.799610152,
+      "sensor_cpu_reported_khz": 958748,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 78050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 78000,
+        "/sys/class/thermal/thermal_zone4/temp": 78000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6988,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17861
+      },
+      "MemAvailable_kb": 16000812,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37555.901454974,
+      "sensor_cpu_reported_khz": 960474,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 101050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 100000,
+        "/sys/class/thermal/thermal_zone4/temp": 101000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6990,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17867
+      },
+      "MemAvailable_kb": 15993248,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37556.004298023,
+      "sensor_cpu_reported_khz": 4341521,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 79050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 79000,
+        "/sys/class/thermal/thermal_zone4/temp": 79000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6991,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17869
+      },
+      "MemAvailable_kb": 16046432,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37556.106685135,
+      "sensor_cpu_reported_khz": 3316470,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 88050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 88000,
+        "/sys/class/thermal/thermal_zone4/temp": 88000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6992,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17871
+      },
+      "MemAvailable_kb": 16033380,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    },
+    {
+      "monotonic_s": 37556.209529694,
+      "sensor_cpu_reported_khz": 4499954,
+      "thermal_millicelsius": {
+        "/sys/class/thermal/thermal_zone2/temp": 20000,
+        "/sys/class/thermal/thermal_zone0/temp": 27800,
+        "/sys/class/thermal/thermal_zone5/temp": 46000,
+        "/sys/class/thermal/thermal_zone3/temp": 91050,
+        "/sys/class/thermal/thermal_zone1/temp": 10000,
+        "/sys/class/thermal/thermal_zone6/temp": 91000,
+        "/sys/class/thermal/thermal_zone4/temp": 91000
+      },
+      "throttle_count": {
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/core_throttle_count": 6993,
+        "/sys/devices/system/cpu/cpu4/thermal_throttle/package_throttle_count": 17874
+      },
+      "MemAvailable_kb": 16024004,
+      "SwapFree_kb": 8388604,
+      "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=49\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=48"
+    }
+  ],
+  "console_log": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/imu-isolation-pulse-20261225.log"
+}
