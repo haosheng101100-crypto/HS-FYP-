@@ -1,0 +1,60 @@
+pattern: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/pattern/mid360_pattern.csv (mid360_pattern.csv), 20000 points spanning 0.099995 s  [PHASE 4 scheduler: window 0.100 s = 20000 rows, advanced per scan]
+noise: range sigma 0.0100 m, gyro 0.0707 rad/s, accel 0.0283 m/s^2 per sample (density 0.0050 / 0.002 at 200.0 Hz), bias gyro 0.0010 accel 0.0100
+[WARN] [1798172560.511221853] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798172560.511238846] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+  IMU delivery: independent publisher; raycast remains on the scan thread
+  per-scan CSV -> /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-boundary-r1-20261225-01-01/scans.csv
+sim/lidar_imu: tap udp/127.0.0.1:14581, 20000 points, mount pitch 45.0 deg, scan 10.0 Hz, imu 200.0 Hz
+  cloud -> /livox/lidar (frame mid360_link), imu -> /livox/imu
+  scans 10, points/scan 20000, cloud 5.00 Hz, imu 387 (193.4 Hz), cast 18.6 ms, skipped 9
+  scans 30, points/scan 20000, cloud 7.50 Hz, imu 788 (196.9 Hz), cast 18.5 ms, skipped 9
+  scans 50, points/scan 20000, cloud 8.33 Hz, imu 1188 (197.9 Hz), cast 19.2 ms, skipped 9
+  scans 70, points/scan 20000, cloud 8.75 Hz, imu 1588 (198.4 Hz), cast 18.5 ms, skipped 9
+  scans 90, points/scan 20000, cloud 9.00 Hz, imu 1988 (198.7 Hz), cast 19.2 ms, skipped 9
+  scans 110, points/scan 20000, cloud 9.16 Hz, imu 2389 (199.0 Hz), cast 18.8 ms, skipped 9
+  scans 130, points/scan 20000, cloud 9.28 Hz, imu 2790 (199.1 Hz), cast 19.6 ms, skipped 9
+  scans 150, points/scan 20000, cloud 9.37 Hz, imu 3190 (199.2 Hz), cast 19.1 ms, skipped 9
+  scans 170, points/scan 20000, cloud 9.44 Hz, imu 3590 (199.3 Hz), cast 19.3 ms, skipped 9
+  scans 190, points/scan 20000, cloud 9.49 Hz, imu 3991 (199.4 Hz), cast 18.7 ms, skipped 9
+  scans 210, points/scan 20000, cloud 9.54 Hz, imu 4391 (199.4 Hz), cast 18.6 ms, skipped 9
+  scans 230, points/scan 20000, cloud 9.58 Hz, imu 4792 (199.5 Hz), cast 18.8 ms, skipped 9
+  scans 250, points/scan 20000, cloud 9.61 Hz, imu 5192 (199.6 Hz), cast 18.2 ms, skipped 9
+  scans 270, points/scan 20000, cloud 9.64 Hz, imu 5592 (199.6 Hz), cast 17.1 ms, skipped 9
+  scans 290, points/scan 20000, cloud 9.66 Hz, imu 5993 (199.6 Hz), cast 20.2 ms, skipped 9
+  scans 310, points/scan 20000, cloud 9.68 Hz, imu 6393 (199.6 Hz), cast 26.1 ms, skipped 9
+  scans 330, points/scan 20000, cloud 9.70 Hz, imu 6794 (199.7 Hz), cast 18.4 ms, skipped 9
+  scans 350, points/scan 20000, cloud 9.72 Hz, imu 7194 (199.7 Hz), cast 17.4 ms, skipped 9
+  scans 370, points/scan 20000, cloud 9.73 Hz, imu 7595 (199.7 Hz), cast 22.1 ms, skipped 9
+  scans 390, points/scan 20000, cloud 9.74 Hz, imu 7994 (199.7 Hz), cast 25.7 ms, skipped 9
+  scans 410, points/scan 20000, cloud 9.76 Hz, imu 8395 (199.7 Hz), cast 21.7 ms, skipped 9
+  scans 430, points/scan 20000, cloud 9.77 Hz, imu 8796 (199.8 Hz), cast 17.8 ms, skipped 9
+  scans 450, points/scan 20000, cloud 9.78 Hz, imu 9197 (199.8 Hz), cast 19.8 ms, skipped 9
+  scans 470, points/scan 20000, cloud 9.78 Hz, imu 9597 (199.8 Hz), cast 18.0 ms, skipped 9
+  scans 490, points/scan 20000, cloud 9.79 Hz, imu 9997 (199.8 Hz), cast 20.9 ms, skipped 9
+  scans 510, points/scan 20000, cloud 9.80 Hz, imu 10398 (199.8 Hz), cast 23.5 ms, skipped 9
+  scans 530, points/scan 20000, cloud 9.81 Hz, imu 10799 (199.8 Hz), cast 17.1 ms, skipped 9
+  scans 550, points/scan 20000, cloud 9.81 Hz, imu 11199 (199.8 Hz), cast 21.3 ms, skipped 9
+  scans 570, points/scan 20000, cloud 9.82 Hz, imu 11599 (199.8 Hz), cast 21.7 ms, skipped 9
+  scans 590, points/scan 20000, cloud 9.83 Hz, imu 12000 (199.8 Hz), cast 19.5 ms, skipped 9
+  scans 610, points/scan 20000, cloud 9.83 Hz, imu 12401 (199.9 Hz), cast 20.2 ms, skipped 9
+  scans 630, points/scan 20000, cloud 9.84 Hz, imu 12801 (199.9 Hz), cast 19.7 ms, skipped 9
+  scans 650, points/scan 20000, cloud 9.84 Hz, imu 13201 (199.9 Hz), cast 21.2 ms, skipped 9
+  scans 670, points/scan 20000, cloud 9.85 Hz, imu 13601 (199.9 Hz), cast 17.5 ms, skipped 9
+  scans 690, points/scan 20000, cloud 9.85 Hz, imu 14001 (199.9 Hz), cast 25.8 ms, skipped 9
+  scans 710, points/scan 20000, cloud 9.85 Hz, imu 14401 (199.9 Hz), cast 19.4 ms, skipped 9
+  scans 730, points/scan 20000, cloud 9.86 Hz, imu 14802 (199.9 Hz), cast 16.5 ms, skipped 9
+  scans 750, points/scan 20000, cloud 9.86 Hz, imu 15202 (199.9 Hz), cast 17.1 ms, skipped 9
+  scans 770, points/scan 20000, cloud 9.87 Hz, imu 15602 (199.9 Hz), cast 18.0 ms, skipped 9
+  scans 790, points/scan 20000, cloud 9.87 Hz, imu 16002 (199.9 Hz), cast 17.3 ms, skipped 9
+
+stop requested
+
+sim/lidar_imu report
+  scans          793 in 80.34 s wall (9.87 Hz)
+  points         15860000 total, 20000 per scan HIT of 20000 rays (100.0 % of the rays return)
+  imu messages   16059 (199.9 Hz)
+  imu rate       startup probe saw the tap at 600.2 Hz, decimation 3, asked 200.0 Hz -> 200.1 Hz
+  raycast        17.10 ms/scan (58 Hz capable)
+  truth samples  48218
+  skipped scans  9 (windows the truth did not cover)
+GATE: FAIL

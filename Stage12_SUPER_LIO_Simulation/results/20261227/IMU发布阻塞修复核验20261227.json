@@ -1,0 +1,769 @@
+{
+  "date": "2026-12-27",
+  "scope": "sensor-process publication blocking interval and scoped asynchronous mitigation",
+  "original_340ms_native_stack_available": false,
+  "exact_dds_internal_wait_object": "not captured",
+  "scheduling_vs_internal_wait_fully_distinguished": false,
+  "confirmed_observation": "long wall-time intervals inside IMU ROS publish call, low thread CPU, no corresponding raycast or GC peak",
+  "deployment_change": "sensor process only: default ASYNCHRONOUS FastDDS publication; SYNCHRONOUS/AUTO explicit override",
+  "latest_sync_control_reproduced_long_gap": false,
+  "permanent_cure_claim": false,
+  "default_sensor_publication_mode": "ASYNCHRONOUS",
+  "boundary_diagnostics_default": 0,
+  "core_math_config_scoring_unchanged": {
+    "hku_super/super_planner/src/super_core/super_planner.cpp": true,
+    "hku_super/config/super_planner_sitl_2ms.yaml": true,
+    "hku_super/config/super_planner_sitl_4ms.yaml": true,
+    "sim/src/raycast.py": true,
+    "calib/calib.json": true,
+    "scripts/score_sitl.py": true
+  },
+  "full_gate_pass": true,
+  "review": {
+    "important_findings_closed": true,
+    "probe_tests": 5,
+    "shutdown_tests": 3,
+    "snapshot_frozen_before_serialization": true,
+    "optional_cleanup_preserves_primary_error": true
+  },
+  "explicit_async_first_run_lacks_source_gap_fields": true,
+  "rows": [
+    {
+      "tag": "imu-boundary-r1-20261225",
+      "role": "synchronous blocked-call reproduction",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-boundary-r1-20261225-01-01",
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/outputs/IMU边界诊断r1接收20261225.json",
+      "launcher_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/IMU边界诊断r1-20261225.log",
+      "mission_score": "fail",
+      "waypoints": 8,
+      "expected_waypoints": 8,
+      "landed": true,
+      "native_contact_samples": 99,
+      "native_min_clearance_m": -0.050706381376599635,
+      "score_sha256": "e4b939c76ba1fc0fe7adda3e2e81d3a75396999ce604c4bcb93298e25f0d67f9",
+      "mode_metadata": {
+        "pid": 53157,
+        "monotonic_ns": 41621184423791,
+        "time_ns": 1798172560542489810,
+        "affinity": [
+          4,
+          5
+        ],
+        "threshold_ms": 50,
+        "max_events_per_stage": 8
+      },
+      "max_dds_publish_ms": 670.531725,
+      "worst_dds_publish": [
+        {
+          "start_ns": 41621268505814,
+          "end_ns": 41621939037539,
+          "wall_ms": 670.531725,
+          "thread_cpu_ms": 0.24366,
+          "tid": 53181,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 41621935849647,
+            "source_us": 5091296
+          },
+          "other_active": {
+            "53182": {
+              "stage": "input.recv",
+              "start_ns": 41621935852393,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 41621939293287,
+          "end_ns": 41622270637955,
+          "wall_ms": 331.344668,
+          "thread_cpu_ms": 0.089537,
+          "tid": 53181,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 41621935849647,
+            "source_us": 5091296
+          },
+          "other_active": {
+            "53182": {
+              "stage": "input.recv",
+              "start_ns": 41621935852393,
+              "source_us": null
+            }
+          }
+        }
+      ],
+      "max_cloud_publish_ms": 0.322139,
+      "producer": {
+        "published": 16059,
+        "max_publish_gap_ms": 675.9956290043192,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 3,
+        "gaps_over_20ms": 2,
+        "gaps_over_50ms": 2,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 675.9956290043192,
+            "before_source_us": 4419898,
+            "after_source_us": 4424896
+          },
+          {
+            "gap_ms": 331.610870998702,
+            "before_source_us": 4424896,
+            "after_source_us": 4429894
+          },
+          {
+            "gap_ms": 10.187519001192413,
+            "before_source_us": 65455474,
+            "after_source_us": 65460472
+          },
+          {
+            "gap_ms": 9.511269003269263,
+            "before_source_us": 38101420,
+            "after_source_us": 38106418
+          },
+          {
+            "gap_ms": 9.386842997628264,
+            "before_source_us": 81599014,
+            "after_source_us": 81604012
+          },
+          {
+            "gap_ms": 9.266362998459954,
+            "before_source_us": 65800336,
+            "after_source_us": 65805334
+          },
+          {
+            "gap_ms": 9.203041998262051,
+            "before_source_us": 54299938,
+            "after_source_us": 54304936
+          },
+          {
+            "gap_ms": 9.19855700340122,
+            "before_source_us": 63886102,
+            "after_source_us": 63891100
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "receiver": {
+        "max_publish_gap_ms": 333.47057399805635,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 3,
+        "gaps_over_20ms": 1,
+        "gaps_over_50ms": 1,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 333.47057399805635,
+            "before_source_us": 4424896,
+            "after_source_us": 4429894
+          },
+          {
+            "gap_ms": 11.339071003021672,
+            "before_source_us": 65455474,
+            "after_source_us": 65460472
+          },
+          {
+            "gap_ms": 10.373065000749193,
+            "before_source_us": 10217578,
+            "after_source_us": 10222576
+          },
+          {
+            "gap_ms": 9.80852900102036,
+            "before_source_us": 81599014,
+            "after_source_us": 81604012
+          },
+          {
+            "gap_ms": 9.76092500059167,
+            "before_source_us": 63131404,
+            "after_source_us": 63136402
+          },
+          {
+            "gap_ms": 9.543150001263712,
+            "before_source_us": 38101420,
+            "after_source_us": 38106418
+          },
+          {
+            "gap_ms": 9.513914003036916,
+            "before_source_us": 65800336,
+            "after_source_us": 65805334
+          },
+          {
+            "gap_ms": 9.469126001931727,
+            "before_source_us": 10197586,
+            "after_source_us": 10202584
+          }
+        ],
+        "received_count": 16056,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4424896,
+        "last_source_us": 84667786,
+        "wall_duration_s": 126.07191355100076
+      },
+      "health": "health: lio=14807 setpoints=4563 super_ref=4610 waypoints=8 rtf=1.0016 flight_rtf=1.0000 lidar[cast_p50_ms=20.197 cast_max_ms=31.935 skipped=0 coverage=508/508 ticks]",
+      "rviz_ready_recorded": true,
+      "planner_timeout_logs": 10,
+      "recorder_hardening_after_flight": true
+    },
+    {
+      "tag": "imu-async-r1-20261227",
+      "role": "explicit asynchronous candidate",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-async-r1-20261227-01-01",
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/outputs/IMU异步发布r1接收20261227.json",
+      "launcher_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/IMU异步发布r1-20261227.log",
+      "mission_score": "fail",
+      "waypoints": 8,
+      "expected_waypoints": 8,
+      "landed": true,
+      "native_contact_samples": 522,
+      "native_min_clearance_m": -0.06082373655045531,
+      "score_sha256": "2fc366ecf76579d276e6952a44bbba4c33632e0bbe2815635698778090084c8c",
+      "mode_metadata": {
+        "pid": 11985,
+        "monotonic_ns": 181436650843,
+        "time_ns": 1798344020371620237,
+        "affinity": [
+          4,
+          5
+        ],
+        "threshold_ms": 50,
+        "max_events_per_stage": 8,
+        "sensor_publication_mode": "ASYNCHRONOUS",
+        "rmw_publication_mode": "ASYNCHRONOUS",
+        "rmw_qos_from_xml": null
+      },
+      "max_dds_publish_ms": 3.870923,
+      "worst_dds_publish": [
+        {
+          "start_ns": 243471151408,
+          "end_ns": 243475022331,
+          "wall_ms": 3.870923,
+          "thread_cpu_ms": 0.094569,
+          "tid": 12010,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 243470867365,
+            "source_us": 66351782
+          },
+          "other_active": {
+            "12011": {
+              "stage": "input.recv",
+              "start_ns": 243470884779,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 258256168331,
+          "end_ns": 258260007439,
+          "wall_ms": 3.839108,
+          "thread_cpu_ms": 0.045937,
+          "tid": 12010,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 258255984246,
+            "source_us": 81135866
+          },
+          "other_active": {
+            "12011": {
+              "stage": "input.recv",
+              "start_ns": 258255995352,
+              "source_us": null
+            }
+          }
+        }
+      ],
+      "max_cloud_publish_ms": 3.378313,
+      "producer": {
+        "published": 17906,
+        "max_publish_gap_ms": 11.564458999998806,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 5,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 11.564458999998806,
+            "before_source_us": 30321200,
+            "after_source_us": 30326198
+          },
+          {
+            "gap_ms": 11.271701999987727,
+            "before_source_us": 30106286,
+            "after_source_us": 30111284
+          },
+          {
+            "gap_ms": 10.966253000020743,
+            "before_source_us": 67001522,
+            "after_source_us": 67006520
+          },
+          {
+            "gap_ms": 10.340536000001066,
+            "before_source_us": 89937344,
+            "after_source_us": 89942342
+          },
+          {
+            "gap_ms": 10.085450999952172,
+            "before_source_us": 85304198,
+            "after_source_us": 85309196
+          },
+          {
+            "gap_ms": 9.861411000002818,
+            "before_source_us": 10684058,
+            "after_source_us": 10689056
+          },
+          {
+            "gap_ms": 9.719760999985283,
+            "before_source_us": 52677254,
+            "after_source_us": 52682252
+          },
+          {
+            "gap_ms": 9.562678000008873,
+            "before_source_us": 52157462,
+            "after_source_us": 52162460
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "receiver": {
+        "max_publish_gap_ms": 13.128176000009262,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 11,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 13.128176000009262,
+            "before_source_us": 79096682,
+            "after_source_us": 79101680
+          },
+          {
+            "gap_ms": 12.380494000012732,
+            "before_source_us": 79106678,
+            "after_source_us": 79111676
+          },
+          {
+            "gap_ms": 12.071310999999696,
+            "before_source_us": 30106286,
+            "after_source_us": 30111284
+          },
+          {
+            "gap_ms": 11.706761999988657,
+            "before_source_us": 30321200,
+            "after_source_us": 30326198
+          },
+          {
+            "gap_ms": 11.422019999997701,
+            "before_source_us": 67001522,
+            "after_source_us": 67006520
+          },
+          {
+            "gap_ms": 10.910311000003503,
+            "before_source_us": 39997328,
+            "after_source_us": 40002326
+          },
+          {
+            "gap_ms": 10.766667999973834,
+            "before_source_us": 75783008,
+            "after_source_us": 75788006
+          },
+          {
+            "gap_ms": 10.530930000015815,
+            "before_source_us": 89937344,
+            "after_source_us": 89942342
+          }
+        ],
+        "received_count": 17770,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 5071304,
+        "last_source_us": 93880766,
+        "wall_duration_s": 131.481605359
+      },
+      "health": "health: lio=16237 setpoints=5198 super_ref=5070 waypoints=8 rtf=1.0017 flight_rtf=0.9999 lidar[cast_p50_ms=20.262 cast_max_ms=35.688 skipped=0 coverage=571/571 ticks]",
+      "rviz_ready_recorded": true,
+      "planner_timeout_logs": 11,
+      "recorder_hardening_after_flight": true
+    },
+    {
+      "tag": "imu-sync-control-20261227",
+      "role": "synchronous rollback, no long gap reproduced",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-sync-control-20261227-01-01",
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/outputs/IMU同步对照接收20261227.json",
+      "launcher_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/IMU同步对照20261227.log",
+      "mission_score": "fail",
+      "waypoints": 8,
+      "expected_waypoints": 8,
+      "landed": true,
+      "native_contact_samples": 23,
+      "native_min_clearance_m": -0.009565451028805155,
+      "score_sha256": "1c4c81468598e472675d9887acae3cbf4a77558ce28dcdf6679464f2797bc6b4",
+      "mode_metadata": {
+        "pid": 13176,
+        "monotonic_ns": 327131627845,
+        "time_ns": 1798344166066596946,
+        "affinity": [
+          4,
+          5
+        ],
+        "threshold_ms": 50,
+        "max_events_per_stage": 8,
+        "sensor_publication_mode": "SYNCHRONOUS",
+        "rmw_publication_mode": "SYNCHRONOUS",
+        "rmw_qos_from_xml": null
+      },
+      "max_dds_publish_ms": 0.400792,
+      "worst_dds_publish": [
+        {
+          "start_ns": 382901100003,
+          "end_ns": 382901500795,
+          "wall_ms": 0.400792,
+          "thread_cpu_ms": 0.102889,
+          "tid": 13198,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 382900320801,
+            "source_us": 60099284
+          },
+          "other_active": {
+            "13199": {
+              "stage": "input.recv",
+              "start_ns": 382900359342,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 345606702586,
+          "end_ns": 345606918529,
+          "wall_ms": 0.215943,
+          "thread_cpu_ms": 0.075822,
+          "tid": 13198,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 345606467001,
+            "source_us": 22809206
+          },
+          "other_active": {
+            "13199": {
+              "stage": "input.recv",
+              "start_ns": 345606485735,
+              "source_us": null
+            }
+          }
+        }
+      ],
+      "max_cloud_publish_ms": 0.261064,
+      "producer": {
+        "published": 16106,
+        "max_publish_gap_ms": 14.734839999960059,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 3,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 14.734839999960059,
+            "before_source_us": 32590292,
+            "after_source_us": 32595290
+          },
+          {
+            "gap_ms": 13.971399000013207,
+            "before_source_us": 17901170,
+            "after_source_us": 17906168
+          },
+          {
+            "gap_ms": 13.072455999974864,
+            "before_source_us": 27537314,
+            "after_source_us": 27542312
+          },
+          {
+            "gap_ms": 9.821037999984128,
+            "before_source_us": 62698244,
+            "after_source_us": 62703242
+          },
+          {
+            "gap_ms": 9.742141999993237,
+            "before_source_us": 13298012,
+            "after_source_us": 13303010
+          },
+          {
+            "gap_ms": 9.602760000007038,
+            "before_source_us": 68760818,
+            "after_source_us": 68765816
+          },
+          {
+            "gap_ms": 9.373482000000877,
+            "before_source_us": 47114480,
+            "after_source_us": 47119478
+          },
+          {
+            "gap_ms": 9.315365000020392,
+            "before_source_us": 7200452,
+            "after_source_us": 7205450
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "receiver": {
+        "max_publish_gap_ms": 14.897672000017792,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 14.897672000017792,
+            "before_source_us": 32590292,
+            "after_source_us": 32595290
+          },
+          {
+            "gap_ms": 13.652337999985775,
+            "before_source_us": 17901170,
+            "after_source_us": 17906168
+          },
+          {
+            "gap_ms": 12.977792000015143,
+            "before_source_us": 27537314,
+            "after_source_us": 27542312
+          },
+          {
+            "gap_ms": 10.33937900001547,
+            "before_source_us": 24188654,
+            "after_source_us": 24193652
+          },
+          {
+            "gap_ms": 9.836994000011146,
+            "before_source_us": 62698244,
+            "after_source_us": 62703242
+          },
+          {
+            "gap_ms": 9.790877999989789,
+            "before_source_us": 13298012,
+            "after_source_us": 13303010
+          },
+          {
+            "gap_ms": 9.679405999975188,
+            "before_source_us": 60529112,
+            "after_source_us": 60534110
+          },
+          {
+            "gap_ms": 9.677614999986872,
+            "before_source_us": 68760818,
+            "after_source_us": 68765816
+          }
+        ],
+        "received_count": 16103,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4421564,
+        "last_source_us": 84899360,
+        "wall_duration_s": 185.027414357
+      },
+      "health": "health: lio=14581 setpoints=4266 super_ref=4284 waypoints=8 rtf=1.0017 flight_rtf=0.9998 lidar[cast_p50_ms=20.449 cast_max_ms=32.328 skipped=0 coverage=479/479 ticks]",
+      "rviz_ready_recorded": true,
+      "planner_timeout_logs": 1,
+      "recorder_hardening_after_flight": true
+    },
+    {
+      "tag": "imu-async-default-20261227",
+      "role": "default asynchronous validation",
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-imu-async-default-20261227-01-01",
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/outputs/IMU异步默认接收20261227.json",
+      "launcher_path": "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/IMU异步默认验证20261227.log",
+      "mission_score": "fail",
+      "waypoints": 1,
+      "expected_waypoints": 8,
+      "landed": true,
+      "native_contact_samples": 17269,
+      "native_min_clearance_m": -0.16109075160255446,
+      "score_sha256": "1c038a080af908662f4d33ac454a72898a61408442bb96160ecaf7381ffa7cb1",
+      "mode_metadata": {
+        "pid": 14304,
+        "monotonic_ns": 513615098985,
+        "time_ns": 1798344352550068206,
+        "affinity": [
+          4,
+          5
+        ],
+        "threshold_ms": 50,
+        "max_events_per_stage": 8,
+        "sensor_publication_mode": "ASYNCHRONOUS",
+        "rmw_publication_mode": "ASYNCHRONOUS",
+        "rmw_qos_from_xml": null
+      },
+      "max_dds_publish_ms": 3.866289,
+      "worst_dds_publish": [
+        {
+          "start_ns": 527512165004,
+          "end_ns": 527516031293,
+          "wall_ms": 3.866289,
+          "thread_cpu_ms": 0.107224,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 527510164083,
+            "source_us": 18236869
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527510171246,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 539213185311,
+          "end_ns": 539217024490,
+          "wall_ms": 3.839179,
+          "thread_cpu_ms": 0.068517,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 539212929760,
+            "source_us": 29940519
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 539212945251,
+              "source_us": null
+            }
+          }
+        }
+      ],
+      "max_cloud_publish_ms": 3.732774,
+      "producer": {
+        "published": 14661,
+        "max_publish_gap_ms": 12.624915999936093,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 7,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 12.624915999936093,
+            "before_source_us": 18220209,
+            "after_source_us": 18225207
+          },
+          {
+            "gap_ms": 11.521491999928912,
+            "before_source_us": 18230205,
+            "after_source_us": 18235203
+          },
+          {
+            "gap_ms": 11.05512699996325,
+            "before_source_us": 61143033,
+            "after_source_us": 61148031
+          },
+          {
+            "gap_ms": 10.975688000030459,
+            "before_source_us": 34488699,
+            "after_source_us": 34493697
+          },
+          {
+            "gap_ms": 10.093438000012611,
+            "before_source_us": 65321361,
+            "after_source_us": 65326359
+          },
+          {
+            "gap_ms": 10.070665999933226,
+            "before_source_us": 70714203,
+            "after_source_us": 70719201
+          },
+          {
+            "gap_ms": 10.008939000044847,
+            "before_source_us": 55505289,
+            "after_source_us": 55510287
+          },
+          {
+            "gap_ms": 9.72759799992673,
+            "before_source_us": 28391139,
+            "after_source_us": 28396137
+          }
+        ],
+        "mode": "independent",
+        "worker_error": null
+      },
+      "receiver": {
+        "max_publish_gap_ms": 13.386516000082338,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 9,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 13.386516000082338,
+            "before_source_us": 18220209,
+            "after_source_us": 18225207
+          },
+          {
+            "gap_ms": 11.913284999991447,
+            "before_source_us": 18230205,
+            "after_source_us": 18235203
+          },
+          {
+            "gap_ms": 11.051818000055391,
+            "before_source_us": 61143033,
+            "after_source_us": 61148031
+          },
+          {
+            "gap_ms": 10.663840999995955,
+            "before_source_us": 70714203,
+            "after_source_us": 70719201
+          },
+          {
+            "gap_ms": 10.48555700003817,
+            "before_source_us": 67940313,
+            "after_source_us": 67945311
+          },
+          {
+            "gap_ms": 10.292688999925304,
+            "before_source_us": 34488699,
+            "after_source_us": 34493697
+          },
+          {
+            "gap_ms": 10.233572999936769,
+            "before_source_us": 21683823,
+            "after_source_us": 21688821
+          },
+          {
+            "gap_ms": 10.20526799993604,
+            "before_source_us": 55505289,
+            "after_source_us": 55510287
+          }
+        ],
+        "received_count": 14592,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4760595,
+        "last_source_us": 77686413,
+        "wall_duration_s": 121.01118064000002
+      },
+      "health": "health: lio=13395 setpoints=3758 super_ref=4338 waypoints=1 rtf=1.0019 flight_rtf=0.9999 lidar[cast_p50_ms=18.615 cast_max_ms=31.055 skipped=0 coverage=427/427 ticks]",
+      "rviz_ready_recorded": true,
+      "planner_timeout_logs": 0,
+      "recorder_hardening_after_flight": true
+    }
+  ]
+}

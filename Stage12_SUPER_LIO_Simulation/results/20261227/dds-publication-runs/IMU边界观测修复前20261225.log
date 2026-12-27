@@ -1,0 +1,31 @@
+test_input_observations_keep_real_source_and_storage_failure_is_nonfatal (test_imu_boundary_probe.BoundaryProbeTest.test_input_observations_keep_real_source_and_storage_failure_is_nonfatal) ... FAIL
+test_wrapper_preserves_results_errors_and_bounded_records (test_imu_boundary_probe.BoundaryProbeTest.test_wrapper_preserves_results_errors_and_bounded_records) ... FAIL
+
+======================================================================
+FAIL: test_input_observations_keep_real_source_and_storage_failure_is_nonfatal (test_imu_boundary_probe.BoundaryProbeTest.test_input_observations_keep_real_source_and_storage_failure_is_nonfatal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 38, in test_input_observations_keep_real_source_and_storage_failure_is_nonfatal
+    path=Path(temp)/'directory';path.mkdir();probe=self.probe(path)
+                                                   ~~~~~~~~~~^^^^^^
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 13, in probe
+    self.assertTrue(SOURCE.exists(),'bounded boundary diagnostics not implemented')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : bounded boundary diagnostics not implemented
+
+======================================================================
+FAIL: test_wrapper_preserves_results_errors_and_bounded_records (test_imu_boundary_probe.BoundaryProbeTest.test_wrapper_preserves_results_errors_and_bounded_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 20, in test_wrapper_preserves_results_errors_and_bounded_records
+    path=Path(temp)/'probe.json';probe=self.probe(path)
+                                       ~~~~~~~~~~^^^^^^
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 13, in probe
+    self.assertTrue(SOURCE.exists(),'bounded boundary diagnostics not implemented')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : bounded boundary diagnostics not implemented
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

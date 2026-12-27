@@ -1,0 +1,53 @@
+test_close_freezes_late_worker_updates_without_holding_lock_during_serialization (test_imu_boundary_probe.BoundaryProbeTest.test_close_freezes_late_worker_updates_without_holding_lock_during_serialization) ... FAIL
+test_common_enqueue_records_udp_and_ros_inputs_once_without_changing_payload (test_imu_boundary_probe.BoundaryProbeTest.test_common_enqueue_records_udp_and_ros_inputs_once_without_changing_payload) ... ok
+test_input_observations_keep_real_source_and_storage_failure_is_nonfatal (test_imu_boundary_probe.BoundaryProbeTest.test_input_observations_keep_real_source_and_storage_failure_is_nonfatal) ... WARNING: cannot write optional IMU boundary diagnostics: [Errno 21] Is a directory: '/tmp/tmpn6k_ubqh/directory'
+ok
+test_summary_is_independent_of_subsequent_stage_updates (test_imu_boundary_probe.BoundaryProbeTest.test_summary_is_independent_of_subsequent_stage_updates) ... FAIL
+test_wrapper_preserves_results_errors_and_bounded_records (test_imu_boundary_probe.BoundaryProbeTest.test_wrapper_preserves_results_errors_and_bounded_records) ... ok
+
+======================================================================
+FAIL: test_close_freezes_late_worker_updates_without_holding_lock_during_serialization (test_imu_boundary_probe.BoundaryProbeTest.test_close_freezes_late_worker_updates_without_holding_lock_during_serialization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 42, in test_close_freezes_late_worker_updates_without_holding_lock_during_serialization
+    with patch.object(json,'dumps',serialize):probe.close()
+                                              ^^^^^^^^^^^^^
+  File "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/src/imu_boundary_probe.py", line 88, in close
+    self.path.write_text(json.dumps(self.summary(),indent=2)+'\n')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 38, in serialize
+    self.assertNotIn('late_stage',snapshot['stages'])
+AssertionError: 'late_stage' unexpectedly found in {'late_stage': {'calls': 1, 'max_wall_ms': 0.07032, 'over_threshold': 1, 'largest': [{'start_ns': 758463784739, 'end_ns': 758463855059, 'wall_ms': 0.07032, 'thread_cpu_ms': 0.025123, 'tid': 18480, 'source_us': None, 'last_input': None, 'other_active': {}}]}}
+
+======================================================================
+FAIL: test_summary_is_independent_of_subsequent_stage_updates (test_imu_boundary_probe.BoundaryProbeTest.test_summary_is_independent_of_subsequent_stage_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_boundary_probe.py", line 25, in test_summary_is_independent_of_subsequent_stage_updates
+    self.assertNotIn('later',snapshot['stages'])
+AssertionError: 'later' unexpectedly found in {'later': {'calls': 1, 'max_wall_ms': 0.002894, 'over_threshold': 0, 'largest': [{'start_ns': 758467270089, 'end_ns': 758467272983, 'wall_ms': 0.002894, 'thread_cpu_ms': 0.002327, 'tid': 18479, 'source_us': None, 'last_input': None, 'other_active': {}}]}}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.027s
+
+FAILED (failures=2)
+WARNING: cannot write optional IMU boundary diagnostics: [Errno 2] No such file or directory: '/tmp/tmpky0i78qf/probe.json'
+test_optional_boundary_close_error_does_not_mask_primary_worker_error (test_imu_shutdown.ImuShutdownTest.test_optional_boundary_close_error_does_not_mask_primary_worker_error) ... /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/src/lidar_imu.py:603: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/worlds/forest_rect14x10_dense.yaml' mode='r' encoding='UTF-8'>
+  cfg = yaml.safe_load(open(args.world)) or {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_optional_diagnostic_failure_does_not_abort_normal_cleanup (test_imu_shutdown.ImuShutdownTest.test_optional_diagnostic_failure_does_not_abort_normal_cleanup) ... ok
+test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup (test_imu_shutdown.ImuShutdownTest.test_optional_diagnostic_failure_preserves_primary_error_and_ros_cleanup) ... ok
+
+======================================================================
+FAIL: test_optional_boundary_close_error_does_not_mask_primary_worker_error (test_imu_shutdown.ImuShutdownTest.test_optional_boundary_close_error_does_not_mask_primary_worker_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sheng-hao/Documents/Codex/2026-12-24/new-chat-2/work/test_imu_shutdown.py", line 59, in test_optional_boundary_close_error_does_not_mask_primary_worker_error
+    self.assertIsInstance(error.__cause__,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.146s
+
+FAILED (failures=1)

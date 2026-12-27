@@ -1,0 +1,1611 @@
+{
+  "metadata": {
+    "pid": 14304,
+    "monotonic_ns": 513615098985,
+    "time_ns": 1798344352550068206,
+    "affinity": [
+      4,
+      5
+    ],
+    "threshold_ms": 50,
+    "max_events_per_stage": 8,
+    "sensor_publication_mode": "ASYNCHRONOUS",
+    "rmw_publication_mode": "ASYNCHRONOUS",
+    "rmw_qos_from_xml": null
+  },
+  "stages": {
+    "input.recv": {
+      "calls": 44023,
+      "max_wall_ms": 9.751695,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 543762424692,
+          "end_ns": 543772176387,
+          "wall_ms": 9.751695,
+          "thread_cpu_ms": 0.017611,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 543762410901,
+            "source_us": 34490365
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 543762453478,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 527491185992,
+          "end_ns": 527500029541,
+          "wall_ms": 8.843549,
+          "thread_cpu_ms": 0.031048,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 527491172567,
+            "source_us": 18220209
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 527491448624,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 539202022598,
+          "end_ns": 539210725060,
+          "wall_ms": 8.702462,
+          "thread_cpu_ms": 0.046328,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 539202010763,
+            "source_us": 29930523
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 539204577040,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 530193720437,
+          "end_ns": 530202220819,
+          "wall_ms": 8.500382,
+          "thread_cpu_ms": 0.024352,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 530193698587,
+            "source_us": 20922461
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 530193769255,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 576712936050,
+          "end_ns": 576721206595,
+          "wall_ms": 8.270545,
+          "thread_cpu_ms": 0.021645,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 576712923769,
+            "source_us": 67438847
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 576712991245,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 564781340469,
+          "end_ns": 564789514376,
+          "wall_ms": 8.173907,
+          "thread_cpu_ms": 0.020054,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 564781326254,
+            "source_us": 55508621
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 564781373583,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 580270162411,
+          "end_ns": 580278196677,
+          "wall_ms": 8.034266,
+          "thread_cpu_ms": 0.018954,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 580270149594,
+            "source_us": 70995757
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 580270212743,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 558593996749,
+          "end_ns": 558602019973,
+          "wall_ms": 8.023224,
+          "thread_cpu_ms": 0.019901,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 558593981803,
+            "source_us": 49321097
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 558594125303,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "input.enqueue": {
+      "calls": 44022,
+      "max_wall_ms": 0.097365,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 550212991628,
+          "end_ns": 550213088993,
+          "wall_ms": 0.097365,
+          "thread_cpu_ms": 0.097543,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 550212985460,
+            "source_us": 40937785
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 550208806371,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 542513986225,
+          "end_ns": 542514031616,
+          "wall_ms": 0.045391,
+          "thread_cpu_ms": 0.044847,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 542513976564,
+            "source_us": 33239199
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 542509564993,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 530210960381,
+          "end_ns": 530211005042,
+          "wall_ms": 0.044661,
+          "thread_cpu_ms": 0.04411,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 530210937809,
+            "source_us": 20937455
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 530210570935,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 514588315821,
+          "end_ns": 514588359662,
+          "wall_ms": 0.043841,
+          "thread_cpu_ms": 0.01533,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 514588309964,
+            "source_us": 5315373
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 514583332379,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 586774050297,
+          "end_ns": 586774093328,
+          "wall_ms": 0.043031,
+          "thread_cpu_ms": 0.044159,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 586774028373,
+            "source_us": 77496489
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 586769285649,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 553134978060,
+          "end_ns": 553135020857,
+          "wall_ms": 0.042797,
+          "thread_cpu_ms": 0.044,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 553134965798,
+            "source_us": 43859949
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 553134237651,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 546515975690,
+          "end_ns": 546516017273,
+          "wall_ms": 0.041583,
+          "thread_cpu_ms": 0.04122,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 546515961497,
+            "source_us": 37240931
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 546510894177,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 546114973144,
+          "end_ns": 546115014700,
+          "wall_ms": 0.041556,
+          "thread_cpu_ms": 0.042807,
+          "tid": 14328,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 546114960570,
+            "source_us": 36842757
+          },
+          "other_active": {
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 546114300787,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.decode": {
+      "calls": 44022,
+      "max_wall_ms": 0.053541,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 557391933669,
+          "end_ns": 557391987210,
+          "wall_ms": 0.053541,
+          "thread_cpu_ms": 0.018676,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 557391900823,
+            "source_us": 48116579
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 557391921489,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 579039993462,
+          "end_ns": 579040038412,
+          "wall_ms": 0.04495,
+          "thread_cpu_ms": 0.04599,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 579039976872,
+            "source_us": 69764583
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 579039984657,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 566607337929,
+          "end_ns": 566607380542,
+          "wall_ms": 0.042613,
+          "thread_cpu_ms": 0.04194,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 566607298109,
+            "source_us": 57331225
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 566607324430,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 545863376904,
+          "end_ns": 545863415998,
+          "wall_ms": 0.039094,
+          "thread_cpu_ms": 0.041412,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 545863352239,
+            "source_us": 36591191
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 545863359419,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 575027992509,
+          "end_ns": 575028029758,
+          "wall_ms": 0.037249,
+          "thread_cpu_ms": 0.038246,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 575027976235,
+            "source_us": 65754521
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 575027985249,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 561935855821,
+          "end_ns": 561935892425,
+          "wall_ms": 0.036604,
+          "thread_cpu_ms": 0.037393,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 561935772343,
+            "source_us": 52659761
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 561935825607,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 569568328374,
+          "end_ns": 569568364259,
+          "wall_ms": 0.035885,
+          "thread_cpu_ms": 0.035459,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 569568293669,
+            "source_us": 60290041
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 569568313968,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 517137995455,
+          "end_ns": 517138031065,
+          "wall_ms": 0.03561,
+          "thread_cpu_ms": 0.035717,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 517137975304,
+            "source_us": 7867685
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 517137986635,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.queue_wait": {
+      "calls": 44022,
+      "max_wall_ms": 9.785019,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 543762453478,
+          "end_ns": 543772238497,
+          "wall_ms": 9.785019,
+          "thread_cpu_ms": 0.015307,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 543772200808,
+            "source_us": 34492031
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 543772228318,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 527491448624,
+          "end_ns": 527500162518,
+          "wall_ms": 8.713894,
+          "thread_cpu_ms": 0.016573,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 527500145156,
+            "source_us": 18226873
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527500150717,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 530900410329,
+          "end_ns": 530909093956,
+          "wall_ms": 8.683627,
+          "thread_cpu_ms": 0.02303,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 530907192491,
+            "source_us": 21633843
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 530907199975,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 530193769255,
+          "end_ns": 530202317564,
+          "wall_ms": 8.548309,
+          "thread_cpu_ms": 0.022611,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 530202247559,
+            "source_us": 20924127
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 530202281847,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 576712991245,
+          "end_ns": 576721279842,
+          "wall_ms": 8.288597,
+          "thread_cpu_ms": 0.022639,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 576721231523,
+            "source_us": 67440513
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 576721264652,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 564781373583,
+          "end_ns": 564789579835,
+          "wall_ms": 8.206252,
+          "thread_cpu_ms": 0.009429,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 564789537247,
+            "source_us": 55510287
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 564789569971,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 567085895094,
+          "end_ns": 567094019126,
+          "wall_ms": 8.124032,
+          "thread_cpu_ms": 0.034108,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 567092079443,
+            "source_us": 57817697
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 567092084290,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 549922448609,
+          "end_ns": 549930535620,
+          "wall_ms": 8.087011,
+          "thread_cpu_ms": 0.016407,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 549928673677,
+            "source_us": 40656231
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 549928682968,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.arithmetic": {
+      "calls": 14661,
+      "max_wall_ms": 3.26794,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 531075807524,
+          "end_ns": 531079075464,
+          "wall_ms": 3.26794,
+          "thread_cpu_ms": 0.189798,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 531075748818,
+            "source_us": 21803775
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 531075766946,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 543208049998,
+          "end_ns": 543210031326,
+          "wall_ms": 1.981328,
+          "thread_cpu_ms": 0.113906,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 543208615062,
+            "source_us": 33937253
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 543208625108,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 527510432083,
+          "end_ns": 527512081413,
+          "wall_ms": 1.64933,
+          "thread_cpu_ms": 0.200345,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 527510164083,
+            "source_us": 18236869
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527510171246,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 524079634174,
+          "end_ns": 524080597371,
+          "wall_ms": 0.963197,
+          "thread_cpu_ms": 0.109577,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 524079512177,
+            "source_us": 14806575
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 524079538097,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 574485485063,
+          "end_ns": 574486419443,
+          "wall_ms": 0.93438,
+          "thread_cpu_ms": 0.095743,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 574485396589,
+            "source_us": 65211405
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 574485411140,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 580048659637,
+          "end_ns": 580049422537,
+          "wall_ms": 0.7629,
+          "thread_cpu_ms": 0.231545,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 580048605917,
+            "source_us": 70774179
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 580048621950,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 575505925280,
+          "end_ns": 575506620788,
+          "wall_ms": 0.695508,
+          "thread_cpu_ms": 0.190823,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 575505827314,
+            "source_us": 66230997
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 575505847319,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 568224196573,
+          "end_ns": 568224763666,
+          "wall_ms": 0.567093,
+          "thread_cpu_ms": 0.204216,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 568224140653,
+            "source_us": 58948911
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 568224159421,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.dds_publish": {
+      "calls": 14661,
+      "max_wall_ms": 3.866289,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 527512165004,
+          "end_ns": 527516031293,
+          "wall_ms": 3.866289,
+          "thread_cpu_ms": 0.107224,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 527510164083,
+            "source_us": 18236869
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527510171246,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 539213185311,
+          "end_ns": 539217024490,
+          "wall_ms": 3.839179,
+          "thread_cpu_ms": 0.068517,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 539212929760,
+            "source_us": 29940519
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 539212945251,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 533542256513,
+          "end_ns": 533546040106,
+          "wall_ms": 3.783593,
+          "thread_cpu_ms": 0.097614,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 533541944512,
+            "source_us": 24267789
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 533541978342,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 533566266486,
+          "end_ns": 533570023213,
+          "wall_ms": 3.756727,
+          "thread_cpu_ms": 0.071525,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 533566011552,
+            "source_us": 24292779
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 533566031630,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 552103296614,
+          "end_ns": 552107018493,
+          "wall_ms": 3.721879,
+          "thread_cpu_ms": 0.07721,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 552103080744,
+            "source_us": 42830361
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 552103093680,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 567120366888,
+          "end_ns": 567124017352,
+          "wall_ms": 3.650464,
+          "thread_cpu_ms": 0.076491,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 567120127531,
+            "source_us": 57844353
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 567120149044,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 527500507340,
+          "end_ns": 527504025617,
+          "wall_ms": 3.518277,
+          "thread_cpu_ms": 0.093946,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 527500145156,
+            "source_us": 18226873
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527500150717,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 533560554907,
+          "end_ns": 533564028541,
+          "wall_ms": 3.473634,
+          "thread_cpu_ms": 0.084707,
+          "tid": 14327,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 533560381653,
+            "source_us": 24289447
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 533560392285,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.total_publish": {
+      "calls": 14661,
+      "max_wall_ms": 3.979767,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 527512107319,
+          "end_ns": 527516087086,
+          "wall_ms": 3.979767,
+          "thread_cpu_ms": 0.217718,
+          "tid": 14327,
+          "source_us": 18235203,
+          "last_input": {
+            "monotonic_ns": 527510164083,
+            "source_us": 18236869
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527510171246,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 539213142748,
+          "end_ns": 539217071614,
+          "wall_ms": 3.928866,
+          "thread_cpu_ms": 0.155397,
+          "tid": 14327,
+          "source_us": 29940519,
+          "last_input": {
+            "monotonic_ns": 539212929760,
+            "source_us": 29940519
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 539212945251,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 533542203503,
+          "end_ns": 533546089047,
+          "wall_ms": 3.885544,
+          "thread_cpu_ms": 0.196211,
+          "tid": 14327,
+          "source_us": 24267789,
+          "last_input": {
+            "monotonic_ns": 533541944512,
+            "source_us": 24267789
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 533541978342,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 533566219060,
+          "end_ns": 533570063268,
+          "wall_ms": 3.844208,
+          "thread_cpu_ms": 0.156425,
+          "tid": 14327,
+          "source_us": 24292779,
+          "last_input": {
+            "monotonic_ns": 533566011552,
+            "source_us": 24292779
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 533566031630,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 552103250836,
+          "end_ns": 552107054880,
+          "wall_ms": 3.804044,
+          "thread_cpu_ms": 0.156744,
+          "tid": 14327,
+          "source_us": 42830361,
+          "last_input": {
+            "monotonic_ns": 552103080744,
+            "source_us": 42830361
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 552103093680,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 567120319619,
+          "end_ns": 567124050586,
+          "wall_ms": 3.730967,
+          "thread_cpu_ms": 0.15515,
+          "tid": 14327,
+          "source_us": 57844353,
+          "last_input": {
+            "monotonic_ns": 567120127531,
+            "source_us": 57844353
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 567120149044,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 527500446981,
+          "end_ns": 527504068171,
+          "wall_ms": 3.62119,
+          "thread_cpu_ms": 0.193365,
+          "tid": 14327,
+          "source_us": 18225207,
+          "last_input": {
+            "monotonic_ns": 527500145156,
+            "source_us": 18226873
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 527500150717,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 576613454012,
+          "end_ns": 576617041503,
+          "wall_ms": 3.587491,
+          "thread_cpu_ms": 0.260577,
+          "tid": 14327,
+          "source_us": 67335555,
+          "last_input": {
+            "monotonic_ns": 576613159983,
+            "source_us": 67335555
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 576613199361,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "cloud.dds_publish": {
+      "calls": 732,
+      "max_wall_ms": 3.732774,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 580010292998,
+          "end_ns": 580014025772,
+          "wall_ms": 3.732774,
+          "thread_cpu_ms": 0.148289,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 580008212952,
+            "source_us": 70734195
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 580008230245,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 580008520560,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 539206341356,
+          "end_ns": 539210020472,
+          "wall_ms": 3.679116,
+          "thread_cpu_ms": 0.149679,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 539202010763,
+            "source_us": 29930523
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 539202022598,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 539204577040,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 538899506300,
+          "end_ns": 538903031222,
+          "wall_ms": 3.524922,
+          "thread_cpu_ms": 0.140198,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 538898403812,
+            "source_us": 29627311
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 538898414964,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 538898446637,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 530903632606,
+          "end_ns": 530907038897,
+          "wall_ms": 3.406291,
+          "thread_cpu_ms": 0.178288,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 530900088823,
+            "source_us": 21628845
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 530900105876,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 530900410329,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 585503896120,
+          "end_ns": 585507032048,
+          "wall_ms": 3.135928,
+          "thread_cpu_ms": 0.17534,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 585501893378,
+            "source_us": 76226997
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 585501909192,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 585502168554,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 555001214803,
+          "end_ns": 555004040680,
+          "wall_ms": 2.825877,
+          "thread_cpu_ms": 0.149724,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 555000833055,
+            "source_us": 45725869
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 555000855873,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 555000903755,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 576201930153,
+          "end_ns": 576204031117,
+          "wall_ms": 2.100964,
+          "thread_cpu_ms": 0.119293,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 576200470908,
+            "source_us": 66925719
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 576200488366,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 576200769876,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 541895079017,
+          "end_ns": 541897022850,
+          "wall_ms": 1.943833,
+          "thread_cpu_ms": 0.116259,
+          "tid": 14304,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 541894654408,
+            "source_us": 32619447
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 541894683662,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 541894956315,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "cloud.total": {
+      "calls": 732,
+      "max_wall_ms": 4.029658,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 580010032045,
+          "end_ns": 580014061703,
+          "wall_ms": 4.029658,
+          "thread_cpu_ms": 0.442544,
+          "tid": 14304,
+          "source_us": 70600000,
+          "last_input": {
+            "monotonic_ns": 580008212952,
+            "source_us": 70734195
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 580008230245,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 580008520560,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 539206044918,
+          "end_ns": 539210052586,
+          "wall_ms": 4.007668,
+          "thread_cpu_ms": 0.476214,
+          "tid": 14304,
+          "source_us": 29800000,
+          "last_input": {
+            "monotonic_ns": 539202010763,
+            "source_us": 29930523
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 539202022598,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 539204577040,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 538899333799,
+          "end_ns": 538903079679,
+          "wall_ms": 3.74588,
+          "thread_cpu_ms": 0.356994,
+          "tid": 14304,
+          "source_us": 29500000,
+          "last_input": {
+            "monotonic_ns": 538898403812,
+            "source_us": 29627311
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 538898414964,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 538898446637,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 530903348706,
+          "end_ns": 530907077680,
+          "wall_ms": 3.728974,
+          "thread_cpu_ms": 0.497149,
+          "tid": 14304,
+          "source_us": 21500000,
+          "last_input": {
+            "monotonic_ns": 530900088823,
+            "source_us": 21628845
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 530900105876,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 530900410329,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 585503702492,
+          "end_ns": 585507078459,
+          "wall_ms": 3.375967,
+          "thread_cpu_ms": 0.411189,
+          "tid": 14304,
+          "source_us": 76100000,
+          "last_input": {
+            "monotonic_ns": 585501893378,
+            "source_us": 76226997
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 585501909192,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 585502168554,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 555001008016,
+          "end_ns": 555004083421,
+          "wall_ms": 3.075405,
+          "thread_cpu_ms": 0.395897,
+          "tid": 14304,
+          "source_us": 45600000,
+          "last_input": {
+            "monotonic_ns": 555000833055,
+            "source_us": 45725869
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 555000855873,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 555000903755,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 541894603861,
+          "end_ns": 541897059219,
+          "wall_ms": 2.455358,
+          "thread_cpu_ms": 0.404947,
+          "tid": 14304,
+          "source_us": 32500000,
+          "last_input": {
+            "monotonic_ns": 541894654408,
+            "source_us": 32619447
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 541894683662,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 541894956315,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 576201771054,
+          "end_ns": 576204068194,
+          "wall_ms": 2.29714,
+          "thread_cpu_ms": 0.312563,
+          "tid": 14304,
+          "source_us": 66800000,
+          "last_input": {
+            "monotonic_ns": 576200470908,
+            "source_us": 66925719
+          },
+          "other_active": {
+            "14328": {
+              "stage": "input.recv",
+              "start_ns": 576200488366,
+              "source_us": null
+            },
+            "14327": {
+              "stage": "imu.queue_wait",
+              "start_ns": 576200769876,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "input": {
+    "count": 44022,
+    "max_gap_ms": 9.789907,
+    "largest": [
+      {
+        "gap_ms": 9.789907,
+        "before_source_us": 34490365,
+        "after_source_us": 34492031,
+        "start_ns": 543762410901,
+        "end_ns": 543772200808
+      },
+      {
+        "gap_ms": 8.892888,
+        "before_source_us": 18220209,
+        "after_source_us": 18221875,
+        "start_ns": 527491172567,
+        "end_ns": 527500065455
+      },
+      {
+        "gap_ms": 8.744884,
+        "before_source_us": 29930523,
+        "after_source_us": 29932189,
+        "start_ns": 539202010763,
+        "end_ns": 539210755647
+      },
+      {
+        "gap_ms": 8.548972,
+        "before_source_us": 20922461,
+        "after_source_us": 20924127,
+        "start_ns": 530193698587,
+        "end_ns": 530202247559
+      },
+      {
+        "gap_ms": 8.307754,
+        "before_source_us": 67438847,
+        "after_source_us": 67440513,
+        "start_ns": 576712923769,
+        "end_ns": 576721231523
+      },
+      {
+        "gap_ms": 8.210993,
+        "before_source_us": 55508621,
+        "after_source_us": 55510287,
+        "start_ns": 564781326254,
+        "end_ns": 564789537247
+      },
+      {
+        "gap_ms": 8.069859,
+        "before_source_us": 70995757,
+        "after_source_us": 70997423,
+        "start_ns": 580270149594,
+        "end_ns": 580278219453
+      },
+      {
+        "gap_ms": 8.062613,
+        "before_source_us": 49321097,
+        "after_source_us": 49322763,
+        "start_ns": 558593981803,
+        "end_ns": 558602044416
+      }
+    ]
+  },
+  "gc": [
+    {
+      "start_ns": 513615283182,
+      "end_ns": 513615346279,
+      "tid": 14304,
+      "generation": 0,
+      "thread_cpu_ms": 0.062398,
+      "collected": 0,
+      "wall_ms": 0.063097
+    },
+    {
+      "start_ns": 513783710457,
+      "end_ns": 513783765959,
+      "tid": 14327,
+      "generation": 0,
+      "thread_cpu_ms": 0.056141,
+      "collected": 18,
+      "wall_ms": 0.055502
+    }
+  ]
+}
