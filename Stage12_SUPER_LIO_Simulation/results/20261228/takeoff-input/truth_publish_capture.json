@@ -1,0 +1,106 @@
+{
+  "tag": "ground-fixed-20261228-2ms-r1",
+  "source_time_s": 0.369852,
+  "metadata": {
+    "pid": 21795,
+    "monotonic_ns": 2766436783762,
+    "time_ns": 1798461374472905783,
+    "affinity": [
+      15
+    ],
+    "threshold_ms": 50,
+    "max_events_per_stage": 8,
+    "role": "truth_rx",
+    "inherited_environment": {
+      "RMW_IMPLEMENTATION": null,
+      "RMW_FASTRTPS_PUBLICATION_MODE": null,
+      "RMW_FASTRTPS_USE_QOS_FROM_XML": null,
+      "FASTRTPS_DEFAULT_PROFILES_FILE": null,
+      "FASTDDS_DEFAULT_PROFILES_FILE": null,
+      "ROS_LOCALHOST_ONLY": "1",
+      "ROS_AUTOMATIC_DISCOVERY_RANGE": "SUBNET",
+      "ROS_STATIC_PEERS": null,
+      "ROS_DOMAIN_ID": "0"
+    },
+    "proc_maps": {
+      "fastrtps_shm_mappings": [
+        "/dev/shm/fastrtps_a7a742c483b985cc",
+        "/dev/shm/fastrtps_5718dcd427f96d88",
+        "/dev/shm/fastrtps_93eef2e69d075de8",
+        "/dev/shm/fastrtps_c7db7cb10d302b0d",
+        "/dev/shm/fastrtps_port7007",
+        "/dev/shm/fastrtps_port7425"
+      ],
+      "maps_truncated": false,
+      "maps_error": null
+    },
+    "connection": {
+      "raw_address": [
+        "127.0.0.1",
+        14580
+      ],
+      "fanout_port": 14581,
+      "fanout_decimate": 2,
+      "receive_buffer_bytes": 8388608
+    }
+  },
+  "input": {
+    "gap_ms": 331.733367,
+    "before_source_us": 369852,
+    "after_source_us": 370685,
+    "start_ns": 2766511376357,
+    "end_ns": 2766843109724,
+    "tid": 21795,
+    "thread_cpu_ms": 1.205534
+  },
+  "fanout": {
+    "gap_ms": 335.75479,
+    "before_source_us": 369019,
+    "after_source_us": 370685,
+    "start_ns": 2766507508273,
+    "end_ns": 2766843263063,
+    "tid": 21795,
+    "thread_cpu_ms": 1.58687
+  },
+  "stages": {
+    "truth.odom_publish": {
+      "start_ns": 2766511740948,
+      "end_ns": 2766842648213,
+      "wall_ms": 330.907265,
+      "thread_cpu_ms": 0.385,
+      "tid": 21795,
+      "source_us": null,
+      "last_input": {
+        "monotonic_ns": 2766511376357,
+        "source_us": 369852,
+        "thread_cpu_ns": 327665052,
+        "tid": 21795
+      },
+      "other_active": {}
+    },
+    "truth.publish": {
+      "start_ns": 2766511567414,
+      "end_ns": 2766842840092,
+      "wall_ms": 331.272678,
+      "thread_cpu_ms": 0.745483,
+      "tid": 21795,
+      "source_us": null,
+      "last_input": {
+        "monotonic_ns": 2766511376357,
+        "source_us": 369852,
+        "thread_cpu_ns": 327665052,
+        "tid": 21795
+      },
+      "other_active": {}
+    },
+    "truth.loop_work": {
+      "start_ns": 2766511376357,
+      "end_ns": 2766843072962,
+      "wall_ms": 331.696605,
+      "thread_cpu_ms": 1.168786,
+      "tid": 21795,
+      "source_us": 369852
+    }
+  },
+  "limit": "Sensor subscriber had not started recording; this is an upstream truth/fanout event, not a measured downstream IMU gap in this sortie. Historical325ms native stack absent."
+}

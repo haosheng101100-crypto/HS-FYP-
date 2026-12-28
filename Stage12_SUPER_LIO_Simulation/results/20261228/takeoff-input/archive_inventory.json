@@ -1,0 +1,721 @@
+{
+  "files_before_inventory": 143,
+  "bytes": 1503623,
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/起飞高度与输入空档修复复测结论20261228.md",
+      "bytes": 7553,
+      "sha256": "60ea71cde603e555c09f28199e2933038e1cb4db6899cd30f36eb3ba14bf5324"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/起飞高度与输入空档修复核验20261228.json",
+      "bytes": 39084,
+      "sha256": "e989b400ed5eafbf329669a77904bf3b1113e9b101ad584505d4d4ec8c15b7be"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff_height_comparison.svg",
+      "bytes": 48564,
+      "sha256": "422d044a7da2b98116d69f98affed39da16efa3526f07c9b0d1ed17d3032fe6a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/historical_failed_4ms_analysis.json",
+      "bytes": 48503,
+      "sha256": "5b47ab8433ddeebdbb539a903e96def1b05253d40e8ed5d75744569ddd2775e2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/truth_publish_capture.json",
+      "bytes": 2863,
+      "sha256": "7e95dd78ad0b4081c54f4f1fac4b4a7544023a4ee9ec3684f1fcf5a5a8a32d1e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/score.json",
+      "bytes": 8390,
+      "sha256": "f8927073c0bb62651749f059ab834c3f48bbfe13df29ae141f4a56207af44187"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/manifest.json",
+      "bytes": 5797,
+      "sha256": "959c112ff457d74549ed6903f39259b93b4e69865853c5add5214bb1317b7bab"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/phase.csv",
+      "bytes": 957,
+      "sha256": "6505785a03fc9a91e0c42cbab0cb6a1aeb56c76f5ffe7a9f2292db9bb5565b22"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/scans.csv.imu-delivery.json",
+      "bytes": 1593,
+      "sha256": "6ec856e541754df89883628aed1918be0fb1be76d604e2f8dd51c747d84c19ea"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/scans.csv.imu-boundaries.json",
+      "bytes": 43181,
+      "sha256": "5998fb99f3ab97744be799fbab734c7abfdf35339b45008c3b6ca7c85fdc486e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/tap.csv.truth-boundaries.json",
+      "bytes": 38213,
+      "sha256": "6d625ee78a3775fbda6b2f763b162ad197f3d73afe43068349b5b42d84d0be18"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/imu-receiver.json",
+      "bytes": 1441,
+      "sha256": "cab69162b447628ac74ceb397e75088090be2f25f6180d553a0dd571639e2739"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/launcher.log",
+      "bytes": 1596,
+      "sha256": "bf3073f0b1e3d6a99d6023d47dc79afea87588fc42b7b966dd4eeb3163b6395a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/result.summary.json",
+      "bytes": 1864,
+      "sha256": "331b0b5e3a62b103708e41e2f439ff7ef1c96454a8f007b64873e81decdb4cb7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/analysis.summary.json",
+      "bytes": 1174,
+      "sha256": "cb9be4529d061b3220ca138b793160ec661b3afdf76af4368e61226c47b164e0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r1/lifecycle.jsonl",
+      "bytes": 2473,
+      "sha256": "88b23349b62b1c90cfdba1175205ef75542d4d8903153526ade0542bd9864fa6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/score.json",
+      "bytes": 8350,
+      "sha256": "ffd7f805e1840f1427f198066efcec32e6712d58cf5f77d6218c483039bd39cf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/manifest.json",
+      "bytes": 5811,
+      "sha256": "cb0be288870ef0f8a5909210144bf77d34151e972eb86ff2d011105453d6c04e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/phase.csv",
+      "bytes": 961,
+      "sha256": "2e02bb52d9c22c4a4bb61c6640fdcef997a62a734a8ae2873cb64c2454e53648"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/scans.csv.imu-delivery.json",
+      "bytes": 1584,
+      "sha256": "251ff011977e8e6a3fd7e3bc05b78da5dfec625b4295e1b67f38bd0ae4d84431"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/scans.csv.imu-boundaries.json",
+      "bytes": 43168,
+      "sha256": "93178ca1dc36df3bce838889f64ace4bbf2c8cbcf9e1c47ef64cf699f964ef78"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/tap.csv.truth-boundaries.json",
+      "bytes": 38197,
+      "sha256": "cd97ed0380e932f7462621b034dae71cf5f2708ec7e917bffb615a7289cccaff"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/imu-receiver.json",
+      "bytes": 1425,
+      "sha256": "1f1ebd680c7ac63a3a5ea384eab689ca77f47657b2ba33d987bdba42b855d49f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/launcher.log",
+      "bytes": 1596,
+      "sha256": "c3c9bc526d99599df09b3ea73dc8882504429bf5132889c56bb5e5a5d435a084"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/result.summary.json",
+      "bytes": 1863,
+      "sha256": "0032962fce2443252a2cff008f15b3d76728cca089f0c0980389fd6e14fd5e16"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/analysis.summary.json",
+      "bytes": 1178,
+      "sha256": "6498af1a372f45f64e27a06505f5cd87f27a9a0dcddad5036289ddaf8ef2f964"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r2/lifecycle.jsonl",
+      "bytes": 2473,
+      "sha256": "3b4c85043e834063ace58de7f571e6c2abe3703ebb89172efae2c0b568590e6d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/score.json",
+      "bytes": 8361,
+      "sha256": "1551c402469601b16db31acc34bc41b36dc5190eb4bb9928d858a9a7c391d104"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/manifest.json",
+      "bytes": 5797,
+      "sha256": "01f37f9c6ce2f6255c3ad5ed39c6a6b2bb62acb6e6a2630af4717a0c5bf5abd3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/phase.csv",
+      "bytes": 958,
+      "sha256": "a05c094094c42723727148837cd816d57b25745b1facc01ca63f5a1bad293163"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/scans.csv.imu-delivery.json",
+      "bytes": 1591,
+      "sha256": "e51196c378d07b92c6b6be270b43d92a52760de2174230d7353ba5c86c1a0d8d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/scans.csv.imu-boundaries.json",
+      "bytes": 43344,
+      "sha256": "228148f7ba8d05272d5972cada35ce37bd0f6c892defe71615d615969a4bc140"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/tap.csv.truth-boundaries.json",
+      "bytes": 38218,
+      "sha256": "5fd34342d0e9525536defae1e66268484e3d028428acded92e93ee228c9b17c4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/imu-receiver.json",
+      "bytes": 1439,
+      "sha256": "aba3e99d2c5e260aa48fa65bea1be5525f61736df1647452c91963ccca655c16"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/launcher.log",
+      "bytes": 1595,
+      "sha256": "cb86d2c447f49651805ad0cc641a747facfd05782339ee68f73de6d5fee4711b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/result.summary.json",
+      "bytes": 1864,
+      "sha256": "586d197a442b3eaff4f2c41f20aeb0bffa0367924ccb1dbdbafa7329e6346d7e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/analysis.summary.json",
+      "bytes": 1176,
+      "sha256": "3005e2222ea69c6a747d9aac872d995e79136ab346db5e6590a7d0c347053f7a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/trace-input-before-20261228-r3/lifecycle.jsonl",
+      "bytes": 2473,
+      "sha256": "e288a0bab8b8c313328b919019c234473f252c7dbe433ce691651af18e54fcd3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/score.json",
+      "bytes": 8321,
+      "sha256": "f63a3014c2d9479a73ab17e1e7dad8aa1d1e9897e99fee0f87b57bfbfc4045d3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/manifest.json",
+      "bytes": 5871,
+      "sha256": "6fb62e4d865e73ec98c3b4eb6169cc0b6ad0a31d7e4d67baf5662caddcc2d285"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/phase.csv",
+      "bytes": 959,
+      "sha256": "1aec7cb14d795b6d6139f2aa353445b0045a0fb345862b30a35417d2ff266663"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/scans.csv.imu-delivery.json",
+      "bytes": 1589,
+      "sha256": "e440ede31119961905458b46273bcb8ccbd0d1f021354957af7265b37205f341"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/scans.csv.imu-boundaries.json",
+      "bytes": 43181,
+      "sha256": "542efae7b61e87a98d70285ee1c412323f8250724889c57cc948f9fd7ae74caa"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/tap.csv.truth-boundaries.json",
+      "bytes": 46519,
+      "sha256": "4bb81f884edea6be2bfc03f483a1ab655d6ed09eb90a33f13de8c7e78ccface4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/imu-receiver.json",
+      "bytes": 1434,
+      "sha256": "10c461d4e281a9553d8e8e2e031d8f68eb7095a8994e26e311d181f7a865e166"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/launcher.log",
+      "bytes": 1582,
+      "sha256": "20f9590ae293dbc245598d5093149b4811aa83cf342398e0c57845e0d9a41b07"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/result.summary.json",
+      "bytes": 1859,
+      "sha256": "0d452fd6328acef0480876fb11db59c950e79d96fc52fc29e1033231b536e3da"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/analysis.summary.json",
+      "bytes": 1077,
+      "sha256": "fc3b4a73f2db058b2a98947e3e36cccf50f7846b9909f5371a205fd6874ed1d1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/ground-fixed-20261228-2ms-r1/lifecycle.jsonl",
+      "bytes": 2463,
+      "sha256": "fe145f123eaa8aa296a69126011c529e5d47b005c8a2c13a6f98e72eaf63275a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/score.json",
+      "bytes": 8321,
+      "sha256": "fef168cf4fb55f9f4dae59417b9427ecd70dbfbef017b6d3f9f542ce0824ed03"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/manifest.json",
+      "bytes": 5977,
+      "sha256": "074399d7843a291fc846959c4d8b8a43e74f973ecae48689a05e336d3faca1e9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/phase.csv",
+      "bytes": 963,
+      "sha256": "f896420353b665bb08b51c371163adea3554ea47cb5352ea6446ab2ae5fde1bc"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/scans.csv.imu-delivery.json",
+      "bytes": 1598,
+      "sha256": "9fa82fa232a100c984266dd1ce6cddb7b11f95cd5ed3e8899e0264becc63a3c6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/scans.csv.imu-boundaries.json",
+      "bytes": 43327,
+      "sha256": "9772549cc557990cc399b979c6a01456433c986f11681e2bdae8dcfd07489736"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/tap.csv.truth-boundaries.json",
+      "bytes": 46763,
+      "sha256": "adf3e91e34fad8239a233ee5b98beaa8bdb8ba58b54e4d8ec2cc083def1217a9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/imu-receiver.json",
+      "bytes": 1442,
+      "sha256": "7072702677add0301c84c9c9a0c786381b9ffd1ae0c31dc602eea84dc505760d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/launcher.log",
+      "bytes": 1588,
+      "sha256": "6b5eaba5e8ac0060e22ee729eb8af0c1e5fb318d4e725b613f4ca9f0e33b644a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/result.summary.json",
+      "bytes": 2076,
+      "sha256": "1e54e1a7950084041715bc06efc562beb28be8b2a30b342a8b9a6448b1b5726f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/analysis.summary.json",
+      "bytes": 55228,
+      "sha256": "b8afa8ebdf7fe1ac9065c3d103667ddd0faea44bd534ffda9cbc7c7583bef270"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-2ms-r1/lifecycle.jsonl",
+      "bytes": 2468,
+      "sha256": "f2cdcc009429e7b494f6c412b45fa9721882dd33c58fc497ba6335f5a0221e46"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/score.json",
+      "bytes": 8251,
+      "sha256": "07c9b6f491839e90d778f6d6c965da05fabb6c55a83f34bdeb7fd994eb42920d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/manifest.json",
+      "bytes": 5991,
+      "sha256": "41161be2f73c20ba7c17719e0055a177e331940ab3aaeed8d72e0ee8c6b9982a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/phase.csv",
+      "bytes": 963,
+      "sha256": "b8787489c2ad5f6bbfb3763194d58b9232755fa8367e9e321170cc39ac8c076c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/scans.csv.imu-delivery.json",
+      "bytes": 1601,
+      "sha256": "8a866d58ef90bb62123503afbf5e88e68b80d08301e9fcf7ebd9de7d12a52b3c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/scans.csv.imu-boundaries.json",
+      "bytes": 43325,
+      "sha256": "640101c5890f426924f63430444ffd8852a60b3a731f7bf30b7c71fc3572dc27"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/tap.csv.truth-boundaries.json",
+      "bytes": 46753,
+      "sha256": "71558a8c558a9df7186e1019523f9b3e1b363beee9ec06f8874a2e89ca11c9ee"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/imu-receiver.json",
+      "bytes": 1439,
+      "sha256": "329b4bcc1d296ec4a0ec6e0eb1a74541cf2720de698609274b82361e51a9d9b2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/launcher.log",
+      "bytes": 1588,
+      "sha256": "8f2c551e83aa094647595fd3240c144a178cb0bdedd0dc9d99f7194aaae2e470"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/result.summary.json",
+      "bytes": 2056,
+      "sha256": "4bce0862c7fc668c687ee5dcfe0359f8e8a3931ffc801f2e00eb57fbdb4f5115"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/analysis.summary.json",
+      "bytes": 42241,
+      "sha256": "2f2ade67d9546fe14a241c0475363d21d60cf916fe70fdd77d04f348d2977343"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r1/lifecycle.jsonl",
+      "bytes": 2468,
+      "sha256": "18b5f529332330523601d718c324bf9b19d28fb1c4b1d94820ac8cd0bb5c23ec"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/score.json",
+      "bytes": 8306,
+      "sha256": "2b9304a2c1b0ae793c72619e93d21217d779931110dc356bce8f3e8b8850b056"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/manifest.json",
+      "bytes": 5991,
+      "sha256": "34f1182369f46a51de781714772b97c72627ddd82f7eefa79fe1e611c99766d9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/phase.csv",
+      "bytes": 961,
+      "sha256": "29ef61a226d98e9370f7962e2ea9ec3cc99d4ad7e6c8b04c0b0412292587e988"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/scans.csv.imu-delivery.json",
+      "bytes": 1600,
+      "sha256": "7a4ea196ae43e48318da518d4e67a53d5bfd6d1d92d59d868b79dce7515cc1ee"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/scans.csv.imu-boundaries.json",
+      "bytes": 43324,
+      "sha256": "b245c5385bd58857edae8730a09ce537ac442bad0dc48352dc2fbd3450b950d4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/tap.csv.truth-boundaries.json",
+      "bytes": 46749,
+      "sha256": "ce0b13196690934585bc05d283df46efb74c09bffb4fadb53ca1bbffac397bc7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/imu-receiver.json",
+      "bytes": 1442,
+      "sha256": "d693c94ac5bb1e0742ba9c04710ac2642774d25d96e2a98d97c7417c2ad86631"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/launcher.log",
+      "bytes": 1588,
+      "sha256": "926d410490445e03f22913f37cd39ae6c32cea1d30b766bf7c690ec4b4bb149e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/result.summary.json",
+      "bytes": 2054,
+      "sha256": "88fcc59460e6aa9fb5e3944ebaac4371d7314498624d47f54a945ad3676c6c3a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/analysis.summary.json",
+      "bytes": 41167,
+      "sha256": "6fa6082de1161496185bd572e9d610f8936c5353f2f2fe136765af80a323b075"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r2/lifecycle.jsonl",
+      "bytes": 2468,
+      "sha256": "2e273435d41ce35bc7353c274c6890de6e2eedd8fa6d8adbfbd70402714f3364"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/score.json",
+      "bytes": 8268,
+      "sha256": "c0ec95e3afed7f00d4e0723cee75b288102321389cb4b836ee106d74bcd23d5e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/manifest.json",
+      "bytes": 5991,
+      "sha256": "14731bb683230c9529413f31f6ba3f04a7ea4748e08394f919bd1aa1148fb4eb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/phase.csv",
+      "bytes": 959,
+      "sha256": "57a445894cc68f172dc6fe7e820be8b5d9bef1739d7ed0da8cb59e6b0205fe42"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/scans.csv.imu-delivery.json",
+      "bytes": 1600,
+      "sha256": "6b099a952773c67cdda374673b7798d6cb52c68702921a1f8aa4ac83dc7e8bfc"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/scans.csv.imu-boundaries.json",
+      "bytes": 43495,
+      "sha256": "ca217887ff5b0723c24db5d602619658bbbd77cc1edcc44c4c881193a30592dd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/tap.csv.truth-boundaries.json",
+      "bytes": 46765,
+      "sha256": "57c62f181ad193d5a690230883a6114c4d145d9c6534aa641834582621c1ff2a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/imu-receiver.json",
+      "bytes": 1434,
+      "sha256": "93383f21ab440a597dc67e7d20f9224a0663351a2031f2cd27c5eac381d3e6f1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/launcher.log",
+      "bytes": 1588,
+      "sha256": "c23e04841488ffc832095e838fbf702a208a720a736a7e22d6ad6012f81f8156"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/result.summary.json",
+      "bytes": 2069,
+      "sha256": "882effb8c3c648d7cbc7308b33032565a8ec697f8206527077c8b3d0ff5820c8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/analysis.summary.json",
+      "bytes": 42225,
+      "sha256": "15047cac0ae351e0d37d127639cfabd28599628c2544414b2850df10601311ca"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/runs/takeoff-fixed-20261228-4ms-r3/lifecycle.jsonl",
+      "bytes": 2468,
+      "sha256": "888196ea84a94ca461bf918a291b0b3be56fdad9ed92d9ed00d7fe7930921abf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/ground_baseline_red.json",
+      "bytes": 248,
+      "sha256": "a5665cba48532d157d25313a13018a1db4dca357a31d6b914f857c6b614bb3d6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/ground_predicate_red.log",
+      "bytes": 40,
+      "sha256": "06ff6fedc0d5ae62d5fa5b5fb452d2440462eeff48d073c4fbb9bc44b1bf5a82"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/ground_predicate_green.log",
+      "bytes": 39,
+      "sha256": "925a584369debf2fa6594909841f889ee0efec302fdb575f0e614a61e0cae0a5"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/truth_review_red.log",
+      "bytes": 1591,
+      "sha256": "37717d968acff0549faf403bba54ec874eb61d179d61b8c6bc14b8a85abe4e6c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/truth_review_green.log",
+      "bytes": 105,
+      "sha256": "209637c5270ea62667d3505f25f6e8e713fd220b3020983b799e40ff6ae4138a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/truth_transport_red.log",
+      "bytes": 3462,
+      "sha256": "b7af2c9e528342c6cfacdc5d64e3e4c69f0e8d80db9f31fee1355fb2385dbcac"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/truth_transport_green.log",
+      "bytes": 112,
+      "sha256": "29b8c567fd0cbdd6e80ad0c07ace63b705443cd75dd6b3fd843fa1f6ef966830"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/unit_final.log",
+      "bytes": 203,
+      "sha256": "e0ea5d63f6db4a8b69e892c37c4324bb3bcc49ab920245167cad109b73a85688"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/full_check.log",
+      "bytes": 7163,
+      "sha256": "215539350c24aaa56c34d2f0383b11f1190bf17952abbf2d294daf1bd74c6a58"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/build_dependencies.log",
+      "bytes": 1685,
+      "sha256": "f254862df78d317b3ed931e8843c7d760ba7f521d47e552cdd3515dbe1a36395"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/review.md",
+      "bytes": 6756,
+      "sha256": "a631bc1d40e0d9a822f1b6b74eacfe616c54a7559feb93dc8bdc27d1759d8b92"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/review_followup.md",
+      "bytes": 6588,
+      "sha256": "c1225b91391a8686ce958063cf4303eb73f5db15870455879bd1b31c64b4527d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/final_review.md",
+      "bytes": 6717,
+      "sha256": "48fbb19ff39b99dc6df9315e34b77f753e789a9094f85a731e340bc754bc6db2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/plan.md",
+      "bytes": 4507,
+      "sha256": "15be434911ef8fc355cf4d7464765b1f912b0243b0a1402f5a09c180cf12db60"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/checks/ground_build.summary.log",
+      "bytes": 5357,
+      "sha256": "8a9fe2d9fdde6effb36c2650cc7924e5fb774cdc7b017425dea95ad4ce2d5cc6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/native-excerpts/historical-4ms-fail.csv",
+      "bytes": 10837,
+      "sha256": "475db55392e51cc3249dd2ec945fdd6e8899a346a1b6d746370720139eec26af"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/takeoff-input/native-excerpts/final-4ms-r1.csv",
+      "bytes": 10656,
+      "sha256": "52193a702a2faad6edc9aa2a7f7ec94a2171dc8ea262e364568aa7165697f260"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/docs/takeoff_input_repair_20261228.md",
+      "bytes": 3754,
+      "sha256": "dd627a2e02048a812ef716c79e5292bf59b3b1f1066a639a744a0b4f2a1e8517"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/scripts/check_ground_kinematics.py",
+      "bytes": 1615,
+      "sha256": "9f3f0c4be036f0ebc0678c10ce86572aef850ad9be2f4b337556aead2348f1b7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/scripts/check_sitl_ground_contact.py",
+      "bytes": 5246,
+      "sha256": "f1f8ed710df1e9eaa697de07c417437dff2534b13bfdf1530b10c071f2d4ce77"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/scripts/write_manifest.py",
+      "bytes": 7036,
+      "sha256": "cb026678f4990d2bd80991e860cd0bf514ccda8e31ee336748a709a1432a4939"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/setup/patch_ardupilot_tap.sh",
+      "bytes": 2152,
+      "sha256": "c72cdd073242ee38004062f4a63f3f00bd1d225971e61de636c4594e70eccf5b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/sim/legacy/truth_rx.py",
+      "bytes": 34986,
+      "sha256": "8e3b52579b9216492ffffae8f4e5cf18a3454ebc87f7b2e9f0eb15fb71702824"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/sim/patches/ardupilot-ground-contact.patch",
+      "bytes": 1083,
+      "sha256": "2686a2da15786e89dd10e8b760b5159333e7fde262a630b19e56a10207bae3ae"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/sim/src/sensor_transport.py",
+      "bytes": 3570,
+      "sha256": "27d63afc23c90a825b689efefed6703a5ceb66fa256e6b6556f827f50ca44acb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/sim/src/truth_diagnostics.py",
+      "bytes": 8916,
+      "sha256": "4a168ee4b2219d76e99ea944ccb1233d8416881cd8eaacb33c2b7dc54c862859"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/sim/src/truth_transport.py",
+      "bytes": 1395,
+      "sha256": "98cd248cdf7492699d4a26e3dbbd2ea0247644f736d56acd0b9022c7a33729c1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/tests/test_ground_kinematics.py",
+      "bytes": 1858,
+      "sha256": "a416c9112d094672df5e3067a59d4d355071ec7661f7ba6d4ad8b8bc1db37aff"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/tests/test_truth_diagnostics.py",
+      "bytes": 10330,
+      "sha256": "94ac45b19bcdc6aa1b94aeec2803dbea7eb55db9b12c50fb3253bb5d9952538d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/tests/test_truth_transport.py",
+      "bytes": 2538,
+      "sha256": "dfc348f39e44917bf0c0cd3aaf09301a09eac4e7614e1cb0515242bcea635d28"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/changes-from-e3ff71b.patch",
+      "bytes": 47331,
+      "sha256": "731408f8305994ca33b21be382b234324381747a53b33dbe86be5f4a7214c116"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/run_case.py",
+      "bytes": 4810,
+      "sha256": "c35a41414ee02c360c87f6da76d1d6ab96ece4fad62e84abe159235b593e383c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/run_fixed_all.py",
+      "bytes": 1166,
+      "sha256": "374ac60df8e30601a033ad75e3e87d8155fdfcc477d8d5d03efd09dfd1741d0e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/analyze_case.py",
+      "bytes": 2110,
+      "sha256": "4f48b57823513796eb4dc58fbea82d1e56b04bbd795f3197cfbec3355852cfdd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/report.py",
+      "bytes": 14069,
+      "sha256": "5b2eaf5b9816c24ad5a18e48743f173537dd6309adaabcbe96ba5c9f5710ff77"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/plot.py",
+      "bytes": 2286,
+      "sha256": "d1f5d8173ecf547813a7d642011ad1875013e914f0c1aa45570aa5dee58f40b2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/prepare_archive.py",
+      "bytes": 8149,
+      "sha256": "b689ec2160acb7473040af589d4a15280c4cd98163f327d5f0e3b1f311047b48"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/build_ground.sh",
+      "bytes": 1050,
+      "sha256": "c9cc123f143e44ee5decf107f22dca0c5f9c8b0b9cb734bb33b1cac5e7ba6099"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/validation/probe_imu_topic.py",
+      "bytes": 1822,
+      "sha256": "8ea404cecd72de115234778a1ce4d7a4f5132abd7ed6da38c83bd4566b5186ad"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/run_stage12_current.sh",
+      "bytes": 1817,
+      "sha256": "1c6df2d0e998d65805427c8c8ca1cf970a00af8d2863a3be677bc32be6f161ea"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/run_stage12_visual.sh",
+      "bytes": 9606,
+      "sha256": "f40f47cdf9b6a9ddb55d10456b1872bd6464dffb7aa25d961ff0c6d27f25ceba"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/takeoff-input-repair-20261228/README.md",
+      "bytes": 2596,
+      "sha256": "2a9ae59bece7884938fff01c5d8cd637241ee0ebd10d05af14243f4e2086462d"
+    }
+  ]
+}

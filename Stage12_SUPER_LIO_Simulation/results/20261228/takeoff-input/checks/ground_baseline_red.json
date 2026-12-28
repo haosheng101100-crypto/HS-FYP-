@@ -1,0 +1,12 @@
+{
+  "ground_m": 0.099976,
+  "hidden_upward_travel_m": 0.3014582909310012,
+  "clamped_rising_samples": 647,
+  "first_release": {
+    "time_s": 28.978404,
+    "height_m": 0.10203,
+    "up_speed_mps": 1.234731
+  },
+  "limit_m": 0.005,
+  "ok": false
+}

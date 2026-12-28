@@ -1,0 +1,16 @@
+启动官方 RViz 2：small_square18.yaml，4 m/s
+静态障碍地图单次发布：1（节点保持在线，支持重新订阅）。
+RViz 辅助轨迹缓存 8000 点，绿色真值航迹保留。
+RViz 与障碍场景已启动。
+开始真机 SITL：takeoff-fixed-20261228-4ms-r2 | small_square18.yaml | 4 m/s
+CPU：SITL=0-1, LiDAR=4-5, LIO=6-9, SUPER=2,10, RViz=12-14
+MODE=sim WAYPOINTS="" WORLD_NAME=small_square18.yaml TAG_PREFIX=takeoff-fixed-20261228-4ms-r2 bash scripts/arms/run_session.sh
+  note: no passwordless sudo -- net.core.rmem_max stays at 4194304
+=========== attempt 1/1  tag=takeoff-fixed-20261228-4ms-r2-01-01  what=super  arm=lio  world=small_square18.yaml
+  launch         : PLANNER=/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/bridge_nodes/thin/planner_source_super.py LIDAR_POINTS=20000 LIDAR_SCHEDULER=new tag=takeoff-fixed-20261228-4ms-r2-01-01
+  RUN_EXIT=0
+  health: lio=8533 setpoints=1268 super_ref=1967 waypoints=5 rtf=1.0030 flight_rtf=1.0002 lidar[cast_p50_ms=4.870 cast_max_ms=7.506 skipped=0 coverage=177/177 ticks]
+  mission score: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-takeoff-fixed-20261228-4ms-r2-01-01/score.json
+  飞行图册: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-takeoff-fixed-20261228-4ms-r2-01-01/figures/index.html
+  ==> GRADEABLE: LIO alive, SUPER reference present, no abort, host kept real time. tag=takeoff-fixed-20261228-4ms-r2-01-01
+本次仿真结束，退出状态 0。

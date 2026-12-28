@@ -1,0 +1,81 @@
+Full compiler log remains local; configuration and successful ending retained.
+Setting top to                           : /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot 
+Setting out to                           : /tmp/stage12-ground-build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/native-env/bin/python3 
+Checking for python version >= 3.8.0     : 3.12.16 
+Setting board to                         : sitl 
+Processing /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot/libraries/AP_HAL_SITL/hwdef/sitl/hwdef.dat
+Writing hwdef setup in /tmp/stage12-ground-build/sitl/hwdef.h
+Using toolchain                          : native 
+Checking for 'g++' (C++ compiler)        : /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/native-env/bin/g++ 
+Checking for 'gcc' (C compiler)          : /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/native-env/bin/gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+CXX Compiler                             : g++ 15.3.0 
+Checking for need to link with librt     : not necessary 
+Checking for feenableexcept              : yes 
+Enabling -Werror                         : no 
+Enabled OpenDroneID                      : no 
+Enabled firmware ID checking             : no 
+GPS Debug Logging                        : no 
+Enabled custom controller                : yes 
+Checking for HAVE_CMATH_ISFINITE         : yes 
+Checking for HAVE_CMATH_ISINF            : yes 
+Checking for HAVE_CMATH_ISNAN            : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : yes 
+Checking for header byteswap.h                 : yes 
+Checking for HAVE_MEMRCHR                      : yes 
+Configured VSCode Intellisense:                : no 
+DC_DSDL compiler in                            : /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : yes 
+Checking for program 'git'                     : /usr/bin/git 
+Littlefs                                       : disabled 
+Checking for program 'size'                    : /usr/bin/size 
+Benchmarks                                     : disabled 
+Unit tests                                     : enabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : /usr/bin/rsync 
+Removing target_list file /tmp/stage12-ground-build/sitl/target_list
+'configure' finished successfully (1.570s)
+Waf: Entering directory `/tmp/stage12-ground-build/sitl'
+Embedding file locations.txt:Tools/autotest/locations.txt
+Embedding file models/Callisto.json:Tools/autotest/models/Callisto.json
+Embedding file models/freestyle.json:Tools/autotest/models/freestyle.json
+Embedding file models/plane-3d.parm:Tools/autotest/models/plane-3d.parm
+Embedding file models/plane.parm:Tools/autotest/models/plane.parm
+Embedding file models/skywalker_2013.json:Tools/autotest/models/skywalker_2013.json
+Embedding file models/xplane_heli.json:Tools/autotest/models/xplane_heli.json
+Embedding file models/xplane_plane.json:Tools/autotest/models/xplane_plane.json
+No target_list file found, creating
+Generating compile_commands.json
+Build commands will be stored in /tmp/stage12-ground-build/sitl/compile_commands.json
+[1407/1416] Compiling ArduCopter/mode_poshold.cpp
+[1408/1416] Compiling ArduCopter/mode_guided_nogps.cpp
+[1409/1416] Compiling ArduCopter/toy_mode.cpp
+[1410/1416] Compiling ArduCopter/crash_check.cpp
+[1411/1416] Compiling ArduCopter/heli.cpp
+[1412/1416] Compiling ArduCopter/GCS_MAVLink_Copter.cpp
+[1413/1416] Compiling ArduCopter/precision_landing.cpp
+[1414/1416] Compiling ArduCopter/Parameters.cpp
+[1415/1416] Linking /tmp/stage12-ground-build/sitl/bin/arducopter
+[1416/1416] checking symbols /tmp/stage12-ground-build/sitl/bin/arducopter
+Waf: Leaving directory `/tmp/stage12-ground-build/sitl'
+
+BUILD SUMMARY
+Build directory: /tmp/stage12-ground-build/sitl
+Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+----------------------------------------------------------------------------------------------------------
+bin/arducopter   4254455    208813   224096               4463268  Not Applicable  Not Applicable         
+
+'copter' finished successfully (2m13.907s)
+48889cbe1022dc1a64717932b7e45cbef0b05e652e92afe92b6241a7b9b2f355  /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.build/ardupilot/build/sitl/bin/arducopter.tap-patched

@@ -1,0 +1,33 @@
+{
+  "run_path": ".runs/missionA-ground-fixed-20261228-2ms-r1-01-01",
+  "ground": {
+    "ground_m": 0.099976,
+    "hidden_upward_travel_m": 0.0,
+    "clamped_rising_samples": 0,
+    "first_release": {
+      "time_s": 30.036314,
+      "height_m": 0.101985,
+      "up_speed_mps": 0.051711
+    },
+    "limit_m": 0.005,
+    "ok": true
+  },
+  "coordinate_alignment": "existing frozen preflight R_WL/t_WL; offline only, unchanged online estimates",
+  "lio_height_error": {
+    "signed_min_m": 0.004776962863691114,
+    "signed_max_m": 0.023588962863690943,
+    "abs_p95_m": 0.017159512863690947,
+    "abs_max_m": 0.023588962863690943
+  },
+  "takeoff_first_five_seconds": {
+    "signed_min_m": 0.004776962863691114,
+    "signed_max_m": 0.02053696286369111,
+    "abs_p95_m": 0.016599362863690712,
+    "abs_max_m": 0.02053696286369111
+  },
+  "final_lio_error_m": 0.011980962863691103,
+  "truth_peak_horizontal_mps": 2.017213516468943,
+  "raw_source_max_gap_us": 833,
+  "raw_source_non_monotonic": 0,
+  "score_sha256": "f63a3014c2d9479a73ab17e1e7dad8aa1d1e9897e99fee0f87b57bfbfc4045d3"
+}

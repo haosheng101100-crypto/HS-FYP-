@@ -1,0 +1,22 @@
+--- a/libraries/SITL/SIM_Aircraft.cpp
++++ b/libraries/SITL/SIM_Aircraft.cpp
+@@ -768,13 +768,16 @@
+     // airspeed
+     update_eas_airspeed();
+ 
+-    // constrain height to the ground
+-    if (on_ground()) {
++    // Physical contact uses the same represented plane as the clamp below.
++    // on_ground() has a 1 mm classification tolerance: using it here pins
++    // small upward integration steps while upward velocity keeps accumulating.
++    const double contact_ground_z = -(ground_level + frame_height - home.alt * 0.01f + ground_height_difference());
++    if (position.z >= contact_ground_z) {
+         if (!was_on_ground && AP_HAL::millis() - last_ground_contact_ms > 1000) {
+             GCS_SEND_TEXT(MAV_SEVERITY_INFO, "SIM Hit ground at %f m/s", velocity_ef.z);
+             last_ground_contact_ms = AP_HAL::millis();
+         }
+-        position.z = -(ground_level + frame_height - home.alt * 0.01f + ground_height_difference());
++        position.z = contact_ground_z;
+ 
+         // get speed of ground movement (for ship takeoff/landing)
+         float yaw_rate = 0;
