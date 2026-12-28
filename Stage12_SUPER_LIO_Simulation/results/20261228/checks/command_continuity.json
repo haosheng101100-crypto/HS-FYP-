@@ -1,0 +1,131 @@
+[
+  {
+    "tag": "imu4ms-20261225-120152-hex4-r2",
+    "steps": 4437,
+    "position_jumps_over_2cm": 0,
+    "max_residual_m": 0.0019208656902553079,
+    "events": [
+      {
+        "source_us": 1798171479174592,
+        "dt_s": 0.010079,
+        "position_residual_m": 8.236463945314218e-06,
+        "before_id": 2,
+        "after_id": 2
+      },
+      {
+        "source_us": 1798171476951371,
+        "dt_s": 0.013221,
+        "position_residual_m": 0.0003247660696562988,
+        "before_id": 2,
+        "after_id": 2
+      },
+      {
+        "source_us": 1798171509224632,
+        "dt_s": 0.010003999999999999,
+        "position_residual_m": 0.00043593806899610156,
+        "before_id": 7,
+        "after_id": 7
+      },
+      {
+        "source_us": 1798171507504590,
+        "dt_s": 0.010206999999999999,
+        "position_residual_m": 0.0005702841397055746,
+        "before_id": 7,
+        "after_id": 7
+      },
+      {
+        "source_us": 1798171476831340,
+        "dt_s": 0.020415,
+        "position_residual_m": 0.0019208656902553079,
+        "before_id": 1,
+        "after_id": 2
+      }
+    ]
+  },
+  {
+    "tag": "imu-async-r1-20261227",
+    "steps": 5099,
+    "position_jumps_over_2cm": 0,
+    "max_residual_m": 0.004415599279826013,
+    "events": [
+      {
+        "source_us": 1798344080306086,
+        "dt_s": 0.010079,
+        "position_residual_m": 2.919487430526011e-05,
+        "before_id": 6,
+        "after_id": 6
+      },
+      {
+        "source_us": 1798344085576072,
+        "dt_s": 0.009977,
+        "position_residual_m": 0.000398212254959295,
+        "before_id": 7,
+        "after_id": 7
+      },
+      {
+        "source_us": 1798344096146145,
+        "dt_s": 0.009948,
+        "position_residual_m": 0.0011465709746891618,
+        "before_id": 8,
+        "after_id": 8
+      },
+      {
+        "source_us": 1798344050413241,
+        "dt_s": 0.020437999999999998,
+        "position_residual_m": 0.002657180836902148,
+        "before_id": 1,
+        "after_id": 2
+      },
+      {
+        "source_us": 1798344052273403,
+        "dt_s": 0.012778999999999999,
+        "position_residual_m": 0.004415599279826013,
+        "before_id": 2,
+        "after_id": 2
+      }
+    ]
+  },
+  {
+    "tag": "imu-sync-control-20261227",
+    "steps": 4243,
+    "position_jumps_over_2cm": 0,
+    "max_residual_m": 0.0021969292205257776,
+    "events": [
+      {
+        "source_us": 1798344224702792,
+        "dt_s": 0.009948,
+        "position_residual_m": 1.821777069370516e-05,
+        "before_id": 6,
+        "after_id": 6
+      },
+      {
+        "source_us": 1798344224712740,
+        "dt_s": 0.009994,
+        "position_residual_m": 1.862692422444488e-05,
+        "before_id": 6,
+        "after_id": 6
+      },
+      {
+        "source_us": 1798344200654981,
+        "dt_s": 0.0077599999999999995,
+        "position_residual_m": 1.9335484827146214e-05,
+        "before_id": 2,
+        "after_id": 2
+      },
+      {
+        "source_us": 1798344196280515,
+        "dt_s": 0.020752,
+        "position_residual_m": 0.0020205924873660202,
+        "before_id": 1,
+        "after_id": 2
+      },
+      {
+        "source_us": 1798344196680510,
+        "dt_s": 0.022292,
+        "position_residual_m": 0.0021969292205257776,
+        "before_id": 2,
+        "after_id": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "scope": "actual Fast DDS 2.14.7 header component mechanism; not historical ROS publisher stack",
+  "component_events": [
+    {
+      "event": "real_open_port",
+      "wall_ms": 339.305
+    },
+    {
+      "namespace": "ddsdiag7661",
+      "port": 61305,
+      "checks": 87,
+      "over_50ms": 1,
+      "max_open_ms": 339.305
+    }
+  ],
+  "native_clock_nanosleep_requested_ms": 333,
+  "native_clock_nanosleep_actual_ms": 333.226,
+  "normal_ros_reproduction": "not reproduced",
+  "udp_mixed_400_received": true,
+  "binary_sha256": "aaa720015f354eecb5fa316751c113020fc90c1c1acedab69e00fb549051fc21",
+  "isolation": "unique SharedMemGlobal namespace ddsdiag7661, own port61305; no DDS participant created"
+}

@@ -1,0 +1,4 @@
+tests/test_recovery_policy.cpp: In function 'int main()':
+tests/test_recovery_policy.cpp:27:11: error: 'class fsm::RestRetryGate' has no member named 'onWaitForGoal'
+   27 |     retry.onWaitForGoal();
+      |           ^~~~~~~~~~~~~

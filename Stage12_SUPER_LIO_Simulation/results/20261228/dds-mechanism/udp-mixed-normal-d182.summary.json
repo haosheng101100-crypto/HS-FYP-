@@ -1,0 +1,98 @@
+{
+  "tag": "udp-mixed-normal-d182",
+  "domain": 182,
+  "controlled_sigstop": false,
+  "transport": "udp",
+  "publication_mode": "ASYNCHRONOUS",
+  "subscriber_default_localhost": true,
+  "subscriber": {
+    "ready": "sub",
+    "pid": 30553
+  },
+  "subscriber_pids": [
+    30553
+  ],
+  "publisher": {
+    "matched": 1,
+    "pid": 30589
+  },
+  "result": {
+    "max_publish_ms": 0.980641,
+    "over_50ms": 0,
+    "count": 400,
+    "shm_maps": [
+      "/dev/shm/lttng-ust-wait-8",
+      "/dev/shm/lttng-ust-wait-8-1000"
+    ],
+    "elapsed_s": 2.005999688999964,
+    "worst": [
+      [
+        0.980641,
+        42,
+        3045619701538,
+        3045620682179,
+        0.127488
+      ],
+      [
+        0.964405,
+        53,
+        3045678917065,
+        3045679881470,
+        0.208772
+      ],
+      [
+        0.901252,
+        37,
+        3045595805213,
+        3045596706465,
+        0.186702
+      ],
+      [
+        0.84751,
+        121,
+        3046016832741,
+        3046017680251,
+        0.170881
+      ],
+      [
+        0.810937,
+        124,
+        3046035399047,
+        3046036209984,
+        0.194903
+      ],
+      [
+        0.790888,
+        21,
+        3045520549021,
+        3045521339909,
+        0.17791
+      ],
+      [
+        0.776217,
+        11,
+        3045475290887,
+        3045476067104,
+        0.224916
+      ],
+      [
+        0.772205,
+        46,
+        3045641122592,
+        3045641894797,
+        0.192014
+      ]
+    ]
+  },
+  "publisher_exit": 0,
+  "subscriber_results": [
+    {
+      "received": 400
+    }
+  ],
+  "native_sleep_over_50ms": 1,
+  "native_sleep_worst_s": [
+    0.100325
+  ],
+  "temporary_trace_bytes": 574956
+}

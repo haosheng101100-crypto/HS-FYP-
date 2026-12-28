@@ -1,0 +1,63 @@
+{
+  "published": 10265,
+  "max_publish_gap_ms": 9.764384999925824,
+  "max_source_gap_us": 4998,
+  "source_gaps_over_10ms": 0,
+  "source_gaps_over_50ms": 0,
+  "p99_gap_bucket_upper_ms": 7.5,
+  "gaps_over_10ms": 0,
+  "gaps_over_20ms": 0,
+  "gaps_over_50ms": 0,
+  "non_monotonic_source_stamps": 0,
+  "largest_gaps": [
+    {
+      "gap_ms": 9.764384999925824,
+      "before_source_us": 41971538,
+      "after_source_us": 41976536
+    },
+    {
+      "gap_ms": 9.554472000218084,
+      "before_source_us": 32370380,
+      "after_source_us": 32375378
+    },
+    {
+      "gap_ms": 9.48701000015717,
+      "before_source_us": 14717444,
+      "after_source_us": 14722442
+    },
+    {
+      "gap_ms": 9.324365999873407,
+      "before_source_us": 47834192,
+      "after_source_us": 47839190
+    },
+    {
+      "gap_ms": 9.319033999872772,
+      "before_source_us": 24823400,
+      "after_source_us": 24828398
+    },
+    {
+      "gap_ms": 9.28358000010121,
+      "before_source_us": 35379176,
+      "after_source_us": 35384174
+    },
+    {
+      "gap_ms": 9.27439899987803,
+      "before_source_us": 25343192,
+      "after_source_us": 25348190
+    },
+    {
+      "gap_ms": 9.238317999916035,
+      "before_source_us": 12293414,
+      "after_source_us": 12298412
+    }
+  ],
+  "transport": {
+    "mode": "udp_loopback",
+    "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+    "fastrtps_shm_mappings": [],
+    "maps_truncated": false,
+    "maps_error": null
+  },
+  "mode": "independent",
+  "worker_error": null
+}

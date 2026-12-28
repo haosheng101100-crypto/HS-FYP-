@@ -20,6 +20,8 @@ export STAGE12_WORLD="${STAGE12_WORLD:-forest_hex20_dense.yaml}"
 export STAGE12_SPEED="${STAGE12_SPEED:-4}"
 export STAGE12_TAG="${STAGE12_TAG:-stage12-visual-$(date +%Y%m%d-%H%M%S)}"
 export STAGE12_AUTOCLOSE="${STAGE12_AUTOCLOSE:-0}"
+export STAGE12_PLANNER_CONFIG="${STAGE12_PLANNER_CONFIG:-super_planner_sitl_${STAGE12_SPEED}ms.yaml}"
+[[ $STAGE12_PLANNER_CONFIG =~ ^[a-zA-Z0-9_-]+\.yaml$ && -f "$repo/hku_super/config/$STAGE12_PLANNER_CONFIG" ]] || { echo '无效规划配置'; exit 2; }
 [[ $STAGE12_WORLD =~ ^[a-zA-Z0-9_-]+\.yaml$ && -f "$repo/sim/worlds/$STAGE12_WORLD" ]] || { echo '无效地图'; exit 2; }
 [[ $STAGE12_SPEED =~ ^[24]$ && $STAGE12_TAG =~ ^[a-zA-Z0-9_-]+$ ]] || { echo '无效参数'; exit 2; }
 exec "$repo/.build/native-run" bash -s <<'INNER'
@@ -50,6 +52,8 @@ record=dict(time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             rviz_fps=os.environ.get('STAGE12_RVIZ_FPS','30'),
             imu_worker=os.environ.get('STAGE12_IMU_WORKER','1'),
             sensor_publication_mode=os.environ.get('STAGE12_SENSOR_PUBLICATION_MODE','ASYNCHRONOUS'),
+            sensor_transport=os.environ.get('STAGE12_SENSOR_TRANSPORT','udp_loopback'),
+            planner_config=os.environ['STAGE12_PLANNER_CONFIG'],
             raycast_cpu_pulse_ms=os.environ.get('STAGE12_RAYCAST_CPU_PULSE_MS','0'),
             power_profile=os.environ.get('STAGE12_POWER_PROFILE','unspecified'))
 with open(sys.argv[1],'a') as f: f.write(json.dumps(record,ensure_ascii=False)+'\n')
@@ -170,7 +174,7 @@ else
   echo "CPU：SITL=${SIM_CORES:-0-3}, LiDAR=${SENSOR_CORES:-4-7}, LIO=${LIO_CORES:-8-11}, SUPER=${PLANNER_CORES:-12-15}, RViz=${STAGE12_VIS_CORES:-默认}"
   leg=35; total=300
   if [[ "$STAGE12_WORLD" == corridor* ]]; then leg=105; total=240; fi
-  setsid env SORTIES=1 ATTEMPTS=1 BAG=0 LEG_TIMEOUT_S="$leg" TIMEOUT_S="$total" SUPER_CONFIG="super_planner_sitl_${STAGE12_SPEED}ms.yaml" make fly MODE=sim WORLD="$STAGE12_WORLD" TAG="$tag" &
+  setsid env SORTIES=1 ATTEMPTS=1 BAG=0 LEG_TIMEOUT_S="$leg" TIMEOUT_S="$total" SUPER_CONFIG="$STAGE12_PLANNER_CONFIG" make fly MODE=sim WORLD="$STAGE12_WORLD" TAG="$tag" &
   flight_pid=$!
   lifecycle flight_started "$flight_pid"
   while kill -0 "$flight_pid" 2>/dev/null; do

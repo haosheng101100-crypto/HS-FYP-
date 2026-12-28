@@ -1,0 +1,1064 @@
+{
+  "date": "2026-12-28",
+  "campaign": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336",
+  "source_commit": "e3ff71b3693b5a5264eaba53d6b644cd9d73bc63",
+  "baseline_commit": "b6534fef390c2623358bd2da5d6e5f7e51e1d85a",
+  "config": {
+    "name": "repair-small-20261228-144336",
+    "planned": [
+      {
+        "speed": 2,
+        "repeat": 1
+      },
+      {
+        "speed": 2,
+        "repeat": 2
+      },
+      {
+        "speed": 2,
+        "repeat": 3
+      },
+      {
+        "speed": 4,
+        "repeat": 1
+      },
+      {
+        "speed": 4,
+        "repeat": 2
+      },
+      {
+        "speed": 4,
+        "repeat": 3
+      }
+    ],
+    "world": "small_square18.yaml",
+    "physical_score_radius_m": 0.225,
+    "planner_radius_m": 0.45,
+    "publication": "ASYNCHRONOUS",
+    "transport": "udp_loopback",
+    "hashes": {
+      "sim/worlds/small_square18.yaml": "83ce9b2ea46ec0b9c00982802ef30ee6e54c63258ce5a41ee0ad73c841388185",
+      "scripts/score_sitl.py": "ac282ede02adb5f01a84102e7833dcd0cd50ae9ad9f18f943294c6c9a3c555c6",
+      ".build/ws_super/install/super_planner/lib/super_planner/fsm_node": "22070c4f05d2b0da2f5458b4294dd1faa6811f99c17335307cae3cf66d7cc737",
+      "hku_super/config/super_planner_repair_2ms.yaml": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c",
+      "hku_super/config/super_planner_repair_4ms.yaml": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335",
+      "sim/src/lidar_imu.py": "20f258a3122656edcec124964a39ca3399bd30359f610d6cf8ee20a6801be11f",
+      "sim/src/sensor_transport.py": "01e767f4730ef427eff5d6e841fce386885cc2b0779eb898bffd650a136b5ad3",
+      "sim/config/sensor_udp_loopback.xml": "7db8029f076dc71d685e1a862281adccf0364950df0e202b6c15bb92ae879d06",
+      "bridge_nodes/thin/planner_source_super.py": "59ca6a3e77d6b2ee766f848d2a38376cea04796d9c2208fa7b55efa8685e35df"
+    },
+    "comparison": "versioned repair; new fixed small scene, not original dense matrix"
+  },
+  "scope": "small square repair validation; all six declared attempts retained; original dense matrix unchanged",
+  "checks": {
+    "full_project_gate": "PASS",
+    "unittest_run": 76,
+    "unittest_skip": 1,
+    "unittest_result": "OK",
+    "ros_build": "PASS with existing unused-variable warnings",
+    "standalone_recovery_policy": "PASS"
+  },
+  "rows": [
+    {
+      "tag": "repair-small-20261228-144336-2ms-r1",
+      "speed_mps": 2,
+      "repeat": 1,
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-repair-small-20261228-144336-2ms-r1-01-01",
+      "status": "pass",
+      "reached": 5,
+      "expected": 5,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.3505300476047698,
+      "duration_s": 24.571001,
+      "mean_horizontal_mps": 1.3049551789009854,
+      "flown_m": 27.456097216076884,
+      "tracking_p90_m": 0.07720832672604461,
+      "minco_rejections": 0,
+      "replan_timeout_count": 6,
+      "replan_timeout_mean_s": 0.12259292602539062,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336/repair-small-20261228-144336-2ms-r1-imu-receiver.json",
+      "health": "health: lio=9539 setpoints=1937 super_ref=1920 waypoints=5 rtf=1.0026 flight_rtf=0.9998 lidar[cast_p50_ms=4.813 cast_max_ms=8.918 skipped=0 coverage=245/245 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9998,
+      "raycast_p50_ms": 4.813,
+      "raycast_max_ms": 8.918,
+      "skipped_scans": 0,
+      "coverage": "245/245",
+      "rviz_ready_recorded": true,
+      "imu_receiver": {
+        "max_publish_gap_ms": 10.840182000038112,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 3,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.840182000038112,
+            "before_source_us": 38428789,
+            "after_source_us": 38433787
+          },
+          {
+            "gap_ms": 10.393098999884387,
+            "before_source_us": 52763053,
+            "after_source_us": 52768051
+          },
+          {
+            "gap_ms": 10.121475000005375,
+            "before_source_us": 13303843,
+            "after_source_us": 13308841
+          },
+          {
+            "gap_ms": 9.715538999898854,
+            "before_source_us": 23674693,
+            "after_source_us": 23679691
+          },
+          {
+            "gap_ms": 9.612207999907696,
+            "before_source_us": 5761861,
+            "after_source_us": 5766859
+          },
+          {
+            "gap_ms": 9.56122000002324,
+            "before_source_us": 48504757,
+            "after_source_us": 48509755
+          },
+          {
+            "gap_ms": 9.499107000010554,
+            "before_source_us": 38408797,
+            "after_source_us": 38413795
+          },
+          {
+            "gap_ms": 9.490931000073033,
+            "before_source_us": 52493161,
+            "after_source_us": 52498159
+          }
+        ],
+        "received_count": 10767,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4842229,
+        "last_source_us": 58650697,
+        "wall_duration_s": 77.618945833
+      },
+      "imu_sender": {
+        "published": 11052,
+        "max_publish_gap_ms": 10.648357000036413,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 1,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.648357000036413,
+            "before_source_us": 38428789,
+            "after_source_us": 38433787
+          },
+          {
+            "gap_ms": 9.766131000105815,
+            "before_source_us": 13303843,
+            "after_source_us": 13308841
+          },
+          {
+            "gap_ms": 9.566899999981615,
+            "before_source_us": 52763053,
+            "after_source_us": 52768051
+          },
+          {
+            "gap_ms": 9.515423000038936,
+            "before_source_us": 23674693,
+            "after_source_us": 23679691
+          },
+          {
+            "gap_ms": 9.384252000018023,
+            "before_source_us": 5761861,
+            "after_source_us": 5766859
+          },
+          {
+            "gap_ms": 9.361798000099952,
+            "before_source_us": 40917793,
+            "after_source_us": 40922791
+          },
+          {
+            "gap_ms": 9.250197000028493,
+            "before_source_us": 52493161,
+            "after_source_us": 52498159
+          },
+          {
+            "gap_ms": 9.197783999979947,
+            "before_source_us": 40243063,
+            "after_source_us": 40248061
+          }
+        ],
+        "transport": {
+          "mode": "udp_loopback",
+          "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+          "fastrtps_shm_mappings": [],
+          "maps_truncated": false,
+          "maps_error": null
+        },
+        "mode": "independent",
+        "worker_error": null
+      },
+      "score_sha256": "e8aa4838f1739441652322bdeeabadc56f1903dabeff90a9759972371d4ff050",
+      "dds_imu_publish_max_ms": 3.788248,
+      "dds_cloud_publish_max_ms": 3.913479,
+      "unsafe_stop_count": 0,
+      "replan_deadline_count": 0,
+      "plan_from_rest_fail_count": 6,
+      "tracking_xy_p90_m": 0.075075268432398,
+      "truth_horizontal_peak_mps": 2.135843100879135,
+      "verified_brake_count": 0,
+      "old_unverified_commit_count": 0,
+      "imu_continuity_ok": true,
+      "combined_ok": true
+    },
+    {
+      "tag": "repair-small-20261228-144336-2ms-r2",
+      "speed_mps": 2,
+      "repeat": 2,
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-repair-small-20261228-144336-2ms-r2-01-01",
+      "status": "pass",
+      "reached": 5,
+      "expected": 5,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.30228700879279924,
+      "duration_s": 25.794677999999998,
+      "mean_horizontal_mps": 1.221798421817326,
+      "flown_m": 27.303390062385436,
+      "tracking_p90_m": 0.07044988374621376,
+      "minco_rejections": 0,
+      "replan_timeout_count": 19,
+      "replan_timeout_mean_s": 0.12613790913632042,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336/repair-small-20261228-144336-2ms-r2-imu-receiver.json",
+      "health": "health: lio=10197 setpoints=2063 super_ref=1874 waypoints=5 rtf=1.0023 flight_rtf=0.9999 lidar[cast_p50_ms=4.699 cast_max_ms=8.398 skipped=0 coverage=257/257 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9999,
+      "raycast_p50_ms": 4.699,
+      "raycast_max_ms": 8.398,
+      "skipped_scans": 0,
+      "coverage": "257/257",
+      "rviz_ready_recorded": true,
+      "imu_receiver": {
+        "max_publish_gap_ms": 325.62521600016225,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.5,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 1,
+        "gaps_over_50ms": 1,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 325.62521600016225,
+            "before_source_us": 15866984,
+            "after_source_us": 15871982
+          },
+          {
+            "gap_ms": 10.688044000062291,
+            "before_source_us": 23708846,
+            "after_source_us": 23713844
+          },
+          {
+            "gap_ms": 10.472369999888542,
+            "before_source_us": 37178456,
+            "after_source_us": 37183454
+          },
+          {
+            "gap_ms": 10.176091999937853,
+            "before_source_us": 47364380,
+            "after_source_us": 47369378
+          },
+          {
+            "gap_ms": 9.968490000119345,
+            "before_source_us": 31005926,
+            "after_source_us": 31010924
+          },
+          {
+            "gap_ms": 9.88188800010903,
+            "before_source_us": 50912960,
+            "after_source_us": 50917958
+          },
+          {
+            "gap_ms": 9.848669999882986,
+            "before_source_us": 8514926,
+            "after_source_us": 8519924
+          },
+          {
+            "gap_ms": 9.832775999939258,
+            "before_source_us": 26002928,
+            "after_source_us": 26007926
+          }
+        ],
+        "received_count": 11365,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4846394,
+        "last_source_us": 61643666,
+        "wall_duration_s": 80.61628366200011
+      },
+      "imu_sender": {
+        "published": 11652,
+        "max_publish_gap_ms": 325.2669229998446,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 2,
+        "gaps_over_20ms": 1,
+        "gaps_over_50ms": 1,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 325.2669229998446,
+            "before_source_us": 15866984,
+            "after_source_us": 15871982
+          },
+          {
+            "gap_ms": 10.695527000052607,
+            "before_source_us": 23708846,
+            "after_source_us": 23713844
+          },
+          {
+            "gap_ms": 9.772334999979648,
+            "before_source_us": 8514926,
+            "after_source_us": 8519924
+          },
+          {
+            "gap_ms": 9.707875000003696,
+            "before_source_us": 26002928,
+            "after_source_us": 26007926
+          },
+          {
+            "gap_ms": 9.461448999900313,
+            "before_source_us": 50877974,
+            "after_source_us": 50882972
+          },
+          {
+            "gap_ms": 9.460171999990052,
+            "before_source_us": 26567702,
+            "after_source_us": 26572700
+          },
+          {
+            "gap_ms": 9.383623999838164,
+            "before_source_us": 17361386,
+            "after_source_us": 17366384
+          },
+          {
+            "gap_ms": 9.361129999888362,
+            "before_source_us": 52922156,
+            "after_source_us": 52927154
+          }
+        ],
+        "transport": {
+          "mode": "udp_loopback",
+          "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+          "fastrtps_shm_mappings": [],
+          "maps_truncated": false,
+          "maps_error": null
+        },
+        "mode": "independent",
+        "worker_error": null
+      },
+      "score_sha256": "ef61bf12d3262f2f10d6c9f652aec2edc9d85e8e433c9a2646de492d222d39ee",
+      "dds_imu_publish_max_ms": 3.806586,
+      "dds_cloud_publish_max_ms": 3.056213,
+      "unsafe_stop_count": 0,
+      "replan_deadline_count": 0,
+      "plan_from_rest_fail_count": 19,
+      "tracking_xy_p90_m": 0.06797166369902993,
+      "truth_horizontal_peak_mps": 2.0289555689615284,
+      "verified_brake_count": 0,
+      "old_unverified_commit_count": 0,
+      "imu_continuity_ok": false,
+      "combined_ok": false
+    },
+    {
+      "tag": "repair-small-20261228-144336-2ms-r3",
+      "speed_mps": 2,
+      "repeat": 3,
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-repair-small-20261228-144336-2ms-r3-01-01",
+      "status": "pass",
+      "reached": 5,
+      "expected": 5,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.3072053108838815,
+      "duration_s": 25.079963999999997,
+      "mean_horizontal_mps": 1.2807773214671185,
+      "flown_m": 27.817592103213936,
+      "tracking_p90_m": 0.07634927623311845,
+      "minco_rejections": 0,
+      "replan_timeout_count": 12,
+      "replan_timeout_mean_s": 0.13137807448705038,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336/repair-small-20261228-144336-2ms-r3-imu-receiver.json",
+      "health": "health: lio=10210 setpoints=1994 super_ref=1905 waypoints=5 rtf=1.0022 flight_rtf=1.0001 lidar[cast_p50_ms=4.901 cast_max_ms=7.235 skipped=0 coverage=250/250 ticks]",
+      "host_valid": true,
+      "flight_rtf": 1.0001,
+      "raycast_p50_ms": 4.901,
+      "raycast_max_ms": 7.235,
+      "skipped_scans": 0,
+      "coverage": "250/250",
+      "rviz_ready_recorded": true,
+      "imu_receiver": {
+        "max_publish_gap_ms": 10.872205999930884,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.872205999930884,
+            "before_source_us": 51856749,
+            "after_source_us": 51861747
+          },
+          {
+            "gap_ms": 10.808382000050187,
+            "before_source_us": 28830963,
+            "after_source_us": 28835961
+          },
+          {
+            "gap_ms": 10.56609599982039,
+            "before_source_us": 46633839,
+            "after_source_us": 46638837
+          },
+          {
+            "gap_ms": 10.259917999974277,
+            "before_source_us": 10658235,
+            "after_source_us": 10663233
+          },
+          {
+            "gap_ms": 9.887286000093809,
+            "before_source_us": 43505091,
+            "after_source_us": 43510089
+          },
+          {
+            "gap_ms": 9.615609000093173,
+            "before_source_us": 40536279,
+            "after_source_us": 40541277
+          },
+          {
+            "gap_ms": 9.564632999854439,
+            "before_source_us": 56259987,
+            "after_source_us": 56264985
+          },
+          {
+            "gap_ms": 9.512921000123242,
+            "before_source_us": 14136843,
+            "after_source_us": 14141841
+          }
+        ],
+        "received_count": 11378,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4815573,
+        "last_source_us": 61677819,
+        "wall_duration_s": 80.67519528900016
+      },
+      "imu_sender": {
+        "published": 11659,
+        "max_publish_gap_ms": 10.068094999951427,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 1,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 10.068094999951427,
+            "before_source_us": 10658235,
+            "after_source_us": 10663233
+          },
+          {
+            "gap_ms": 9.795966999945449,
+            "before_source_us": 18705015,
+            "after_source_us": 18710013
+          },
+          {
+            "gap_ms": 9.391367000034734,
+            "before_source_us": 14136843,
+            "after_source_us": 14141841
+          },
+          {
+            "gap_ms": 9.357404999946084,
+            "before_source_us": 59833557,
+            "after_source_us": 59838555
+          },
+          {
+            "gap_ms": 9.348926000029678,
+            "before_source_us": 20499297,
+            "after_source_us": 20504295
+          },
+          {
+            "gap_ms": 9.339456000134305,
+            "before_source_us": 28830963,
+            "after_source_us": 28835961
+          },
+          {
+            "gap_ms": 9.317264999936015,
+            "before_source_us": 13702017,
+            "after_source_us": 13707015
+          },
+          {
+            "gap_ms": 9.279232999915621,
+            "before_source_us": 56259987,
+            "after_source_us": 56264985
+          }
+        ],
+        "transport": {
+          "mode": "udp_loopback",
+          "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+          "fastrtps_shm_mappings": [],
+          "maps_truncated": false,
+          "maps_error": null
+        },
+        "mode": "independent",
+        "worker_error": null
+      },
+      "score_sha256": "e5a4fc27cac07871c305c38551cdea838cee0d8d32c0c5080deeebf4c86a7f50",
+      "dds_imu_publish_max_ms": 3.819965,
+      "dds_cloud_publish_max_ms": 2.65162,
+      "unsafe_stop_count": 0,
+      "replan_deadline_count": 0,
+      "plan_from_rest_fail_count": 12,
+      "tracking_xy_p90_m": 0.06104188859748025,
+      "truth_horizontal_peak_mps": 2.0217705513893014,
+      "verified_brake_count": 0,
+      "old_unverified_commit_count": 0,
+      "imu_continuity_ok": true,
+      "combined_ok": true
+    },
+    {
+      "tag": "repair-small-20261228-144336-4ms-r1",
+      "speed_mps": 4,
+      "repeat": 1,
+      "exit_code": 2,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-repair-small-20261228-144336-4ms-r1-01-01",
+      "status": "fail",
+      "reached": 1,
+      "expected": 5,
+      "waypoint_pct": 20.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.39650239515813157,
+      "duration_s": 18.441787,
+      "mean_horizontal_mps": 2.0049265771361053,
+      "flown_m": 30.884730411549345,
+      "tracking_p90_m": 0.8660721462268138,
+      "minco_rejections": 1,
+      "replan_timeout_count": 0,
+      "replan_timeout_mean_s": null,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336/repair-small-20261228-144336-4ms-r1-imu-receiver.json",
+      "health": "health: lio=8787 setpoints=1325 super_ref=1309 waypoints=5 rtf=1.0026 flight_rtf=1.0000 lidar[cast_p50_ms=4.620 cast_max_ms=8.111 skipped=0 coverage=184/184 ticks]",
+      "host_valid": true,
+      "flight_rtf": 1.0,
+      "raycast_p50_ms": 4.62,
+      "raycast_max_ms": 8.111,
+      "skipped_scans": 0,
+      "coverage": "184/184",
+      "rviz_ready_recorded": true,
+      "imu_receiver": {
+        "max_publish_gap_ms": 12.820917999988524,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 2,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 12.820917999988524,
+            "before_source_us": 41915727,
+            "after_source_us": 41920725
+          },
+          {
+            "gap_ms": 10.01788899998246,
+            "before_source_us": 13282185,
+            "after_source_us": 13287183
+          },
+          {
+            "gap_ms": 9.734251000054428,
+            "before_source_us": 36028083,
+            "after_source_us": 36033081
+          },
+          {
+            "gap_ms": 9.553303000075175,
+            "before_source_us": 14421729,
+            "after_source_us": 14426727
+          },
+          {
+            "gap_ms": 9.37484700011737,
+            "before_source_us": 14766591,
+            "after_source_us": 14771589
+          },
+          {
+            "gap_ms": 9.357589000046573,
+            "before_source_us": 5500299,
+            "after_source_us": 5505297
+          },
+          {
+            "gap_ms": 9.245104999990872,
+            "before_source_us": 31100055,
+            "after_source_us": 31105053
+          },
+          {
+            "gap_ms": 9.16165200010255,
+            "before_source_us": 36917727,
+            "after_source_us": 36922725
+          }
+        ],
+        "received_count": 9958,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4875549,
+        "last_source_us": 54640635,
+        "wall_duration_s": 73.68154507000008
+      },
+      "imu_sender": {
+        "published": 10252,
+        "max_publish_gap_ms": 12.680275000093388,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.0,
+        "gaps_over_10ms": 1,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 12.680275000093388,
+            "before_source_us": 41915727,
+            "after_source_us": 41920725
+          },
+          {
+            "gap_ms": 9.559426000123494,
+            "before_source_us": 36028083,
+            "after_source_us": 36033081
+          },
+          {
+            "gap_ms": 9.461143999942578,
+            "before_source_us": 3905937,
+            "after_source_us": 3910935
+          },
+          {
+            "gap_ms": 9.380395000107455,
+            "before_source_us": 14766591,
+            "after_source_us": 14771589
+          },
+          {
+            "gap_ms": 9.182849999888276,
+            "before_source_us": 5500299,
+            "after_source_us": 5505297
+          },
+          {
+            "gap_ms": 9.167369999886432,
+            "before_source_us": 13282185,
+            "after_source_us": 13287183
+          },
+          {
+            "gap_ms": 9.0994069998942,
+            "before_source_us": 46029081,
+            "after_source_us": 46034079
+          },
+          {
+            "gap_ms": 9.088727000062136,
+            "before_source_us": 26386941,
+            "after_source_us": 26391939
+          }
+        ],
+        "transport": {
+          "mode": "udp_loopback",
+          "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+          "fastrtps_shm_mappings": [],
+          "maps_truncated": false,
+          "maps_error": null
+        },
+        "mode": "independent",
+        "worker_error": null
+      },
+      "score_sha256": "5ad2ec921c02578d8b52faef58b65a01a52d270b56b8deece5424ca3fdabbbe9",
+      "dds_imu_publish_max_ms": 3.730658,
+      "dds_cloud_publish_max_ms": 0.563015,
+      "unsafe_stop_count": 0,
+      "replan_deadline_count": 0,
+      "plan_from_rest_fail_count": 0,
+      "tracking_xy_p90_m": 0.09784045432562478,
+      "truth_horizontal_peak_mps": 4.093715033136161,
+      "verified_brake_count": 0,
+      "old_unverified_commit_count": 0,
+      "imu_continuity_ok": true,
+      "combined_ok": false
+    },
+    {
+      "tag": "repair-small-20261228-144336-4ms-r2",
+      "speed_mps": 4,
+      "repeat": 2,
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-repair-small-20261228-144336-4ms-r2-01-01",
+      "status": "pass",
+      "reached": 5,
+      "expected": 5,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.4734199620901194,
+      "duration_s": 19.015724,
+      "mean_horizontal_mps": 1.8361142760289977,
+      "flown_m": 27.450277543188477,
+      "tracking_p90_m": 0.08863573194936232,
+      "minco_rejections": 57,
+      "replan_timeout_count": 0,
+      "replan_timeout_mean_s": null,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336/repair-small-20261228-144336-4ms-r2-imu-receiver.json",
+      "health": "health: lio=8806 setpoints=1384 super_ref=1957 waypoints=5 rtf=1.0024 flight_rtf=0.9999 lidar[cast_p50_ms=4.921 cast_max_ms=9.453 skipped=0 coverage=190/190 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9999,
+      "raycast_p50_ms": 4.921,
+      "raycast_max_ms": 9.453,
+      "skipped_scans": 0,
+      "coverage": "190/190",
+      "rviz_ready_recorded": true,
+      "imu_receiver": {
+        "max_publish_gap_ms": 12.171135000016875,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.5,
+        "gaps_over_10ms": 9,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 12.171135000016875,
+            "before_source_us": 28868448,
+            "after_source_us": 28873446
+          },
+          {
+            "gap_ms": 11.936333999983617,
+            "before_source_us": 42433020,
+            "after_source_us": 42438018
+          },
+          {
+            "gap_ms": 11.241673000085939,
+            "before_source_us": 23990400,
+            "after_source_us": 23995398
+          },
+          {
+            "gap_ms": 10.669391999954314,
+            "before_source_us": 11605356,
+            "after_source_us": 11610354
+          },
+          {
+            "gap_ms": 10.541224999997212,
+            "before_source_us": 42463008,
+            "after_source_us": 42468006
+          },
+          {
+            "gap_ms": 10.516054999925473,
+            "before_source_us": 17967810,
+            "after_source_us": 17972808
+          },
+          {
+            "gap_ms": 10.377978999940751,
+            "before_source_us": 32042178,
+            "after_source_us": 32047176
+          },
+          {
+            "gap_ms": 10.280556999987311,
+            "before_source_us": 42388038,
+            "after_source_us": 42393036
+          }
+        ],
+        "received_count": 9966,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4843062,
+        "last_source_us": 54648132,
+        "wall_duration_s": 73.62221628600014
+      },
+      "imu_sender": {
+        "published": 10252,
+        "max_publish_gap_ms": 12.004108999917662,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.0,
+        "gaps_over_10ms": 3,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 12.004108999917662,
+            "before_source_us": 28868448,
+            "after_source_us": 28873446
+          },
+          {
+            "gap_ms": 11.678066999820658,
+            "before_source_us": 42433020,
+            "after_source_us": 42438018
+          },
+          {
+            "gap_ms": 11.113571000123557,
+            "before_source_us": 23990400,
+            "after_source_us": 23995398
+          },
+          {
+            "gap_ms": 9.734952000144403,
+            "before_source_us": 42463008,
+            "after_source_us": 42468006
+          },
+          {
+            "gap_ms": 9.675382000068566,
+            "before_source_us": 40223904,
+            "after_source_us": 40228902
+          },
+          {
+            "gap_ms": 9.527374999834137,
+            "before_source_us": 47121144,
+            "after_source_us": 47126142
+          },
+          {
+            "gap_ms": 9.503703000063979,
+            "before_source_us": 43647534,
+            "after_source_us": 43652532
+          },
+          {
+            "gap_ms": 9.46272099986345,
+            "before_source_us": 10170930,
+            "after_source_us": 10175928
+          }
+        ],
+        "transport": {
+          "mode": "udp_loopback",
+          "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+          "fastrtps_shm_mappings": [],
+          "maps_truncated": false,
+          "maps_error": null
+        },
+        "mode": "independent",
+        "worker_error": null
+      },
+      "score_sha256": "0571051a883bfe10e985956654f9dde00f92b00269b4bed1657a86937b5fcf57",
+      "dds_imu_publish_max_ms": 4.092699,
+      "dds_cloud_publish_max_ms": 1.990285,
+      "unsafe_stop_count": 0,
+      "replan_deadline_count": 0,
+      "plan_from_rest_fail_count": 57,
+      "tracking_xy_p90_m": 0.08511647786129357,
+      "truth_horizontal_peak_mps": 4.075756389679099,
+      "verified_brake_count": 0,
+      "old_unverified_commit_count": 0,
+      "imu_continuity_ok": true,
+      "combined_ok": true
+    },
+    {
+      "tag": "repair-small-20261228-144336-4ms-r3",
+      "speed_mps": 4,
+      "repeat": 3,
+      "exit_code": 0,
+      "run_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-repair-small-20261228-144336-4ms-r3-01-01",
+      "status": "pass",
+      "reached": 5,
+      "expected": 5,
+      "waypoint_pct": 100.0,
+      "landed": true,
+      "contact_samples": 0,
+      "min_clearance_m": 0.4187399170130529,
+      "duration_s": 18.539247999999997,
+      "mean_horizontal_mps": 1.8970609274617591,
+      "flown_m": 27.50890379530164,
+      "tracking_p90_m": 0.08973354662759811,
+      "minco_rejections": 66,
+      "replan_timeout_count": 3,
+      "replan_timeout_mean_s": 0.1268152395884196,
+      "abort_reason": "",
+      "rviz_window_viewable": true,
+      "receiver_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12_campaigns/repair-small-20261228-144336/repair-small-20261228-144336-4ms-r3-imu-receiver.json",
+      "health": "health: lio=8434 setpoints=1338 super_ref=1920 waypoints=5 rtf=1.0025 flight_rtf=0.9998 lidar[cast_p50_ms=4.865 cast_max_ms=8.638 skipped=0 coverage=185/185 ticks]",
+      "host_valid": true,
+      "flight_rtf": 0.9998,
+      "raycast_p50_ms": 4.865,
+      "raycast_max_ms": 8.638,
+      "skipped_scans": 0,
+      "coverage": "185/185",
+      "rviz_ready_recorded": true,
+      "imu_receiver": {
+        "max_publish_gap_ms": 11.125964000029853,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 8.5,
+        "gaps_over_10ms": 4,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 11.125964000029853,
+            "before_source_us": 50877974,
+            "after_source_us": 50882972
+          },
+          {
+            "gap_ms": 10.136427999896114,
+            "before_source_us": 42971138,
+            "after_source_us": 42976136
+          },
+          {
+            "gap_ms": 10.063202000083038,
+            "before_source_us": 4896374,
+            "after_source_us": 4901372
+          },
+          {
+            "gap_ms": 10.00060499995925,
+            "before_source_us": 52137470,
+            "after_source_us": 52142468
+          },
+          {
+            "gap_ms": 9.93231300003572,
+            "before_source_us": 44960342,
+            "after_source_us": 44965340
+          },
+          {
+            "gap_ms": 9.747807000167086,
+            "before_source_us": 4971344,
+            "after_source_us": 4976342
+          },
+          {
+            "gap_ms": 9.597614999847792,
+            "before_source_us": 47304404,
+            "after_source_us": 47309402
+          },
+          {
+            "gap_ms": 9.587974999931248,
+            "before_source_us": 32370380,
+            "after_source_us": 32375378
+          }
+        ],
+        "received_count": 9977,
+        "measurement": "independent ROS subscriber callback timing",
+        "first_source_us": 4851392,
+        "last_source_us": 54711440,
+        "wall_duration_s": 73.57807112699993
+      },
+      "imu_sender": {
+        "published": 10265,
+        "max_publish_gap_ms": 9.764384999925824,
+        "max_source_gap_us": 4998,
+        "source_gaps_over_10ms": 0,
+        "source_gaps_over_50ms": 0,
+        "p99_gap_bucket_upper_ms": 7.5,
+        "gaps_over_10ms": 0,
+        "gaps_over_20ms": 0,
+        "gaps_over_50ms": 0,
+        "non_monotonic_source_stamps": 0,
+        "largest_gaps": [
+          {
+            "gap_ms": 9.764384999925824,
+            "before_source_us": 41971538,
+            "after_source_us": 41976536
+          },
+          {
+            "gap_ms": 9.554472000218084,
+            "before_source_us": 32370380,
+            "after_source_us": 32375378
+          },
+          {
+            "gap_ms": 9.48701000015717,
+            "before_source_us": 14717444,
+            "after_source_us": 14722442
+          },
+          {
+            "gap_ms": 9.324365999873407,
+            "before_source_us": 47834192,
+            "after_source_us": 47839190
+          },
+          {
+            "gap_ms": 9.319033999872772,
+            "before_source_us": 24823400,
+            "after_source_us": 24828398
+          },
+          {
+            "gap_ms": 9.28358000010121,
+            "before_source_us": 35379176,
+            "after_source_us": 35384174
+          },
+          {
+            "gap_ms": 9.27439899987803,
+            "before_source_us": 25343192,
+            "after_source_us": 25348190
+          },
+          {
+            "gap_ms": 9.238317999916035,
+            "before_source_us": 12293414,
+            "after_source_us": 12298412
+          }
+        ],
+        "transport": {
+          "mode": "udp_loopback",
+          "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+          "fastrtps_shm_mappings": [],
+          "maps_truncated": false,
+          "maps_error": null
+        },
+        "mode": "independent",
+        "worker_error": null
+      },
+      "score_sha256": "e590831d86e1cc9d13037537bd4f3358814e2d6b716a7b0fb760c87f43d20e82",
+      "dds_imu_publish_max_ms": 3.867968,
+      "dds_cloud_publish_max_ms": 2.772471,
+      "unsafe_stop_count": 0,
+      "replan_deadline_count": 0,
+      "plan_from_rest_fail_count": 68,
+      "tracking_xy_p90_m": 0.08059818513470357,
+      "truth_horizontal_peak_mps": 4.027673100177446,
+      "verified_brake_count": 0,
+      "old_unverified_commit_count": 0,
+      "imu_continuity_ok": true,
+      "combined_ok": true
+    }
+  ],
+  "passed_by_speed": {
+    "2": 3,
+    "4": 2
+  },
+  "unresolved": [
+    "Original dense hex is geometrically disconnected at planning radius0.45; not validated by this campaign.",
+    "4m/s r1: about0.8m vertical estimation offset develops at takeoff; exact triggering update not captured.",
+    "2m/s r2: preflight input/queue wait about324ms, sender/receiver gaps about325ms; DDS call maximum3.807ms. Trigger unresolved.",
+    "Historical340ms ROS event has no native stack;339ms private FastDDS component reproduction proves a mechanism, not that event.",
+    "Finite repetitions do not prove permanent gap elimination, universal collision freedom or real hardware safety."
+  ]
+}

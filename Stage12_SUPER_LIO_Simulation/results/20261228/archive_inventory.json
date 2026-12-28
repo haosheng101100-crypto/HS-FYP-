@@ -1,0 +1,560 @@
+{
+  "files_before_inventory": 111,
+  "files": [
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/小方阵修复复测结论20261228.md",
+      "bytes": 7538,
+      "sha256": "b62a3da65865aaa6b22a92f9025c8cca158597267fcf0118c6729887d899abf2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/小方阵修复复测核验20261228.json",
+      "bytes": 37183,
+      "sha256": "976047f0d7dc77113c8d1426e231d277a43d7572bd152c69f83b46ea533e0542"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/small_square_overview.svg",
+      "bytes": 156147,
+      "sha256": "07d9966b70c0d74bd4187c757f0ff84d9e008a9f4e77d64c460d500efe268f76"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/README.md",
+      "bytes": 386,
+      "sha256": "3be0544fc351cabde4252ae73b7457d059e8ef6912a83610123a71e84c5f2a24"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/score.json",
+      "bytes": 8346,
+      "sha256": "e8aa4838f1739441652322bdeeabadc56f1903dabeff90a9759972371d4ff050"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/manifest.json",
+      "bytes": 5577,
+      "sha256": "97a12740a42f7e77343fdebd6ad8cc2f8b3c076814eca8803f09f081a265b8d4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/phase.csv",
+      "bytes": 961,
+      "sha256": "90ca2c168da3a2b8aa15c435453c6fc8125baad5f472534bd2e5cf5060666e6d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/scans.csv.imu-delivery.json",
+      "bytes": 1591,
+      "sha256": "2fd46f8795129b4e85345a93d02688cc0c6b2a0ef0a1b99d9f9fcec48385dfe6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/scans.csv.imu-boundaries.json",
+      "bytes": 43332,
+      "sha256": "d25ab9c51bc41dba1017a058f8b0111e8fa260740c3d66d508de31ee04318538"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/scans.csv.diagnostics.jsonl",
+      "bytes": 1095,
+      "sha256": "805355d1368afef13c2203b8d19bab37380216f557f273f7b9af7344faa8009f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/imu-receiver.json",
+      "bytes": 1428,
+      "sha256": "dc75b19ee936da4a0d5009dd9a7de8d94b3aec21575c350fd8784a13dcaf7c98"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/lifecycle.jsonl",
+      "bytes": 2498,
+      "sha256": "0d98d38aa08b3190b28f01ee0d1ae92ac265e6e9b11687c851c576041cae768b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/launcher.log",
+      "bytes": 1630,
+      "sha256": "0ff10fe7eb1e1fcba95707ff07fb688c9a35b23b7ac2c0bc1c2357d66e8348a6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r1/recovery-events.json",
+      "bytes": 909,
+      "sha256": "f4f2ce1f037b0b0d2f0ae6ad69f6b73fa57e220ce8e33ac272c1738411696ef8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/score.json",
+      "bytes": 8340,
+      "sha256": "ef61bf12d3262f2f10d6c9f652aec2edc9d85e8e433c9a2646de492d222d39ee"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/manifest.json",
+      "bytes": 5577,
+      "sha256": "7df59ed56e9e9be46e790772dcfe3c3d01ab01e7801789216e76b03ffb1f435d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/phase.csv",
+      "bytes": 959,
+      "sha256": "3e46d2f74083dabb8ea528f6ff370995e687742e95624872fff859eaa7b9847a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/scans.csv.imu-delivery.json",
+      "bytes": 1590,
+      "sha256": "bdd008e89ead700686a852e34fb39b43910118200d8172965c08069da078d8c6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/scans.csv.imu-boundaries.json",
+      "bytes": 43189,
+      "sha256": "80ccf54eeeb648ae4f420be1b8b386d268846e0cd78383166c49f3d7827ccf39"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/scans.csv.diagnostics.jsonl",
+      "bytes": 1097,
+      "sha256": "66a1ef423d11e7856dd364dfd1876ff8a32d3b274f7b95985adcad559868d4f2"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/imu-receiver.json",
+      "bytes": 1434,
+      "sha256": "c339f336a27b8d3c67842a3b2a5593100b74636047f55ebfbbb9da2cc8f49a9d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/lifecycle.jsonl",
+      "bytes": 2498,
+      "sha256": "01bf70329a82d3683add558a66e79bba00db6e8284e664d61ceb73120f6f451a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/launcher.log",
+      "bytes": 1631,
+      "sha256": "f7b3f39fab9acc74749c397e3535e3a6d13b5218277dbc715e78b2cef8263dfa"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r2/recovery-events.json",
+      "bytes": 1806,
+      "sha256": "8e0d22dc6b9167359cf69256db89e033ef11ef3acb147fb5fef0567b570ea98e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/score.json",
+      "bytes": 8370,
+      "sha256": "e5a4fc27cac07871c305c38551cdea838cee0d8d32c0c5080deeebf4c86a7f50"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/manifest.json",
+      "bytes": 5577,
+      "sha256": "c260e6ad9efad6136b17cb053fda932b091d0d3ea4f64843820b066d062a6701"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/phase.csv",
+      "bytes": 960,
+      "sha256": "8b908180adb89d16f9b1a1b2f882d9a406d384a1bef737071c51b42b65f93b77"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/planner_used.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/scans.csv.imu-delivery.json",
+      "bytes": 1593,
+      "sha256": "565ae558dbc1e54fca8ad8d0db978562c3ac854ecfd6f3a75979d71ae6c542d6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/scans.csv.imu-boundaries.json",
+      "bytes": 43325,
+      "sha256": "fac9da35a8e7274f35d6763da73be150321cd9f01f886f8f599b3997f90e14ff"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/scans.csv.diagnostics.jsonl",
+      "bytes": 1102,
+      "sha256": "961c9de80c4d25f1f5747084997b3352fa0bf6d711619b8039b85ceef81552c5"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/imu-receiver.json",
+      "bytes": 1436,
+      "sha256": "0ee0176c26caafbe205e892d83a0dc9e5f527456efe05ba450b4d67050742c2a"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/lifecycle.jsonl",
+      "bytes": 2498,
+      "sha256": "0b8afa2098cc8ea9555e62d418a78ce63341f148019fbf37c4c3bfa205eb08b9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/launcher.log",
+      "bytes": 1631,
+      "sha256": "e59467a9850e6cc091352a9e151e31fd9b55e05b954f5311445f88e32625eb53"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-2ms-r3/recovery-events.json",
+      "bytes": 1323,
+      "sha256": "cd0997588333ce20c8085793540a709fdca655199157e7a091c8e253b38d08ac"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/score.json",
+      "bytes": 5623,
+      "sha256": "5ad2ec921c02578d8b52faef58b65a01a52d270b56b8deece5424ca3fdabbbe9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/manifest.json",
+      "bytes": 5591,
+      "sha256": "1e5f76d6c34058a1eaf2a553c0000572a179b9f7792cab1b8ce5effdc3b88123"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/phase.csv",
+      "bytes": 959,
+      "sha256": "5e28e3cc713a9e26625e71dcf6828fe98532fd3f280ab7b6763b6e4b37ca455f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/scans.csv.imu-delivery.json",
+      "bytes": 1587,
+      "sha256": "8fc042ec6c1402d63d89f8220fc347ec56aee4d6c92962382634c7f3a9617e41"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/scans.csv.imu-boundaries.json",
+      "bytes": 43175,
+      "sha256": "eb4c5b9524071040c3736c63bdbf4cc75765054b22f9f4a5470b814df75978fb"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/scans.csv.diagnostics.jsonl",
+      "bytes": 1102,
+      "sha256": "8bc1a99a9a6f863f6ca75bf1cb5e93c7172903e9c25c4a3226972730d617f7b1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/imu-receiver.json",
+      "bytes": 1429,
+      "sha256": "5070f606e62449e394b6f17a9ee8aca3f4424b3f4cfc9d2cfee3fe15254fc4d1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/lifecycle.jsonl",
+      "bytes": 2498,
+      "sha256": "e141bd017d84ba26b052081cb225f31fce874719a55d4f63df37a314ce2ad6b6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/launcher.log",
+      "bytes": 1603,
+      "sha256": "91dbae6314229ba92b1e481afeb3a5630d21b1b26bffde0878e811d9b54a1e75"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r1/recovery-events.json",
+      "bytes": 493,
+      "sha256": "6512f01b78277e683449ff3e57463226c9cb521e58c6b37d69f168cefcb514cf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/score.json",
+      "bytes": 8321,
+      "sha256": "0571051a883bfe10e985956654f9dde00f92b00269b4bed1657a86937b5fcf57"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/manifest.json",
+      "bytes": 5591,
+      "sha256": "03a74b0d8d94f3d80bc22b91e2ebe860fb2936d22a9fc4b5ae488aaea80fecc9"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/phase.csv",
+      "bytes": 961,
+      "sha256": "eee0182174ecbf821b0feaa81a572f2cc8bfc70263195b9990d154856d3077db"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/scans.csv.imu-delivery.json",
+      "bytes": 1594,
+      "sha256": "211f37c6d684cd1ba684df27893462aa05e0e880c78f7f127a04801914f7ddda"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/scans.csv.imu-boundaries.json",
+      "bytes": 43340,
+      "sha256": "913b9032bda00a36da8083600e17d95ab7281323aa3cb734201943f54ec6ba45"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/scans.csv.diagnostics.jsonl",
+      "bytes": 1094,
+      "sha256": "6a90dd254d30e10119bbcae5c134c719da5e8cfa873c6d4e77ab3d704c3aea32"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/imu-receiver.json",
+      "bytes": 1440,
+      "sha256": "88ec96062dc4161d7d6a3ffa5b18cfbaf2d18638950df306f7770f8a4b3e848f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/lifecycle.jsonl",
+      "bytes": 2498,
+      "sha256": "3fe4015ddd27913a93a0a86a791b24f002fef569a97f3e2576cbf043140ef670"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/launcher.log",
+      "bytes": 1630,
+      "sha256": "088f475066153253627998185e496c3ca1132ed186a9bcf36a0cce23aaad5fa0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r2/recovery-events.json",
+      "bytes": 4432,
+      "sha256": "b98a8051844abe5e47a5e2329273d61addf9cb84ade3c9d7a3f3d09e158eed96"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/score.json",
+      "bytes": 8328,
+      "sha256": "e590831d86e1cc9d13037537bd4f3358814e2d6b716a7b0fb760c87f43d20e82"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/manifest.json",
+      "bytes": 5591,
+      "sha256": "b174bcbc5333ff58db494980417413b5d032e9a5d5237a1545331a7cc3ac72e4"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/phase.csv",
+      "bytes": 957,
+      "sha256": "ef84686152313c1023e3b24759dff1a5efee2b3a9af400690785343c2c9d1a9b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/planner_used.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/scans.csv.imu-delivery.json",
+      "bytes": 1588,
+      "sha256": "dd1d1ce2eecfc1368baf397392eb9d6668fea50cb6f83135b12b910bac4b97e7"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/scans.csv.imu-boundaries.json",
+      "bytes": 43172,
+      "sha256": "4c06d0bf0f30b8791395a1ef86b52992856904cadfcc71c1f61b08cf1c752d61"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/scans.csv.diagnostics.jsonl",
+      "bytes": 1107,
+      "sha256": "a89cb774d521f5ec353ffc6738ad2bf5f3205a1117f38c276374020d85135580"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/imu-receiver.json",
+      "bytes": 1430,
+      "sha256": "57b66fa1fea1b78b9ecd703dcfa4558514b2597187ce449dae32a8068758282e"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/lifecycle.jsonl",
+      "bytes": 2498,
+      "sha256": "f2a5812373fca3a0a5f256c55066c1f3dd3fe03e0506b57df3c35993dd8c15d1"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/launcher.log",
+      "bytes": 1630,
+      "sha256": "44487610ef4f6f250acb00a49a5670d4f3e8d8201cf1c8b6bd2bc1187707fa0f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/runs/repair-small-20261228-144336-4ms-r3/recovery-events.json",
+      "bytes": 5191,
+      "sha256": "5153cea8dbaffd9aec2154dbd254e067ff177aa5ff750a6ce9a0587f7735a940"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/campaign_config.json",
+      "bytes": 1637,
+      "sha256": "5880e547b8c5174a6e78ddeb11790a4bded04722e80480b3d2e527f2fff9109d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/final_check.log",
+      "bytes": 7163,
+      "sha256": "74e263fd5df3ee1e4347e937783970d0491c7ea9e08aa9bbbc376c8abfaaf8a8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/final_unit.log",
+      "bytes": 188,
+      "sha256": "0e78e44a0dd5f666eb4723660d43783604ba68f2c63dbc588138ba8e9136427b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/review_fix_build.log",
+      "bytes": 29555,
+      "sha256": "01a895736c63adae6af60da201438adaec1fe2a06474240e923ceb3eab72a75f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/review_conclusion.md",
+      "bytes": 2001,
+      "sha256": "a4c3af964f3fb5bc2108f4cdec667d1aceee655cdd09937526bef2064118557c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/review_retry_red.log",
+      "bytes": 233,
+      "sha256": "274aa4655d0acb28a5f1a8e319f5f92044bfb0e66aa6e547358975f8dfaf3392"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/review_dwell_red.log",
+      "bytes": 965,
+      "sha256": "5b020dd9ffc0e1ea1a4f3c41751387fc66d30e0e8d2944d582ea480ddba8bf4b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/profile_pair_red.log",
+      "bytes": 3588,
+      "sha256": "2565204e5c711d9444a5efed9463ffe13986c1454de524c6a01accab92fd3707"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/repair_geometry.json",
+      "bytes": 477,
+      "sha256": "4a9404578fcd25e86a47f2435c6452378cf379a2f0bc699b0de939a43b8b9310"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/tracking_error_budget.json",
+      "bytes": 2873,
+      "sha256": "67800faecac08ce69c6cc1b0ea6f244ce4bf5fda466ffa7e864c4f5ad2b83a4d"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/command_continuity.json",
+      "bytes": 3297,
+      "sha256": "28b62f3bbafbe3cc8398deeda1b9c3fdf501fe4b047a00bab2f08d36bafb7a95"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/checks/small_failure_layers.json",
+      "bytes": 3138,
+      "sha256": "c93f2fc39d4567e29610d32705db5e19fc221a826b3e5844aab1ccda0077cec0"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/dds-mechanism/README.md",
+      "bytes": 5867,
+      "sha256": "e46d1d65f511d56a9d2f58b57129e1c04d449df3e7a13894c5c7e46e86ebe5cf"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/dds-mechanism/component.summary.json",
+      "bytes": 708,
+      "sha256": "d8180ba50eaac96fbff600c7597620179bd2b0acb8f4fcb862629f1c0ff5b285"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/dds-mechanism/component.native-stack.txt",
+      "bytes": 2726,
+      "sha256": "fd61cb28ee21f82b3aa099ed9d6d95319ee12b461a3adda3933af860b1b0d809"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/dds-mechanism/component.events.jsonl",
+      "bytes": 134,
+      "sha256": "15c6b85aee2e163b705484417ab613a7b9c2438e476a7767993afc0534b3e73f"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/results/20261228/dds-mechanism/udp-mixed-normal-d182.summary.json",
+      "bytes": 1664,
+      "sha256": "0c660ce17daaed3fa53976003ef55af283dac39dca185f822e77a14fafe4d3a8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/cumulative-from-upstream.patch",
+      "bytes": 111919,
+      "sha256": "30316ac0efdbfc122ace14a418678e260bd633e24103875bf6d2d7c977f3e01c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/bridge_nodes/thin/recovery_watchdog.py",
+      "bytes": 1830,
+      "sha256": "f7df4ebfdb3cd129d369ca7296c7e9535a411dc82c4a919b2748b77f15c0f6a6"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/hku_super/config/super_planner_repair_2ms.yaml",
+      "bytes": 4475,
+      "sha256": "8d35e2c4918baae42e8fd80a1c5fd6dce01a6566d427eecfd19364e1cde2972c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/hku_super/config/super_planner_repair_4ms.yaml",
+      "bytes": 4476,
+      "sha256": "dcde909d8b9740dafe116d4c62333c04a3b1f81c1ad4cf6dadfeb0dfaadd6335"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/hku_super/super_planner/include/fsm/recovery_policy.hpp",
+      "bytes": 1688,
+      "sha256": "091b5a7c912c40bf1ac6ab69428b4215d7768cc4092f40712960bbdc757ad286"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/scripts/guided_profile.sh",
+      "bytes": 464,
+      "sha256": "784e1d052d346da495faa76c990d1439df9d6d9434c24baaf98498b925fbe3ed"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/scripts/make_small_square_world.py",
+      "bytes": 1822,
+      "sha256": "35b0741850d9fdb8866359677eadfff01c053f916cf146ecddc5c472648ed842"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/sim/config/sensor_udp_loopback.xml",
+      "bytes": 706,
+      "sha256": "7db8029f076dc71d685e1a862281adccf0364950df0e202b6c15bb92ae879d06"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/sim/src/sensor_transport.py",
+      "bytes": 3506,
+      "sha256": "01e767f4730ef427eff5d6e841fce386885cc2b0779eb898bffd650a136b5ad3"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/sim/worlds/small_square18.yaml",
+      "bytes": 8576,
+      "sha256": "83ce9b2ea46ec0b9c00982802ef30ee6e54c63258ce5a41ee0ad73c841388185"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/tests/test_guided_profile.py",
+      "bytes": 1157,
+      "sha256": "59a08e6e47241c889eeff0810dc6ee9432e5fd0925f81ed532f3eb37b0c77649"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/tests/test_recovery_policy.cpp",
+      "bytes": 2086,
+      "sha256": "f2f66e5a2d117b87d814bbf74fc43a270efe194e38a9aea0ce9c7543cb041027"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/tests/test_sensor_transport.py",
+      "bytes": 8158,
+      "sha256": "c798c29379f6bef0242fe0b8dcb3f909a349435f861df18bbad16edbd0c08fce"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/tests/test_small_square_world.py",
+      "bytes": 1888,
+      "sha256": "1c12b7414134523e2b75ccd0d353cae8a22e869704b6623c8d0ec4e0c0db70c8"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/tests/test_super_recovery_contract.py",
+      "bytes": 3419,
+      "sha256": "ac61727db5caad76751e1b26084d699effc0bd4cffab60c2974841d027bd26dd"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/run_stage12_current.sh",
+      "bytes": 1817,
+      "sha256": "1c6df2d0e998d65805427c8c8ca1cf970a00af8d2863a3be677bc32be6f161ea"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/run_stage12_current.sh",
+      "bytes": 1817,
+      "sha256": "1c6df2d0e998d65805427c8c8ca1cf970a00af8d2863a3be677bc32be6f161ea"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/run_stage12_visual.sh",
+      "bytes": 9606,
+      "sha256": "f40f47cdf9b6a9ddb55d10456b1872bd6464dffb7aa25d961ff0c6d27f25ceba"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/run_stage12_visual.sh",
+      "bytes": 9606,
+      "sha256": "f40f47cdf9b6a9ddb55d10456b1872bd6464dffb7aa25d961ff0c6d27f25ceba"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/validation/run_small_square_repair.py",
+      "bytes": 7170,
+      "sha256": "917d66ec14a048fa445826ca08eb4028a14d3afa751aab31cde59db2d926f028"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/validation/report_small_square_repair.py",
+      "bytes": 12671,
+      "sha256": "e063763dab3c85679f8255ee5e59f158c283114fd418381b5f667ab977ea735b"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/validation/plot_small_square_repair.py",
+      "bytes": 3012,
+      "sha256": "a081fd7dd9d12c2ccd602702d452025063adb7fdda77227ce3228e65ecee7b0c"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/validation/probe_imu_topic.py",
+      "bytes": 1822,
+      "sha256": "8ea404cecd72de115234778a1ce4d7a4f5132abd7ed6da38c83bd4566b5186ad"
+    },
+    {
+      "path": "Stage12_SUPER_LIO_Simulation/local_runtime/reliability-repair-20261228/README.md",
+      "bytes": 2020,
+      "sha256": "7f6177ccda20ab13ce1768b953fed1bd77f26a7b7bae5c4ef872219e962648f9"
+    }
+  ]
+}
