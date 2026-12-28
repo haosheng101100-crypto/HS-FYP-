@@ -1,0 +1,322 @@
+{
+  "metadata": {
+    "pid": 44726,
+    "monotonic_ns": 6620546844577,
+    "time_ns": 1798465228582966684,
+    "affinity": [
+      4,
+      5
+    ],
+    "threshold_ms": 50,
+    "max_events_per_stage": 8,
+    "sensor_publication_mode": "ASYNCHRONOUS",
+    "rmw_publication_mode": "ASYNCHRONOUS",
+    "rmw_qos_from_xml": null
+  },
+  "stages": {
+    "input.recv": {
+      "calls": 27174,
+      "max_wall_ms": 500.555707,
+      "over_threshold": 1,
+      "largest": [
+        {
+          "start_ns": 6665820017152,
+          "end_ns": 6666320572859,
+          "wall_ms": 500.555707,
+          "thread_cpu_ms": 0.058748,
+          "tid": 44749,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6665819996854,
+            "source_us": 49659295
+          },
+          "other_active": {
+            "44748": {
+              "stage": "imu.queue_wait",
+              "start_ns": 6665820055916,
+              "source_us": null
+            }
+          }
+        },
+        {
+          "start_ns": 6636660800097,
+          "end_ns": 6636670271784,
+          "wall_ms": 9.471687,
+          "thread_cpu_ms": 0.021235,
+          "tid": 44749,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6636660787256,
+            "source_us": 20502629
+          },
+          "other_active": {
+            "44748": {
+              "stage": "imu.queue_wait",
+              "start_ns": 6636661007081,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "input.enqueue": {
+      "calls": 27173,
+      "max_wall_ms": 0.071647,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6625134999510,
+          "end_ns": 6625135071157,
+          "wall_ms": 0.071647,
+          "thread_cpu_ms": 0.071833,
+          "tid": 44749,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6625134996847,
+            "source_us": 8973909
+          },
+          "other_active": {
+            "44748": {
+              "stage": "imu.queue_wait",
+              "start_ns": 6625134816138,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.decode": {
+      "calls": 27173,
+      "max_wall_ms": 0.047448,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6662295396160,
+          "end_ns": 6662295443608,
+          "wall_ms": 0.047448,
+          "thread_cpu_ms": 0.047562,
+          "tid": 44748,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6662295359192,
+            "source_us": 46134039
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6662295376800,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.queue_wait": {
+      "calls": 27173,
+      "max_wall_ms": 500.68166,
+      "over_threshold": 1,
+      "largest": [
+        {
+          "start_ns": 6665820055916,
+          "end_ns": 6666320737576,
+          "wall_ms": 500.68166,
+          "thread_cpu_ms": 0.010909,
+          "tid": 44748,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6665819996854,
+            "source_us": 49659295
+          },
+          "other_active": {}
+        },
+        {
+          "start_ns": 6636661007081,
+          "end_ns": 6636671011489,
+          "wall_ms": 10.004408,
+          "thread_cpu_ms": 0.012886,
+          "tid": 44748,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6636670613462,
+            "source_us": 20507627
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6636670621007,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.arithmetic": {
+      "calls": 9044,
+      "max_wall_ms": 0.975445,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6648670157781,
+          "end_ns": 6648671133226,
+          "wall_ms": 0.975445,
+          "thread_cpu_ms": 0.098472,
+          "tid": 44748,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6648670069901,
+            "source_us": 32507825
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6648670083723,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.dds_publish": {
+      "calls": 9044,
+      "max_wall_ms": 3.581804,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6643841445248,
+          "end_ns": 6643845027052,
+          "wall_ms": 3.581804,
+          "thread_cpu_ms": 0.107571,
+          "tid": 44748,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6643841145553,
+            "source_us": 27679757
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6643841174031,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "imu.total_publish": {
+      "calls": 9044,
+      "max_wall_ms": 3.68965,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6643841384568,
+          "end_ns": 6643845074218,
+          "wall_ms": 3.68965,
+          "thread_cpu_ms": 0.212501,
+          "tid": 44748,
+          "source_us": 27679757,
+          "last_input": {
+            "monotonic_ns": 6643841145553,
+            "source_us": 27679757
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6643841174031,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "cloud.dds_publish": {
+      "calls": 452,
+      "max_wall_ms": 2.977888,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6655787049157,
+          "end_ns": 6655790027045,
+          "wall_ms": 2.977888,
+          "thread_cpu_ms": 0.129835,
+          "tid": 44726,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6655786673846,
+            "source_us": 39626643
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6655786689282,
+              "source_us": null
+            },
+            "44748": {
+              "stage": "imu.queue_wait",
+              "start_ns": 6655786729654,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    },
+    "cloud.total": {
+      "calls": 452,
+      "max_wall_ms": 3.228952,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6655786843210,
+          "end_ns": 6655790072162,
+          "wall_ms": 3.228952,
+          "thread_cpu_ms": 0.375942,
+          "tid": 44726,
+          "source_us": 39500000,
+          "last_input": {
+            "monotonic_ns": 6655786673846,
+            "source_us": 39626643
+          },
+          "other_active": {
+            "44749": {
+              "stage": "input.recv",
+              "start_ns": 6655786689282,
+              "source_us": null
+            },
+            "44748": {
+              "stage": "imu.queue_wait",
+              "start_ns": 6655786729654,
+              "source_us": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "input": {
+    "count": 27173,
+    "max_gap_ms": 9.512409,
+    "largest": [
+      {
+        "gap_ms": 9.512409,
+        "before_source_us": 20502629,
+        "after_source_us": 20504295,
+        "start_ns": 6636660787256,
+        "end_ns": 6636670299665
+      }
+    ]
+  },
+  "gc": [
+    {
+      "start_ns": 6620547040335,
+      "end_ns": 6620547706093,
+      "tid": 44726,
+      "generation": 1,
+      "thread_cpu_ms": 0.665826,
+      "collected": 0,
+      "wall_ms": 0.665758
+    }
+  ],
+  "archive_compaction": {
+    "original_sha256": "4f5fb424a1d2771e98377e9c3c6e232b041945223b8a80a9106b97013878da74",
+    "scope": "All scalar counters/maxima/metadata retained. Keep the worst normal event and all retained >50ms events per stage/stream; full original remains local."
+  }
+}

@@ -1,0 +1,36 @@
+START 1/18 forest_hex20_dense.yaml 2m/s r1
+RESULT 1/18 fail 1/8 contacts=0 host=True imu=True truth=True
+START 2/18 forest_hex20_dense.yaml 2m/s r2
+RESULT 2/18 fail 1/8 contacts=0 host=True imu=True truth=True
+START 3/18 forest_hex20_dense.yaml 2m/s r3
+RESULT 3/18 fail 1/8 contacts=0 host=True imu=True truth=True
+START 4/18 forest_rect14x10_dense.yaml 2m/s r1
+RESULT 4/18 fail 1/6 contacts=0 host=True imu=True truth=True
+START 5/18 forest_rect14x10_dense.yaml 2m/s r2
+RESULT 5/18 fail 1/6 contacts=0 host=True imu=True truth=True
+START 6/18 forest_rect14x10_dense.yaml 2m/s r3
+RESULT 6/18 fail 1/6 contacts=0 host=True imu=True truth=True
+START 7/18 corridor8x100_dense.yaml 2m/s r1
+RESULT 7/18 fail 2/3 contacts=0 host=True imu=True truth=True
+START 8/18 corridor8x100_dense.yaml 2m/s r2
+RESULT 8/18 fail 2/3 contacts=0 host=True imu=False truth=True
+START 9/18 corridor8x100_dense.yaml 2m/s r3
+RESULT 9/18 fail 2/3 contacts=0 host=True imu=False truth=True
+START 10/18 forest_hex20_dense.yaml 4m/s r1
+RESULT 10/18 fail 1/8 contacts=0 host=True imu=True truth=True
+START 11/18 forest_hex20_dense.yaml 4m/s r2
+RESULT 11/18 fail 1/8 contacts=0 host=True imu=True truth=True
+START 12/18 forest_hex20_dense.yaml 4m/s r3
+RESULT 12/18 fail 1/8 contacts=0 host=True imu=True truth=True
+START 13/18 forest_rect14x10_dense.yaml 4m/s r1
+RESULT 13/18 fail 1/6 contacts=0 host=True imu=True truth=True
+START 14/18 forest_rect14x10_dense.yaml 4m/s r2
+RESULT 14/18 fail 1/6 contacts=0 host=True imu=True truth=True
+START 15/18 forest_rect14x10_dense.yaml 4m/s r3
+RESULT 15/18 fail 1/6 contacts=0 host=True imu=True truth=True
+START 16/18 corridor8x100_dense.yaml 4m/s r1
+RESULT 16/18 fail 1/3 contacts=0 host=True imu=True truth=True
+START 17/18 corridor8x100_dense.yaml 4m/s r2
+RESULT 17/18 fail 1/3 contacts=0 host=True imu=False truth=True
+START 18/18 corridor8x100_dense.yaml 4m/s r3
+RESULT 18/18 fail 1/3 contacts=0 host=True imu=True truth=True

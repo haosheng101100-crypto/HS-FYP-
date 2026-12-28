@@ -1,0 +1,22 @@
+启动官方 RViz 2：forest_hex20_dense.yaml，4 m/s
+静态障碍地图单次发布：1（节点保持在线，支持重新订阅）。
+RViz 辅助轨迹缓存 8000 点，绿色真值航迹保留。
+RViz 与障碍场景已启动。
+开始真机 SITL：dense-repaired-20261228-212423-forest_hex20_dense-4ms-r3 | forest_hex20_dense.yaml | 4 m/s
+CPU：SITL=0-1, LiDAR=4-5, LIO=6-9, SUPER=2,10, RViz=12-14
+MODE=sim WAYPOINTS="" WORLD_NAME=forest_hex20_dense.yaml TAG_PREFIX=dense-repaired-20261228-212423-forest_hex20_dense-4ms-r3 bash scripts/arms/run_session.sh
+  note: no passwordless sudo -- net.core.rmem_max stays at 4194304
+=========== attempt 1/1  tag=dense-repaired-20261228-212423-forest_hex20_dense-4ms-r3-01-01  what=super  arm=lio  world=forest_hex20_dense.yaml
+  launch         : PLANNER=/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/bridge_nodes/thin/planner_source_super.py LIDAR_POINTS=20000 LIDAR_SCHEDULER=new tag=dense-repaired-20261228-212423-forest_hex20_dense-4ms-r3-01-01
+  RUN_EXIT=1
+  health: lio=7435 setpoints=804 super_ref=0 waypoints=1 rtf=1.0031 flight_rtf=1.0000 lidar[cast_p50_ms=19.026 cast_max_ms=22.239 skipped=0 coverage=131/131 ticks]
+  abort : [  23.97] ABORT: THE PLAN BOX ABORTED: waypoint 2 could not be reached
+  NO: run-mission exited 1
+  NO: SUPER published NO reference -- everything on the wire was my hold fallback
+  NO: the supervisor aborted
+  NO: mission score did not pass
+  mission score: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-dense-repaired-20261228-212423-forest_hex20_dense-4ms-r3-01-01/score.json
+  飞行图册: /home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-dense-repaired-20261228-212423-forest_hex20_dense-4ms-r3-01-01/figures/index.html
+== 1 attempts, none gradeable ==
+make: *** [Makefile:59: fly] Error 1
+本次仿真结束，退出状态 2。

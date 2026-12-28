@@ -1,0 +1,374 @@
+{
+  "metadata": {
+    "pid": 41141,
+    "monotonic_ns": 6325445661891,
+    "time_ns": 1798464933481784004,
+    "affinity": [
+      15
+    ],
+    "threshold_ms": 50,
+    "max_events_per_stage": 8,
+    "role": "truth_rx",
+    "effective_environment": {
+      "RMW_IMPLEMENTATION": null,
+      "RMW_FASTRTPS_PUBLICATION_MODE": "ASYNCHRONOUS",
+      "RMW_FASTRTPS_USE_QOS_FROM_XML": null,
+      "FASTRTPS_DEFAULT_PROFILES_FILE": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+      "FASTDDS_DEFAULT_PROFILES_FILE": null,
+      "ROS_LOCALHOST_ONLY": "0",
+      "ROS_AUTOMATIC_DISCOVERY_RANGE": "SYSTEM_DEFAULT",
+      "ROS_STATIC_PEERS": null,
+      "ROS_DOMAIN_ID": "0"
+    },
+    "proc_maps": {
+      "fastrtps_shm_mappings": [],
+      "maps_truncated": false,
+      "maps_error": null
+    },
+    "connection": {
+      "raw_address": [
+        "127.0.0.1",
+        14580
+      ],
+      "fanout_port": 14581,
+      "fanout_decimate": 2,
+      "truth_transport": {
+        "mode": "udp_loopback",
+        "profile_path": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/sim/config/sensor_udp_loopback.xml",
+        "fastrtps_shm_mappings": [],
+        "maps_truncated": false,
+        "maps_error": null,
+        "publication_mode": "ASYNCHRONOUS"
+      },
+      "receive_buffer_bytes": 8388608
+    }
+  },
+  "stages": {
+    "tap.recv": {
+      "calls": 61871,
+      "max_wall_ms": 501.088573,
+      "over_threshold": 1,
+      "largest": [
+        {
+          "start_ns": 6376829647616,
+          "end_ns": 6377330736189,
+          "wall_ms": 501.088573,
+          "thread_cpu_ms": 0.079728,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6376829385839,
+            "source_us": 51678487,
+            "thread_cpu_ns": 17682778753,
+            "tid": 41141
+          },
+          "other_active": {}
+        },
+        {
+          "start_ns": 6357345306300,
+          "end_ns": 6357353033502,
+          "wall_ms": 7.727202,
+          "thread_cpu_ms": 0.038074,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6357344867011,
+            "source_us": 32195450,
+            "thread_cpu_ns": 10991488056,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "tap.parse": {
+      "calls": 61870,
+      "max_wall_ms": 0.99515,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6339536726982,
+          "end_ns": 6339537722132,
+          "wall_ms": 0.99515,
+          "thread_cpu_ms": 0.047219,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6339536711319,
+            "source_us": 14385077,
+            "thread_cpu_ns": 5001299634,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "tap.stats": {
+      "calls": 61870,
+      "max_wall_ms": 0.187405,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6339508608016,
+          "end_ns": 6339508795421,
+          "wall_ms": 0.187405,
+          "thread_cpu_ms": 0.037539,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6339508584738,
+            "source_us": 14359254,
+            "thread_cpu_ns": 4992024975,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "tap.csv": {
+      "calls": 61870,
+      "max_wall_ms": 2.618017,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6343065182394,
+          "end_ns": 6343067800411,
+          "wall_ms": 2.618017,
+          "thread_cpu_ms": 0.061508,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6343065072514,
+            "source_us": 17913665,
+            "thread_cpu_ns": 6192181225,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.clock_publish": {
+      "calls": 2475,
+      "max_wall_ms": 0.060955,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6337954984942,
+          "end_ns": 6337955045897,
+          "wall_ms": 0.060955,
+          "thread_cpu_ms": 0.061445,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6337954771779,
+            "source_us": 12803210,
+            "thread_cpu_ns": 4464638167,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.odom_publish": {
+      "calls": 4760,
+      "max_wall_ms": 4.594669,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6376139427888,
+          "end_ns": 6376144022557,
+          "wall_ms": 4.594669,
+          "thread_cpu_ms": 0.112795,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6376139068157,
+            "source_us": 50983765,
+            "thread_cpu_ns": 17447322732,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.tf_send": {
+      "calls": 4760,
+      "max_wall_ms": 3.825397,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6355810195122,
+          "end_ns": 6355814020519,
+          "wall_ms": 3.825397,
+          "thread_cpu_ms": 0.070861,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6355809788785,
+            "source_us": 30657732,
+            "thread_cpu_ns": 10468330520,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.publish": {
+      "calls": 61870,
+      "max_wall_ms": 4.879025,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6376139276608,
+          "end_ns": 6376144155633,
+          "wall_ms": 4.879025,
+          "thread_cpu_ms": 0.394289,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6376139068157,
+            "source_us": 50983765,
+            "thread_cpu_ns": 17447322732,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.spin_once": {
+      "calls": 61870,
+      "max_wall_ms": 1.140426,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6339539436022,
+          "end_ns": 6339540576448,
+          "wall_ms": 1.140426,
+          "thread_cpu_ms": 0.167527,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6339539335837,
+            "source_us": 14389242,
+            "thread_cpu_ns": 5002974441,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.loop_work": {
+      "calls": 61870,
+      "max_wall_ms": 5.291352,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6376139068157,
+          "end_ns": 6376144359509,
+          "wall_ms": 5.291352,
+          "thread_cpu_ms": 0.806313,
+          "tid": 41141,
+          "source_us": 50983765
+        }
+      ]
+    },
+    "fanout.send": {
+      "calls": 30935,
+      "max_wall_ms": 0.196848,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6339991835953,
+          "end_ns": 6339992032801,
+          "wall_ms": 0.196848,
+          "thread_cpu_ms": 0.030355,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6339991709328,
+            "source_us": 14839895,
+            "thread_cpu_ns": 5158418201,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    },
+    "truth.rtf_publish": {
+      "calls": 51,
+      "max_wall_ms": 0.047403,
+      "over_threshold": 0,
+      "largest": [
+        {
+          "start_ns": 6338299125210,
+          "end_ns": 6338299172613,
+          "wall_ms": 0.047403,
+          "thread_cpu_ms": 0.047867,
+          "tid": 41141,
+          "source_us": null,
+          "last_input": {
+            "monotonic_ns": 6338298875746,
+            "source_us": 13147239,
+            "thread_cpu_ns": 4579650562,
+            "tid": 41141
+          },
+          "other_active": {}
+        }
+      ]
+    }
+  },
+  "input": {
+    "count": 61870,
+    "max_gap_ms": 8.213614,
+    "largest": [
+      {
+        "gap_ms": 8.213614,
+        "before_source_us": 32195450,
+        "after_source_us": 32196283,
+        "start_ns": 6357344867011,
+        "end_ns": 6357353080625,
+        "tid": 41141,
+        "thread_cpu_ms": 0.518985
+      }
+    ]
+  },
+  "gc": [
+    {
+      "start_ns": 6325449634264,
+      "end_ns": 6325449717955,
+      "tid": 41141,
+      "generation": 0,
+      "thread_cpu_ms": 0.084059,
+      "collected": 18,
+      "wall_ms": 0.083691
+    }
+  ],
+  "fanout": {
+    "count": 30935,
+    "max_gap_ms": 9.66707,
+    "largest": [
+      {
+        "gap_ms": 9.66707,
+        "before_source_us": 6118385,
+        "after_source_us": 6120051,
+        "start_ns": 6331265888587,
+        "end_ns": 6331275555657,
+        "tid": 41141,
+        "thread_cpu_ms": 1.216535
+      }
+    ],
+    "last": {
+      "source_us": 51678487,
+      "monotonic_ns": 6376829474150,
+      "thread_cpu_ns": 17682867073,
+      "tid": 41141
+    },
+    "attempts": 30935,
+    "failures": 0,
+    "errors": []
+  },
+  "archive_compaction": {
+    "original_sha256": "905a08e366dfcb9380a46266c321aef9c57a780340fb4175f4584b44d91ab36d",
+    "scope": "All scalar counters/maxima/metadata retained. Keep the worst normal event and all retained >50ms events per stage/stream; full original remains local."
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "status": "fail",
+  "window_s": [
+    28.42196,
+    41.546707999999995
+  ],
+  "clearance_window_s": [
+    28.42196,
+    48.466439
+  ],
+  "phase_end": "abort",
+  "land_phase_done": true,
+  "landing": {
+    "status": "completed",
+    "time_s": 48.466439,
+    "truth_time_s": 48.466439,
+    "fcu_armed": false,
+    "fcu_mode": "LAND",
+    "abs_height_change_m": 0.0,
+    "max_height_error_m": 0.15,
+    "speed_mps": 0.0,
+    "speed_limit_mps": 0.4
+  },
+  "waypoints": {
+    "reached": 1,
+    "expected": 8,
+    "radius_m": 0.5,
+    "targets_xyz_m": [
+      [
+        0.0,
+        0.0,
+        2.0
+      ],
+      [
+        10.0,
+        0.0,
+        2.0
+      ],
+      [
+        5.000000000000001,
+        8.660254037844386,
+        2.0
+      ],
+      [
+        -4.999999999999998,
+        8.660254037844387,
+        2.0
+      ],
+      [
+        -10.0,
+        1.2246467991473533e-15,
+        2.0
+      ],
+      [
+        -5.000000000000004,
+        -8.660254037844384,
+        2.0
+      ],
+      [
+        4.999999999999993,
+        -8.66025403784439,
+        2.0
+      ],
+      [
+        10.0,
+        0.0,
+        2.0
+      ]
+    ],
+    "hits": [
+      {
+        "index": 4253,
+        "time_s": 31.964709,
+        "error_m": 0.0019209937532433546
+      }
+    ]
+  },
+  "terminal": {
+    "mode": "pass",
+    "error_m": 10.009437227086297,
+    "speed_mps": 0.0015491791374789424,
+    "speed_limit_mps": null,
+    "ok": false
+  },
+  "clearance": {
+    "body_radius_m": 0.225,
+    "minimum_m": 0.7525695638302753,
+    "linear_interpolation_lower_bound_m": 0.7525689088388225,
+    "trunk_minimum_m": 0.7525695638302753,
+    "walls_ceiling_minimum_m": 2.1188119999999997,
+    "worst_xyz_m": [
+      -0.003691,
+      -0.01335,
+      1.982799
+    ],
+    "contact_samples": 0,
+    "sample_count": 24064
+  },
+  "native_truth": {
+    "body_radius_m": 0.225,
+    "minimum_m": 0.7525698504486804,
+    "linear_interpolation_lower_bound_m": 0.752568209258602,
+    "trunk_minimum_m": 0.7525698504486804,
+    "walls_ceiling_minimum_m": 2.1188122334033355,
+    "worst_xyz_m": [
+      -0.003687755491930466,
+      -0.013349371789840515,
+      1.9827979084497906
+    ],
+    "contact_samples": 0,
+    "sample_count": 8896,
+    "source": "DataFlash SIM2.PE/PN/-PD, complete on-board recording",
+    "clock": "DataFlash TimeUS",
+    "time_range_s": [
+      26.386941,
+      48.624708999999996
+    ],
+    "max_sample_gap_s": 0.0033320000000003347,
+    "waypoints_reached": 1
+  },
+  "path": {
+    "flown_m": 2.279182800061834,
+    "nominal_m": 11.900024,
+    "path_ratio": null,
+    "midleg_reverse_m": 0.0,
+    "midleg_speed_mps": null,
+    "midleg_speed_descending_mps": null,
+    "cross_track_m": null,
+    "altitude_error_m": null,
+    "legs": [
+      {
+        "waypoint": 1,
+        "reached": true,
+        "direct_m": 1.900024,
+        "flown_m": 1.900379533301725,
+        "path_ratio": 1.0001871204267552,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      },
+      {
+        "waypoint": 2,
+        "reached": false,
+        "direct_m": 10.0,
+        "flown_m": 0.37880326676010906,
+        "path_ratio": null,
+        "midleg_reverse_m": 0.0,
+        "midleg_speed_mps": null,
+        "midleg_speed_descending_mps": null,
+        "cross_track_m": null,
+        "altitude_error_m": null
+      }
+    ]
+  },
+  "horizontal_speed": {
+    "window_s": [
+      33.522419,
+      41.546707999999995
+    ],
+    "duration_s": 8.024288999999996,
+    "distance_m": 0.040404084618773296,
+    "mean_mps": 0.005035223010882748
+  },
+  "avoidance": {
+    "blocked_direct_legs": [
+      {
+        "from": 1,
+        "to": 2,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          1.9500000000000002,
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          8.7125,
+          2.2300154147449294,
+          2.0
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          1.975000000000001,
+          8.660254037844386,
+          2.0
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -7.249999999999999,
+          4.763139720814413,
+          2.0
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          -8.287500000000001,
+          -2.966137007961701,
+          2.0
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          1.624999999999993,
+          -8.660254037844389,
+          2.0
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "minimum_trunk_clearance_m": -0.225,
+        "xyz_m": [
+          6.471321695760594,
+          -6.111850106508635,
+          2.0
+        ]
+      }
+    ]
+  },
+  "tracking": {
+    "timestamp": "setpoints.t_sim_us (latest LIO sample)",
+    "samples": 804,
+    "window_s": [
+      33.489931999999996,
+      41.51672
+    ],
+    "xyz_m": {
+      "p50": 0.013211244466456261,
+      "p90": 0.019997270679817585
+    },
+    "horizontal_m": {
+      "p50": 0.003585758061480201,
+      "p90": 0.007422906746613758
+    },
+    "abs_vertical_m": {
+      "p50": 0.012471499999999969,
+      "p90": 0.019851000000000063
+    }
+  },
+  "run": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-dense-repaired-20261228-212423-forest_hex20_dense-2ms-r1-01-01",
+  "world": "/home/sheng-hao/Documents/Codex/2026-12-22/new-chat/work/stage12-data/super_super_apm/.runs/missionA-dense-repaired-20261228-212423-forest_hex20_dense-2ms-r1-01-01/world_used.yaml"
+}
