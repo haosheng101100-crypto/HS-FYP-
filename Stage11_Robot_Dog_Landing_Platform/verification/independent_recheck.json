@@ -1,0 +1,252 @@
+{
+  "plate_actual_slots": 392,
+  "slot_mm": [
+    15,
+    5
+  ],
+  "plate_thickness_mm": 3,
+  "printed_base_holes": 32,
+  "printed_joint_holes": 32,
+  "printed_bores_diameter_mm": 4.5,
+  "joint_coaxial_pairs": 16,
+  "actual_M4_bolts": 48,
+  "base_bolts": 32,
+  "joint_bolts": 16,
+  "each_printed_part_base_holes": 4,
+  "each_printed_part_ear_holes": 4,
+  "base_hole_centres_match_original_slots": true,
+  "max_base_centre_error_mm": 0.0,
+  "printed_pair_max_positive_overlap_mm3": 0.0,
+  "native_printed_hardware_positive_overlap_mm3": 0.0,
+  "plate_native_hardware_positive_overlap_mm3": 0.0,
+  "all_eight_neutral_grey": true,
+  "base_holes": [
+    {
+      "segment": 1,
+      "x": 540.0,
+      "y": 520.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 1,
+      "x": 540.0,
+      "y": 440.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 1,
+      "x": 540.0,
+      "y": 400.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 1,
+      "x": 540.0,
+      "y": 360.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 2,
+      "x": 520.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 2,
+      "x": 440.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 2,
+      "x": 400.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 2,
+      "x": 360.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 3,
+      "x": 240.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 3,
+      "x": 200.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 3,
+      "x": 160.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 3,
+      "x": 80.0,
+      "y": 540.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 4,
+      "x": 60.0,
+      "y": 520.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 4,
+      "x": 60.0,
+      "y": 440.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 4,
+      "x": 60.0,
+      "y": 400.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 4,
+      "x": 60.0,
+      "y": 360.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 5,
+      "x": 60.0,
+      "y": 240.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 5,
+      "x": 60.0,
+      "y": 200.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 5,
+      "x": 60.0,
+      "y": 160.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 5,
+      "x": 60.0,
+      "y": 80.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 6,
+      "x": 240.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 6,
+      "x": 200.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 6,
+      "x": 160.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 6,
+      "x": 80.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 7,
+      "x": 520.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 7,
+      "x": 440.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 7,
+      "x": 400.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 7,
+      "x": 360.0,
+      "y": 60.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 8,
+      "x": 540.0,
+      "y": 240.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 8,
+      "x": 540.0,
+      "y": 200.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 8,
+      "x": 540.0,
+      "y": 160.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    },
+    {
+      "segment": 8,
+      "x": 540.0,
+      "y": 80.0,
+      "diameter": 4.5000000000000036,
+      "centre_error_mm": 0.0
+    }
+  ],
+  "existing14_dog_mounting_screws_preserved": true,
+  "physical_dimensions_not_measured": true,
+  "full_leg_motion_or_strength_not_tested": true
+}

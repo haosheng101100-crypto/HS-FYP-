@@ -1,0 +1,112 @@
+[
+  {
+    "path": "native/600方形长圆孔板.SLDPRT",
+    "bytes": 1452568,
+    "sha256": "91706b95c4a2e52760fad3b790461b6f668963c03d4aa0c5959078add761e71a"
+  },
+  {
+    "path": "native/停机平台装配.SLDASM",
+    "bytes": 945390,
+    "sha256": "e36684113e3b87fda4db14bfde98dad85e458d7882974891673a74b1618cd7cb"
+  },
+  {
+    "path": "native/机械狗与停机平台总装.SLDASM",
+    "bytes": 8184254,
+    "sha256": "257a640f9e7ca389da8e260888bee37cd760727ae0651afaa6d639232d507ac4"
+  },
+  {
+    "path": "native/参考模型/无人机/无人机整体外形.SLDPRT",
+    "bytes": 2792878,
+    "sha256": "175273382f223ad9cde3b2d575338c8282f836d1de46119460006fa0b56fdd11"
+  },
+  {
+    "path": "native/参考模型/机械狗/M20机械狗.SLDPRT",
+    "bytes": 14860099,
+    "sha256": "dc5e88ecd7c6e24f11a6e2f6e3d0b466a5c35ec4e594e6adfa750bc8a911666c"
+  },
+  {
+    "path": "native/安装件/M4x20内六角螺钉.SLDPRT",
+    "bytes": 62420,
+    "sha256": "ab87f91dad509e9fb308f3548329a06bc0949d26fdf8fd1f2d75fbd83ec4ae9d"
+  },
+  {
+    "path": "native/安装件/M4加大垫圈_12x1.SLDPRT",
+    "bytes": 68198,
+    "sha256": "ddda76b4868387313d7df13952fe871d35261c6f9041f11261f2f25564889351"
+  },
+  {
+    "path": "native/安装件/M4支承隔柱_12mm.SLDPRT",
+    "bytes": 63409,
+    "sha256": "4cc2c1f8ef2b173cc59dacd8f6535bf3dc3fd3d8831d0314390367ba015c9c6c"
+  },
+  {
+    "path": "native/斜坡围栏/八段加筋围栏装配.SLDASM",
+    "bytes": 402962,
+    "sha256": "894d904f9ba075325a6fda76fb266b44bda40c382be8e8d9d083ee3a67f1ce61"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_01.SLDPRT",
+    "bytes": 157004,
+    "sha256": "d2190320c7eeb46c3c1738aeb626dd17e267f0a8e963d43c665a90ec22202fba"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_02.SLDPRT",
+    "bytes": 159468,
+    "sha256": "a36cf7020a1216be32cfd93d256756d050dc562d70ac66e9d853cc9129b8ad6f"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_03.SLDPRT",
+    "bytes": 164063,
+    "sha256": "12388b797681e40d39d7af61e6daae1dbb04b382059934c3f854e85bc0169114"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_04.SLDPRT",
+    "bytes": 151003,
+    "sha256": "065eb6b60aec86d7b9a277bfde75f3794b313dd782f826ce4a9330f7cea7b0af"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_05.SLDPRT",
+    "bytes": 154843,
+    "sha256": "ec9e4cae14b61cec352d09469492a86214be8dff08f1601b74fa5a099b39408e"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_06.SLDPRT",
+    "bytes": 155901,
+    "sha256": "fb6c40afc1bd79c3e047994141715fae6ad473cf239b819b5de18831aeb4637f"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_07.SLDPRT",
+    "bytes": 163280,
+    "sha256": "4ac4dc6d31a72b3893627f21b46cde39dee5addc8886096f3ead14f43b7897dd"
+  },
+  {
+    "path": "native/斜坡围栏/加筋坡板_08.SLDPRT",
+    "bytes": 155249,
+    "sha256": "24621fb5b641f6f1d31209beb16e94d628094d6c3a52eda6b5faf6222a58e79a"
+  },
+  {
+    "path": "native/斜坡围栏/连接件/M4x12底板安装螺钉.SLDPRT",
+    "bytes": 73738,
+    "sha256": "e7a09beefa631fead622198f019f7cdc0fc04bed7597ba68bece93198ff3aa88"
+  },
+  {
+    "path": "native/斜坡围栏/连接件/M4x35接头螺钉.SLDPRT",
+    "bytes": 71373,
+    "sha256": "1cb70e71b88244f175728e745bb5573bfec5b5397209d73299f330840b2a9eec"
+  },
+  {
+    "path": "native/斜坡围栏/连接件/M4六角螺母.SLDPRT",
+    "bytes": 61955,
+    "sha256": "7bb81fe1395fffcf8944c181d7e3bed689bd4a59e00f75e48c91f223e2ca8986"
+  },
+  {
+    "path": "native/斜坡围栏/连接件/M4加大垫圈_12x1.SLDPRT",
+    "bytes": 60395,
+    "sha256": "9c61f53be4c5209322ff0071c8bbf845b58fb5cf3c9e245137147924f76ba9f6"
+  },
+  {
+    "path": "native/斜坡围栏/连接件/M4平垫圈_9x0.8.SLDPRT",
+    "bytes": 62109,
+    "sha256": "02a66986726fae3a29df4387a83e4ab323444521266e99a7ba25e55f3063b082"
+  }
+]

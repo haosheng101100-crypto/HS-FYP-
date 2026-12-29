@@ -1,0 +1,106 @@
+[
+  {
+    "file": "加筋坡板_01_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      74.04163350595499,
+      295.4502868652344,
+      68.0
+    ],
+    "sha256": "4c62455f0b8894c485803f875cd408b7f2221a420bdb0657b4468cda1ac36eb1"
+  },
+  {
+    "file": "加筋坡板_02_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      285.30029286875,
+      74.04163350595499,
+      68.0
+    ],
+    "sha256": "0a16de5a6ad5cf1ea8e6076a0f885c6bdf8d86bbcd83a336ccd8f3f550a89b41"
+  },
+  {
+    "file": "加筋坡板_03_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      295.45028676523435,
+      74.04163350593498,
+      68.0
+    ],
+    "sha256": "762b1ffbdecb72eaa02fddef5851d372837d0972add46a18d9c8cc08f83846f1"
+  },
+  {
+    "file": "加筋坡板_04_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      74.04163350595701,
+      285.30029286875,
+      68.0
+    ],
+    "sha256": "dcc022e772c92cd726f1db90dc5131ee216ddbef3cb4e56e517fb818badc1cdf"
+  },
+  {
+    "file": "加筋坡板_05_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      74.04163350595701,
+      295.45028676523435,
+      68.0
+    ],
+    "sha256": "b485f99722a801e1ee7dd55712d3cf1f5f684bc039a9f71ad0af02ea8027e99c"
+  },
+  {
+    "file": "加筋坡板_06_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      285.30029286875,
+      74.04163350595701,
+      68.0
+    ],
+    "sha256": "fbfc6ef296eb721fa0db711176769d08de2e812129ba0beb9a54604d122cc819"
+  },
+  {
+    "file": "加筋坡板_07_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      295.4502868652344,
+      74.04163350595701,
+      68.0
+    ],
+    "sha256": "e707a05ed3e8634d7950d37903ca16371e5b8f3dac11a6cd064206de0e9a8ef5"
+  },
+  {
+    "file": "加筋坡板_08_打印1件.stl",
+    "quantity": 1,
+    "units": "mm",
+    "watertight": true,
+    "connected_bodies": 1,
+    "size_mm": [
+      74.04163350593498,
+      285.30029286875,
+      68.0
+    ],
+    "sha256": "842ebd4c87a0b3c3b19708b05dacda315be63f77bbd1a9620fa7b4989a3d5e10"
+  }
+]

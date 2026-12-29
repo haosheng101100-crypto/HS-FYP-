@@ -1,0 +1,166 @@
+{
+  "stage": 11,
+  "date": "2026-12-29",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 45,
+      "sha256": "315a5083d49ff0dd3f08aa77de841b323dd4da1f98d728bb4526469d39f9f57f"
+    },
+    {
+      "path": "data/plate_geometry.json",
+      "bytes": 33430,
+      "sha256": "17fe05374326ed975622b38d69da5db2e5fb08adc42d9c1f46169c037bd5f7dd"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 3488,
+      "sha256": "392f364f3b8e350958f2e72c1b5d1b2df59a7cb1709eede35ad4b7e5fd49fab4"
+    },
+    {
+      "path": "images/平台示意.png",
+      "bytes": 177560,
+      "sha256": "b17cdb04bfe4bd7d41d9f03010a6c128764d6bb002576a1015ffb4d27c324b8e"
+    },
+    {
+      "path": "models/native_inventory.json",
+      "bytes": 3914,
+      "sha256": "a83c7035757d83147436c03dadee81a45aea55a73176969316777ba510e7d9d1"
+    },
+    {
+      "path": "models/SolidWorks_native.zip",
+      "bytes": 29826810,
+      "sha256": "b871ed735fc620e32c9391466cf6f5b3602b1f53e2ef771a1bbc36924735b696"
+    },
+    {
+      "path": "models/step/加筋坡板_01.step",
+      "bytes": 328962,
+      "sha256": "9db937df15d295019e15183162c5064261fe6b5410cc8bf14da1fb10dc5c847d"
+    },
+    {
+      "path": "models/step/加筋坡板_02.step",
+      "bytes": 336068,
+      "sha256": "a48a516ebb7f2e19120e291acd0a0a1794cdd18736413dbb8926db49dc9352bf"
+    },
+    {
+      "path": "models/step/加筋坡板_03.step",
+      "bytes": 347754,
+      "sha256": "cb56b2296ed67e2d9617b783e63ace4521bb3a09aa115b9383558a9b8ee8cfe9"
+    },
+    {
+      "path": "models/step/加筋坡板_04.step",
+      "bytes": 332835,
+      "sha256": "98f1029faff3e468f0c6c171513ee2e39d47d8876cfb42c12959a37990f1a3e8"
+    },
+    {
+      "path": "models/step/加筋坡板_05.step",
+      "bytes": 341907,
+      "sha256": "9daf57b157df175c69014bdf3c32b18f4488eeccc7ac207aec3024c32c91ad06"
+    },
+    {
+      "path": "models/step/加筋坡板_06.step",
+      "bytes": 341245,
+      "sha256": "8386374d73f785fdc8ad49fd08f60e137cc587b6b32105fe012d56e94feb578d"
+    },
+    {
+      "path": "models/step/加筋坡板_07.step",
+      "bytes": 346005,
+      "sha256": "9878efad02ef14ea4063d7df2f11474d99c19e3eff69f1ab9e6588fcab3f86e7"
+    },
+    {
+      "path": "models/step/加筋坡板_08.step",
+      "bytes": 321652,
+      "sha256": "f41eaafe040845f91ed71937cf762627b45663e57cf0ab1f0f4de7b152cecd37"
+    },
+    {
+      "path": "models/step/围栏与孔板_不含狗安装件.step",
+      "bytes": 7413833,
+      "sha256": "37566ba568c69bf96fd482ec0b4447c87efe85ebabf5fd31978cd0bea12dc2aa"
+    },
+    {
+      "path": "models/step/围栏装配.step",
+      "bytes": 3291567,
+      "sha256": "4cbd363821a4e4c1685b0ab111d35c6925417fe097c49dc505b497b540246ae6"
+    },
+    {
+      "path": "models/step/孔板_600x600x3.step",
+      "bytes": 4088119,
+      "sha256": "42594e678be0c6a5e47de05a12ac8507e7618bbd733be69a37c6926dc9d1e11b"
+    },
+    {
+      "path": "printing/加筋坡板_01_打印1件.stl",
+      "bytes": 329484,
+      "sha256": "4c62455f0b8894c485803f875cd408b7f2221a420bdb0657b4468cda1ac36eb1"
+    },
+    {
+      "path": "printing/加筋坡板_02_打印1件.stl",
+      "bytes": 304684,
+      "sha256": "0a16de5a6ad5cf1ea8e6076a0f885c6bdf8d86bbcd83a336ccd8f3f550a89b41"
+    },
+    {
+      "path": "printing/加筋坡板_03_打印1件.stl",
+      "bytes": 330284,
+      "sha256": "762b1ffbdecb72eaa02fddef5851d372837d0972add46a18d9c8cc08f83846f1"
+    },
+    {
+      "path": "printing/加筋坡板_04_打印1件.stl",
+      "bytes": 303984,
+      "sha256": "dcc022e772c92cd726f1db90dc5131ee216ddbef3cb4e56e517fb818badc1cdf"
+    },
+    {
+      "path": "printing/加筋坡板_05_打印1件.stl",
+      "bytes": 329384,
+      "sha256": "b485f99722a801e1ee7dd55712d3cf1f5f684bc039a9f71ad0af02ea8027e99c"
+    },
+    {
+      "path": "printing/加筋坡板_06_打印1件.stl",
+      "bytes": 304884,
+      "sha256": "fbfc6ef296eb721fa0db711176769d08de2e812129ba0beb9a54604d122cc819"
+    },
+    {
+      "path": "printing/加筋坡板_07_打印1件.stl",
+      "bytes": 330084,
+      "sha256": "e707a05ed3e8634d7950d37903ca16371e5b8f3dac11a6cd064206de0e9a8ef5"
+    },
+    {
+      "path": "printing/加筋坡板_08_打印1件.stl",
+      "bytes": 304084,
+      "sha256": "842ebd4c87a0b3c3b19708b05dacda315be63f77bbd1a9620fa7b4989a3d5e10"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3052,
+      "sha256": "58b77ad0137c3ee02d1f976593d89f1d661249b85242c57cc0c5f8dd3b51e17b"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 26,
+      "sha256": "81e8b2abe946de4515e6239097c9d80bb77206288b484c12ef6a5d1d371dc776"
+    },
+    {
+      "path": "src/build_rim.py",
+      "bytes": 11793,
+      "sha256": "84cf9dc123fae9937ac78e1a83b82fdf41926a78368c756d29d705b0b8f27ba0"
+    },
+    {
+      "path": "src/verify_delivery.py",
+      "bytes": 541,
+      "sha256": "279ac09c84b5431c0568780be9b073d8b940aace47f7c16defe956fd1808f3c0"
+    },
+    {
+      "path": "verification/build.json",
+      "bytes": 67945,
+      "sha256": "2c5c2a796390e1fcc49ea53d67c44a846d8677f1f5d86b37b6fc7281fe3bb8f9"
+    },
+    {
+      "path": "verification/independent_recheck.json",
+      "bytes": 5379,
+      "sha256": "636831c0a2a91efc82697f9dac0e74dad12e0a8703f30e0066fb359b0c11fcb2"
+    },
+    {
+      "path": "verification/printing.json",
+      "bytes": 2581,
+      "sha256": "e4e26c3b232ec1c9f9c0b51777ee577946e30076fd3300ece3f9f63c08e73afe"
+    }
+  ]
+}
