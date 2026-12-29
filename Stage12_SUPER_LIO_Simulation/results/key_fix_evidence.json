@@ -1,0 +1,56 @@
+{
+  "source_commit": "f02127370568f79784cf76a081c9a4920b8ee7e5",
+  "ground_contact": {
+    "problem": "1mm ground classification tolerance reused for physical position clamp; upward velocity accumulated while position stayed pinned",
+    "historical_hidden_rise_m": 0.3014582909310012,
+    "patch": "sim/patches/ardupilot-ground-contact.patch inside current cumulative patch",
+    "actual_contact_harness": {
+      "checks": 45,
+      "old_failures": 27,
+      "patched_failures": 0
+    },
+    "postfix_small_square_hidden_rise_m": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limit": "Failed-only LIO floor update/association sequence was not individually captured; no general estimator guarantee."
+  },
+  "truth_publication": {
+    "observed_publish_wall_ms": 330.907265,
+    "observed_publish_thread_cpu_ms": 0.385,
+    "observed_fanout_gap_ms": 335.75479,
+    "source_time_s": 0.369852,
+    "fix": "truth-process-only loopback UDP and asynchronous publishing",
+    "limit": "Sensor subscriber had not started at this event. Exact native wait and historical325/340ms same-cause claim remain unproven."
+  },
+  "receiver_probe": {
+    "cases": [
+      {
+        "index": 8,
+        "callback_gap_ms": 337.0437690000472,
+        "sender_max_ms": 13.35160199960228,
+        "truth_fanout_max_ms": 9.525613,
+        "preflight": true
+      },
+      {
+        "index": 9,
+        "callback_gap_ms": 333.9440179997837,
+        "sender_max_ms": 13.271282999994582,
+        "truth_fanout_max_ms": 9.66707,
+        "preflight": true
+      },
+      {
+        "index": 17,
+        "callback_gap_ms": 333.4716170002139,
+        "sender_max_ms": 12.957992999872658,
+        "truth_fanout_max_ms": 9.497952,
+        "preflight": true
+      }
+    ],
+    "limit": "Independent probe callbacks only; do not assert LIO or FCU also stalled."
+  },
+  "source_history": "https://github.com/haosheng101100-crypto/HS-FYP-/tree/e91a44efbe5b61c34c80688a45af07615119a901/Stage12_SUPER_LIO_Simulation",
+  "full_evidence": "Historical Git tree retains original reports, scores, manifests and diagnostic sidecars; main branch keeps this compact decision record."
+}

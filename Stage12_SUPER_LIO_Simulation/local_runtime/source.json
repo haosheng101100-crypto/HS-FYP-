@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/wangfanxin/super_super_apm",
+  "upstream_commit": "16d40cb63d73c996e641eca7b4d34a5b08f79c8b",
+  "local_source_commit": "f02127370568f79784cf76a081c9a4920b8ee7e5",
+  "local_tree": "587d32a733a3717b755a2e9d3a50e5b073a36629",
+  "cumulative_patch_sha256": "c9ab9c7c8c6e09b66f33c03cd726d7e9853c0e17d8d37720b2a7f233f98ce2c4",
+  "patch_application_check": "PASS: isolated index apply recreates exact f021273 tree; no worktree/index modified",
+  "ardupilot_commit": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+  "runtime_scope": "Existing native environment, not a standalone installer or runtime binary bundle"
+}

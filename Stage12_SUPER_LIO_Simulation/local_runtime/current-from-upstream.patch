@@ -1,0 +1,3610 @@
+diff --git a/bridge_nodes/thin/planner_source_super.py b/bridge_nodes/thin/planner_source_super.py
+index 4632d05..57aba8e 100644
+--- a/bridge_nodes/thin/planner_source_super.py
++++ b/bridge_nodes/thin/planner_source_super.py
+@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "bridge_nodes"))
+ 
+ from common import frames  # noqa: E402
+ from planner import cmd_stream  # noqa: E402
++from thin.recovery_watchdog import RecoveryWatchdog  # noqa: E402
+ 
+ 
+ def world_tour(world_path, laps, z=None, verbose=True):
+@@ -76,6 +77,8 @@ def waypoint_velocity(route, i, turn_speed, cruise_speed):
+ 
+ def apply_super_reference(msg, ref, calib):
+     """Copy native PVA in L and convert the native yaw to the wire compass heading."""
++    if getattr(ref, "trajectory_flag", None) == cmd_stream.TRAJECTROY_STATUS_ABORT:
++        msg.trajectory_flag = cmd_stream.TRAJECTROY_STATUS_ABORT
+     msg.header.stamp = ref.header.stamp
+     msg.position = ref.position
+     msg.velocity = ref.velocity
+@@ -178,6 +181,7 @@ def main():
+     from quadrotor_msgs.msg import PositionCommand as Command
+     from rclpy.executors import ExternalShutdownException
+     from rclpy.node import Node
++    from std_msgs.msg import String
+     from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+ 
+     def log(line):
+@@ -199,6 +203,7 @@ def main():
+              "ref_at": 0.0, "ref_n": 0, "goal": None, "goal_at": 0.0,
+              "horizontal_at": None, "yaw": 0.0,
+              "hold_l": None, "failure": None, "started": False, "fcu_alt": None}
++    recovery = RecoveryWatchdog()
+     climb = args.vertical_first_m is not None
+ 
+     def leg_length(i):
+@@ -248,6 +253,10 @@ def main():
+         state["ref_at"], state["ref_n"] = time.monotonic(), state["ref_n"] + 1
+         if pacer.done or pacer.failed or state["failure"] or (climb and pacer.i_leg == 0):
+             return
++        if getattr(ref, "trajectory_flag", None) == cmd_stream.TRAJECTROY_STATUS_ABORT:
++            fail("SUPER native trajectory ABORT")
++            publish_hold()
++            return
+         msg = apply_super_reference(command(), ref, calib)
+         state["yaw"] = msg.yaw
+         state["hold_l"] = xyz(ref.position)
+@@ -301,6 +310,12 @@ def main():
+             state["failure"] = reason
+             log(f"MISSION FAILED: {reason}")
+ 
++    def on_recovery_status(msg):
++        reason = recovery.update_status(msg.data)
++        if reason is not None:
++            fail(reason)
++            publish_hold()  # Existing ABORT field immediately reaches the supervisor.
++
+     def tick():
+         now = time.monotonic()
+         if child is not None and child.poll() is not None:
+@@ -321,6 +336,10 @@ def main():
+                         p_w = None
+                 if p_w is not None:
+                     pacer.step(p_w, float(np.linalg.norm(v_w)), now)
++                    if not pacer.failed and not pacer.done and not (climb and pacer.i_leg == 0):
++                        reason = recovery.observe(pacer.i_leg, p_w, now, dwelling=pacer.dwelling)
++                        if reason is not None:
++                            fail(reason)
+             if not (climb and pacer.i_leg == 0) and state["position"] is not None:
+                 if state["horizontal_at"] is None:
+                     state["horizontal_at"] = now
+@@ -338,6 +357,9 @@ def main():
+         log(f"[status] odom {state['odom_n']}, SUPER ref {state['ref_n']}, "
+             f"leg {pacer.i_leg + 1}/{len(route)}, done={pacer.done}, failed={pacer.failed or bool(state['failure'])}")
+ 
++    recovery_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
++                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
++    node.create_subscription(String, "/super/recovery_status", on_recovery_status, recovery_qos)
+     node.create_subscription(Odometry, args.odom, on_odom, odom_qos)
+     if args.fcu_altitude:
+         node.create_subscription(Odometry, "/fcu/odom", on_fcu_odom, odom_qos)
+diff --git a/bridge_nodes/thin/recovery_watchdog.py b/bridge_nodes/thin/recovery_watchdog.py
+new file mode 100644
+index 0000000..2f24d9f
+--- /dev/null
++++ b/bridge_nodes/thin/recovery_watchdog.py
+@@ -0,0 +1,43 @@
++"""Recovery state and measured-progress supervision, independent of ROS transport."""
++from __future__ import annotations
++
++import math
++
++
++class RecoveryWatchdog:
++    """A reference heartbeat alone does not demonstrate flight progress."""
++    def __init__(self, timeout_s=12.0, progress_m=0.20):
++        self.timeout_s = timeout_s
++        self.progress_m = progress_m
++        self.status = "PLANNING"
++        self.failure = None
++        self.leg = None
++        self.anchor = None
++        self.progress_at = None
++
++    def update_status(self, status):
++        if self.failure is not None:
++            return self.failure
++        self.status = status
++        if status in {"UNSAFE_STOP", "REPLAN_TIMEOUT"}:
++            self.failure = f"SUPER recovery status {status}"
++        elif status not in {"PLANNING", "TRACKING", "HOLDING_REPLAN"}:
++            self.failure = f"invalid SUPER recovery status {status!r}"
++        return self.failure
++
++    def observe(self, leg, position, now, dwelling=False):
++        if self.failure is not None:
++            return self.failure
++        if dwelling:
++            self.leg = self.anchor = self.progress_at = None
++            return None
++        point = tuple(float(value) for value in position)
++        if len(point) != 3 or not all(math.isfinite(value) for value in point):
++            self.failure = "SUPER recovery received non-finite measured position"
++        elif leg != self.leg or self.anchor is None:
++            self.leg, self.anchor, self.progress_at = leg, point, now
++        elif math.dist(point, self.anchor) >= self.progress_m:
++            self.anchor, self.progress_at = point, now
++        elif now - self.progress_at >= self.timeout_s:
++            self.failure = f"SUPER no measured progress for {self.timeout_s:g}s on waypoint {leg + 1} ({self.status})"
++        return self.failure
+diff --git a/docs/takeoff_input_repair_20261228.md b/docs/takeoff_input_repair_20261228.md
+new file mode 100644
+index 0000000..44eb8b6
+--- /dev/null
++++ b/docs/takeoff_input_repair_20261228.md
+@@ -0,0 +1,25 @@
++# 2026-12-28：接地物理输入与真值转发部署修复
++
++本轮保留此前e3ff71b修复版、原评分/地图/传感器数学，只处理两个有直接证据的缺陷。有限的小方阵验证不替代原密集矩阵。
++
++## 接地物理条件
++
++ArduPilot固定dbe792162d06cab66c3475fd5556bf7a120f119e。旧`on_ground()`的1mm分类容差用于积分后位置约束，在833us步长下，向上速度累积到约1.23m/s之前位置仍被钳位；旧失败tap隐藏约0.301米积分位移，导致原始位置与IMU运动学冲突。新`ardupilot-ground-contact.patch`仅以原钳位的同一represented plane比较和赋值，保留分类函数及原加速度/接触处理，不改LIO估计或真值评分。setup脚本把新patch纳入二进制签名。
++
++`python3 scripts/check_sitl_ground_contact.py --unpatched`在锁定AP实际源的接触前缀和NO_MOVEMENT分支上应返回失败；不加该开关为实际补丁。45项检查旧27失败/修后0失败，覆盖不同home/ground offset、静止/穿透、微小上升、分类与几何接触的区别及地面速度/姿态。姿态和向量接口为测试桩；完整动力学需另以可视SITL验证。`check_ground_kinematics.py`是首次离地前原故障的窄tap检查，不是一般运动学证明。
++
++## 真值转发通信
++
++真实可视化接地单修轮抓到truth里程计发布330.907ms、线程CPU0.385ms，同循环工作331.697ms、原始输入331.733ms、成功转发335.755ms；source时间连续833us。该进程把ROS发布与原始转发放在同一循环，发布区间明确延迟下一次原始接收/转发。事件发生在源时间0.370秒附近，传感器当时尚未开始记录；不能伪称本轮独立IMU接收也测到该空档。历史325ms事件无truth边界，具体原生等待对象和历史同因仍未证实。
++
++`truth_transport.py`在RosSink初始化ROS之前，仅在当前真值进程启用已有127.0.0.1 UDP profile和ASYNC。传感器仍由独立sensor开关控制，其余节点不全局改通信方式。默认`STAGE12_TRUTH_TRANSPORT=udp_loopback`；`STAGE12_TRUTH_TRANSPORT=builtin`完整保留继承环境作为回滚。`STAGE12_TRUTH_PUBLICATION_MODE`可显式选择ASYNCHRONOUS/SYNCHRONOUS/AUTO；非空静态peer拒绝自动改配置。异步不是所有未来发布都无等待的保证。
++
++`STAGE12_TRUTH_BOUNDARY_DIAGNOSTICS=1`启用独立raw/fanout边界和分阶段、整个本地工作段的墙钟/线程CPU观测，最多8个最差事件，失败send保留有界errno/source。默认0，退出时才写摘要。metadata包含实际端口/缓冲/有效环境与有界FastDDS映射检查。没有改包内容、原时间戳、ROS频率、噪声、CSV行缓冲或评分。
++
++## 验证边界
++
++三轮原地面诊断[2,4,2]均任务PASS，仍含旧输入物理缺陷；一轮接地单修PASS同时抓到上游转发阻塞，不能算全链路通过。双修后固定[2,4,4,4]四轮：全部原评分PASS、5/5航点、零接触、正常落地、实际RViz可见；首次起飞前隐藏积分为0，LIO高度最大误差0.038314米，独立IMU接收最大14.487ms，truth输入最大8.120ms、里程计发布最大4.369ms。成功失败和中间异常全部保留。
++
++91项单元OK、跳过1项；完整无飞行门禁、静态复审及逐轮原score/manifest/source hashes另随GitHub结果归档。发布前对当前源码重新核验。最终四轮实际源版本由各自哈希固定；之后仅修说明文案并在manifest增加三个truth配置字段，飞行原始manifest不回填、不重算旧评分。
++
++原密集地图在0.45米规划包络下的几何连通性及高速任务仍未验收，历史209ms雷达慢帧的唯一触发源仍未证实；不得把本次四次小方阵通过写成全部工况或真实硬件成功。
+diff --git a/hku_super/config/super_planner_repair_2ms.yaml b/hku_super/config/super_planner_repair_2ms.yaml
+new file mode 100644
+index 0000000..bcb3703
+--- /dev/null
++++ b/hku_super/config/super_planner_repair_2ms.yaml
+@@ -0,0 +1,186 @@
++# Versioned small-square tracking-envelope validation; not the original profile.
++# Common 2 m/s SITL planner profile. Use a sliding local map and retain the
++# configured mission goal while generating bounded local trajectories.
++# Schedule the splice later than the allowed computation budget.
++fsm:
++  click_goal_en: true
++  click_goal_topic: /planning/click_goal
++  click_height: -10.0
++  click_yaw_en: true
++  replan_rate: 10.0
++  cmd_topic: /planning/pos_cmd
++  mpc_cmd_topic: /planning_cmd/poly_traj
++  timer_en: true
++super_planner:
++  guide_cache_en: false
++  handover_policy: splice
++  fixed_goal_altitude: true
++  stop_at_trajectory_end: true
++  perception_slow_vel: 0.9
++  perception_unknown_ratio: 0.80
++  debug_audit_period_s: 0.0
++  traj_clearance_check_mode: 2
++  traj_clearance_dt: 0.05
++  # Only when a newly observed obstacle rules out a 5 m/s^3 cruise stop.
++  # Matches the GUIDED position controller's WP_JERK limit.
++  emergency_max_jerk: 30.0
++  guide_cache_max_age: 1.0
++  backup_traj_en: false
++  detailed_log_en: false
++  visualization_en: false
++  use_fov_cut: false
++  print_log: false
++  visual_process: false
++  frontend_in_known_free: false
++  goal_yaw_en: false
++  goal_pva_en: true
++  corridor_bound_dis: 0.56
++  corridor_line_max_length: 1.0
++  safe_corridor_line_max_length: 6.0
++  iris_iter_num: 2
++  obs_skip_num: 2
++  replan_forward_dt: 0.15
++  replan_time_limit: 0.12
++  planning_horizon: 12.0
++  sensing_horizon: -1
++  receding_dis: 1.0
++  # Repair profile: 0.225 m physical body + 0.20 m observed tracking budget
++  # + 0.025 m voxel-face reserve. Original score radius stays 0.225 m.
++  # This envelope requires geometric feasibility; original dense routes may not fit.
++  robot_r: 0.45
++  yaw_dot_max: 3.0
++  yaw_tangent_tracking: true
++  mpc_horizon: 15
++  astar_time_limit: 0.12
++traj_opt:
++  switch:
++    save_log_en: false
++    print_optimizer_log: false
++  boundary:
++    max_vel: 2.0
++    max_acc: 5.0
++    max_jerk: 5.0
++    max_omg: 2.5
++    max_acc_thr: 17.0
++    min_acc_thr: 6.0
++    penna_margin: 0.05
++  exp_traj:
++    pos_constraint_type: 1
++    energy_cost_type: 4
++    block_energy_cost: false
++    opt_accuracy: 5.0e-06
++    scale_factor: 1.0
++    integral_reso: 15
++    smooth_eps: 0.01
++    penna_t: 10000000.0
++    penna_pos: 5000000000.0
++    # Prefer the middle of the existing legal corridor at each sample.
++    corridor_center_weight: 45.0
++    penna_vel: 500000000.0
++    penna_acc: 500000000.0
++    penna_jerk: 50000000.0
++    penna_attract: 500000000.0
++    penna_omg: -1
++    penna_thr: -1
++  backup_traj:
++    uniform_time_en: true
++    pos_constraint_type: 2
++    piece_num: 2
++    energy_cost_type: 4
++    block_energy_cost: true
++    opt_accuracy: 1.0e-05
++    scale_factor: 1.0
++    integral_reso: 12
++    smooth_eps: 0.01
++    penna_t: 100.0
++    penna_ts: 10000000.0
++    penna_pos: 10000000000.0
++    penna_vel: 100000000.0
++    penna_acc: 100000000.0
++    penna_jerk: -1000000.0
++    penna_omg: -1
++    penna_thr: -1
++  flatness:
++    mass: 1.63
++    dh: 0.35
++    dv: 0.35
++    cp: 0.001
++    v_eps: 0.0001
++    grav: 9.81
++astar:
++  map_voxel_num:
++  - 480
++  - 480
++  - 60
++  visual_process: false
++  allow_diag: true
++  heu_type: 2
++  debug_visualization_en: false
++rog_map:
++  resolution: 0.05
++  inflation_resolution: 0.1
++  inflation_step: 1
++  one_step_diagonals: false
++  unk_inflation_en: false
++  unk_inflation_step: 0
++  map_size:
++  - 24
++  - 24
++  - 6
++  fix_map_origin:
++  - 0
++  - 0
++  - 2.0
++  frontier_extraction_en: false
++  # ROG-Map aligns these planes to its voxels and applies its inflation margin.
++  virtual_ceil_height: 3.15
++  virtual_ground_height: 0.65
++  load_pcd_en: false
++  map_sliding:
++    enable: true
++    threshold: 2.5
++  esdf:
++    enable: false
++    resolution: 0.1
++    local_update_box:
++    - 5
++    - 5
++    - 3
++  ros_callback:
++    enable: true
++    cloud_topic: /lio/cloud_world
++    odom_topic: /lio/robo/odom
++    ray_origin_odom_topic: /lio/odom
++    odom_timeout: 0.5
++  visualization:
++    enable: false
++    use_dynamic_reconfigure: false
++    time_rate: 2
++    frame_rate: 0
++    range:
++    - 15
++    - 15
++    - 4
++    frame_id: world
++    pub_unknown_map_en: false
++  intensity_thresh: -10
++  point_filt_num: 1
++  raycasting:
++    enable: true
++    batch_update_size: 1
++    local_update_box:
++    - 100
++    - 100
++    - 5
++    ray_range:
++    - 0.5
++    - 100
++    p_min: 0.12
++    # At the configured prior and thresholds, a fresh voxel takes 11
++    # uncompeted ray traversals to become free (.49 took 22).
++    p_miss: 0.48
++    p_free: 0.499
++    p_occ: 0.85
++    p_hit: 0.9
++    p_max: 0.98
++    unk_thresh: 1.0
+diff --git a/hku_super/config/super_planner_repair_4ms.yaml b/hku_super/config/super_planner_repair_4ms.yaml
+new file mode 100644
+index 0000000..8fd7415
+--- /dev/null
++++ b/hku_super/config/super_planner_repair_4ms.yaml
+@@ -0,0 +1,186 @@
++# Versioned small-square tracking-envelope validation; not the original profile.
++# Common 2 m/s SITL planner profile. Use a sliding local map and retain the
++# configured mission goal while generating bounded local trajectories.
++# Schedule the splice later than the allowed computation budget.
++fsm:
++  click_goal_en: true
++  click_goal_topic: /planning/click_goal
++  click_height: -10.0
++  click_yaw_en: true
++  replan_rate: 10.0
++  cmd_topic: /planning/pos_cmd
++  mpc_cmd_topic: /planning_cmd/poly_traj
++  timer_en: true
++super_planner:
++  guide_cache_en: false
++  handover_policy: splice
++  fixed_goal_altitude: true
++  stop_at_trajectory_end: true
++  perception_slow_vel: 0.9
++  perception_unknown_ratio: 0.80
++  debug_audit_period_s: 0.0
++  traj_clearance_check_mode: 2
++  traj_clearance_dt: 0.05
++  # Only when a newly observed obstacle rules out a 5 m/s^3 cruise stop.
++  # Matches the GUIDED position controller's WP_JERK limit.
++  emergency_max_jerk: 30.0
++  guide_cache_max_age: 1.0
++  backup_traj_en: false
++  detailed_log_en: false
++  visualization_en: false
++  use_fov_cut: false
++  print_log: false
++  visual_process: false
++  frontend_in_known_free: false
++  goal_yaw_en: false
++  goal_pva_en: true
++  corridor_bound_dis: 0.56
++  corridor_line_max_length: 1.0
++  safe_corridor_line_max_length: 6.0
++  iris_iter_num: 2
++  obs_skip_num: 2
++  replan_forward_dt: 0.15
++  replan_time_limit: 0.12
++  planning_horizon: 12.0
++  sensing_horizon: -1
++  receding_dis: 1.0
++  # Repair profile: 0.225 m physical body + 0.20 m observed tracking budget
++  # + 0.025 m voxel-face reserve. Original score radius stays 0.225 m.
++  # This envelope requires geometric feasibility; original dense routes may not fit.
++  robot_r: 0.45
++  yaw_dot_max: 3.0
++  yaw_tangent_tracking: true
++  mpc_horizon: 15
++  astar_time_limit: 0.12
++traj_opt:
++  switch:
++    save_log_en: false
++    print_optimizer_log: false
++  boundary:
++    max_vel: 4.0
++    max_acc: 6.0
++    max_jerk: 10.0
++    max_omg: 2.5
++    max_acc_thr: 17.0
++    min_acc_thr: 6.0
++    penna_margin: 0.05
++  exp_traj:
++    pos_constraint_type: 1
++    energy_cost_type: 4
++    block_energy_cost: false
++    opt_accuracy: 5.0e-06
++    scale_factor: 1.0
++    integral_reso: 15
++    smooth_eps: 0.01
++    penna_t: 10000000.0
++    penna_pos: 5000000000.0
++    # Prefer the middle of the existing legal corridor at each sample.
++    corridor_center_weight: 45.0
++    penna_vel: 500000000.0
++    penna_acc: 500000000.0
++    penna_jerk: 50000000.0
++    penna_attract: 500000000.0
++    penna_omg: -1
++    penna_thr: -1
++  backup_traj:
++    uniform_time_en: true
++    pos_constraint_type: 2
++    piece_num: 2
++    energy_cost_type: 4
++    block_energy_cost: true
++    opt_accuracy: 1.0e-05
++    scale_factor: 1.0
++    integral_reso: 12
++    smooth_eps: 0.01
++    penna_t: 100.0
++    penna_ts: 10000000.0
++    penna_pos: 10000000000.0
++    penna_vel: 100000000.0
++    penna_acc: 100000000.0
++    penna_jerk: -1000000.0
++    penna_omg: -1
++    penna_thr: -1
++  flatness:
++    mass: 1.63
++    dh: 0.35
++    dv: 0.35
++    cp: 0.001
++    v_eps: 0.0001
++    grav: 9.81
++astar:
++  map_voxel_num:
++  - 480
++  - 480
++  - 60
++  visual_process: false
++  allow_diag: true
++  heu_type: 2
++  debug_visualization_en: false
++rog_map:
++  resolution: 0.05
++  inflation_resolution: 0.1
++  inflation_step: 1
++  one_step_diagonals: false
++  unk_inflation_en: false
++  unk_inflation_step: 0
++  map_size:
++  - 24
++  - 24
++  - 6
++  fix_map_origin:
++  - 0
++  - 0
++  - 2.0
++  frontier_extraction_en: false
++  # ROG-Map aligns these planes to its voxels and applies its inflation margin.
++  virtual_ceil_height: 3.15
++  virtual_ground_height: 0.65
++  load_pcd_en: false
++  map_sliding:
++    enable: true
++    threshold: 2.5
++  esdf:
++    enable: false
++    resolution: 0.1
++    local_update_box:
++    - 5
++    - 5
++    - 3
++  ros_callback:
++    enable: true
++    cloud_topic: /lio/cloud_world
++    odom_topic: /lio/robo/odom
++    ray_origin_odom_topic: /lio/odom
++    odom_timeout: 0.5
++  visualization:
++    enable: false
++    use_dynamic_reconfigure: false
++    time_rate: 2
++    frame_rate: 0
++    range:
++    - 15
++    - 15
++    - 4
++    frame_id: world
++    pub_unknown_map_en: false
++  intensity_thresh: -10
++  point_filt_num: 1
++  raycasting:
++    enable: true
++    batch_update_size: 1
++    local_update_box:
++    - 100
++    - 100
++    - 5
++    ray_range:
++    - 0.5
++    - 100
++    p_min: 0.12
++    # At the configured prior and thresholds, a fresh voxel takes 11
++    # uncompeted ray traversals to become free (.49 took 22).
++    p_miss: 0.48
++    p_free: 0.499
++    p_occ: 0.85
++    p_hit: 0.9
++    p_max: 0.98
++    unk_thresh: 1.0
+diff --git a/hku_super/rog_map/CMakeLists.txt b/hku_super/rog_map/CMakeLists.txt
+index d3259db..6f5959c 100644
+--- a/hku_super/rog_map/CMakeLists.txt
++++ b/hku_super/rog_map/CMakeLists.txt
+@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_BUILD_TYPE "Release")
+ set(CMAKE_CXX_FLAGS "-O3 -Wall -g -fPIC")
+ add_compile_options(-DQT_NO_VERSION_TAGGING)
+-add_compile_options(-Werror=unused-variable)
++add_compile_options(-Wno-error=unused-variable) # Local GCC 15 / Eigen 5 compatibility
+ add_compile_options(-Werror=return-type)
+ 
+ # reduce warning
+diff --git a/hku_super/super_planner/include/fsm/fsm.h b/hku_super/super_planner/include/fsm/fsm.h
+index f2b9788..772f8dc 100644
+--- a/hku_super/super_planner/include/fsm/fsm.h
++++ b/hku_super/super_planner/include/fsm/fsm.h
+@@ -31,6 +31,8 @@
+ #include <fmt/color.h>
+ #include <cereal/archives/binary_file_handler.hpp>
+ #include <fsm/config.hpp>
++#include <fsm/recovery_policy.hpp>
++#include <chrono>
+ #include <super_core/super_planner.h>
+ 
+ 
+@@ -96,6 +98,20 @@ namespace fsm {
+ 
+ 
+         std::atomic<MACHINE_STATE> machine_state_{INIT};
++        std::atomic<RecoveryState> recovery_state_{RecoveryState::PLANNING};
++        RestRetryGate rest_retry_;
++
++        static double recoveryClock() {
++            return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++        }
++
++        void setRecoveryState(RecoveryState state) {
++            if (terminalRecoveryState(recovery_state_.load())) return;
++            recovery_state_.store(recoveryTransition(recovery_state_.load(), state));
++            publishRecoveryStatus();
++        }
++
++        virtual void publishRecoveryStatus() {}
+ 
+ 
+     public:
+diff --git a/hku_super/super_planner/include/fsm/recovery_policy.hpp b/hku_super/super_planner/include/fsm/recovery_policy.hpp
+new file mode 100644
+index 0000000..e207cf0
+--- /dev/null
++++ b/hku_super/super_planner/include/fsm/recovery_policy.hpp
+@@ -0,0 +1,46 @@
++#pragma once
++
++#include <algorithm>
++#include <cmath>
++
++namespace fsm {
++    enum class RecoveryState { PLANNING, TRACKING, HOLDING_REPLAN, UNSAFE_STOP, REPLAN_TIMEOUT };
++
++    inline bool terminalRecoveryState(RecoveryState state) {
++        return state == RecoveryState::UNSAFE_STOP || state == RecoveryState::REPLAN_TIMEOUT;
++    }
++
++    inline RecoveryState recoveryTransition(RecoveryState current, RecoveryState next) {
++        return terminalRecoveryState(current) ? current : next;
++    }
++
++    inline const char *recoveryStateName(RecoveryState state) {
++        switch (state) {
++            case RecoveryState::PLANNING: return "PLANNING";
++            case RecoveryState::TRACKING: return "TRACKING";
++            case RecoveryState::HOLDING_REPLAN: return "HOLDING_REPLAN";
++            case RecoveryState::UNSAFE_STOP: return "UNSAFE_STOP";
++            case RecoveryState::REPLAN_TIMEOUT: return "REPLAN_TIMEOUT";
++        }
++        return "UNSAFE_STOP";
++    }
++
++    inline RecoveryState brakeDisposition(bool verified) {
++        return verified ? RecoveryState::HOLDING_REPLAN : RecoveryState::UNSAFE_STOP;
++    }
++
++    class RestRetryGate {
++        double started_{-1.0};
++        double next_attempt_{-1.0};
++    public:
++        void reset() { started_ = next_attempt_ = -1.0; }
++        void onWaitForGoal() { reset(); }
++        bool allow(double now, double rate) {
++            if (started_ < 0.0) started_ = now;
++            if (now < next_attempt_) return false;
++            next_attempt_ = now + 1.0 / std::max(1.0, std::isfinite(rate) ? rate : 1.0);
++            return true;
++        }
++        bool expired(double now) const { return started_ >= 0.0 && now - started_ >= 8.0; }
++    };
++}
+diff --git a/hku_super/super_planner/include/ros_interface/ros2/fsm_ros2.hpp b/hku_super/super_planner/include/ros_interface/ros2/fsm_ros2.hpp
+index adddd70..ed761b6 100644
+--- a/hku_super/super_planner/include/ros_interface/ros2/fsm_ros2.hpp
++++ b/hku_super/super_planner/include/ros_interface/ros2/fsm_ros2.hpp
+@@ -38,6 +38,7 @@
+ #include "mars_quadrotor_msgs/msg/position_command.hpp"
+ #include "mars_quadrotor_msgs/msg/polynomial_trajectory.hpp"
+ #include "std_msgs/msg/float32.hpp"
++#include "std_msgs/msg/string.hpp"
+ 
+ 
+ namespace fsm {
+@@ -47,11 +48,12 @@ namespace fsm {
+         rclcpp::Publisher<mars_quadrotor_msgs::msg::PositionCommand>::SharedPtr cmd_pub_;
+         rclcpp::Publisher<mars_quadrotor_msgs::msg::PolynomialTrajectory>::SharedPtr mpc_cmd_pub_;
+         rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr path_pub_;
++        rclcpp::Publisher<std_msgs::msg::String>::SharedPtr recovery_status_pub_;
+         rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr goal_sub_;
+         rclcpp::Subscription<mars_quadrotor_msgs::msg::PositionCommand>::SharedPtr goal_pva_sub_;
+         rclcpp::Subscription<std_msgs::msg::Float32>::SharedPtr speed_cap_sub_;
+ 
+-        rclcpp::TimerBase::SharedPtr execution_timer_, replan_timer_, cmd_timer_;
++        rclcpp::TimerBase::SharedPtr execution_timer_, replan_timer_, cmd_timer_, recovery_status_timer_;
+         rclcpp::CallbackGroup::SharedPtr exec_cbk_group_, cmd_cbk_group_;
+ 
+         mars_quadrotor_msgs::msg::PositionCommand pid_cmd_;
+@@ -81,7 +83,15 @@ namespace fsm {
+             path_pub_->publish(path);
+         }
+ 
++        void publishRecoveryStatus() override {
++            if (!recovery_status_pub_) return;
++            std_msgs::msg::String msg;
++            msg.data = recoveryStateName(recovery_state_.load());
++            recovery_status_pub_->publish(msg);
++        }
++
+         void publishPolyTraj() override {
++            if (terminalRecoveryState(recovery_state_.load())) return;
+             mars_quadrotor_msgs::msg::PolynomialTrajectory cmd_traj;
+             getCommittedTrajectory(cmd_traj);
+             mpc_cmd_pub_->publish(cmd_traj);
+@@ -325,6 +335,9 @@ namespace fsm {
+                             cout << YELLOW << " -- [Fsm] PLAN SPEED CAP -> " << msg->data << " m/s" << RESET << endl;
+                         }
+                     });
++            recovery_status_pub_ = nh_->create_publisher<std_msgs::msg::String>(
++                "/super/recovery_status", rclcpp::QoS(1).reliable().transient_local());
++            publishRecoveryStatus();
+             cmd_pub_ = nh_->create_publisher<mars_quadrotor_msgs::msg::PositionCommand>(cfg_.cmd_topic, qos);
+             mpc_cmd_pub_ = nh_->create_publisher<mars_quadrotor_msgs::msg::PolynomialTrajectory>(cfg_.mpc_cmd_topic,
+                                                                                                  qos);
+@@ -369,6 +382,8 @@ namespace fsm {
+             }
+ 
+             if (cfg_.timer_en) {
++                recovery_status_timer_ = nh_->create_wall_timer(
++                    std::chrono::seconds(1), std::bind(&FsmRos2::publishRecoveryStatus, this), exec_cbk_group_);
+                 execution_timer_ = nh_->create_wall_timer(
+                         std::chrono::milliseconds(10),
+                         std::bind(&FsmRos2::mainFsmTimerCallback, this),
+@@ -411,7 +426,7 @@ namespace fsm {
+         }
+ 
+         void pubCmdTimerCallback() {
+-            if (stop) {
++            if (stop || terminalRecoveryState(recovery_state_.load())) {
+                 return;
+             }
+             // /// KEEP PUBLISHING (round 88, patch 9) ///  WHTF-KEEP-PUBLISHING
+@@ -454,7 +469,13 @@ namespace fsm {
+                 bool finished;
+                 planner_ptr_->getOneHeartbeatTime(start_time, finished);
+                 if (finished && (gi_.new_goal || !planner_ptr_->hasCommittedGoalPassage())) {
+-                    ChangeState("MainFsmCallback", closeToGoal(0.25) ? WAIT_GOAL : GENERATE_TRAJ);
++                    if (!planner_ptr_->isCommittedEndpointSafeToHold()) {
++                        setRecoveryState(RecoveryState::UNSAFE_STOP);
++                        ChangeState("UnsafeExpiredEndpoint", EMER_STOP);
++                    } else {
++                        setRecoveryState(RecoveryState::HOLDING_REPLAN);
++                        ChangeState("MainFsmCallback", closeToGoal(0.25) ? WAIT_GOAL : GENERATE_TRAJ);
++                    }
+                 }
+             }
+         }
+diff --git a/hku_super/super_planner/include/super_core/super_planner.h b/hku_super/super_planner/include/super_core/super_planner.h
+index 2fd358a..bac1735 100644
+--- a/hku_super/super_planner/include/super_core/super_planner.h
++++ b/hku_super/super_planner/include/super_core/super_planner.h
+@@ -149,6 +149,9 @@ namespace super_planner {
+                    (velocity.squaredNorm() > 1e-12 || acceleration.squaredNorm() > 1e-12);
+         }
+ 
++        bool hasCommittedTrajectory();
++        bool isCommittedEndpointSafeToHold();
++
+         bool hasCommittedGoalPassage() const {
+             const double passage = last_exp_traj_info_.getGoalPassageTime();
+             return passage >= 0.0 && (!cmd_traj_info_.backupTrajAvilibale() ||
+diff --git a/hku_super/super_planner/src/super_core/fsm.cpp b/hku_super/super_planner/src/super_core/fsm.cpp
+index e37e5df..fb61251 100644
+--- a/hku_super/super_planner/src/super_core/fsm.cpp
++++ b/hku_super/super_planner/src/super_core/fsm.cpp
+@@ -106,13 +106,17 @@ namespace fsm {
+                                                           gi_.goal_v, gi_.goal_a, gi_.via_p, gi_.has_via,
+                                                           &brake_committed);
+         if (ret_code == EMER) {
++            setRecoveryState(RecoveryState::UNSAFE_STOP);
+             ChangeState("ReplanTimerCallback", EMER_STOP);
+         } else if (ret_code == NEW_TRAJ) {
++            setRecoveryState(RecoveryState::HOLDING_REPLAN);
+             ChangeState("ReplanTimerCallback", GENERATE_TRAJ);
+         } else if (ret_code == SUCCESS || ret_code == FINISH) {
+             if (!brake_committed) {
+                 gi_.new_goal = false;
+             }
++            rest_retry_.reset();
++            setRecoveryState(brake_committed ? RecoveryState::HOLDING_REPLAN : RecoveryState::TRACKING);
+             publishPolyTraj();
+         }
+ 
+@@ -168,6 +172,22 @@ namespace fsm {
+                 break;
+             }
+             case GENERATE_TRAJ: {
++                const double now = recoveryClock();
++                if (rest_retry_.expired(now)) {
++                    setRecoveryState(RecoveryState::REPLAN_TIMEOUT);
++                    ChangeState("RestReplanTimeout", EMER_STOP);
++                    return;
++                }
++                if (!rest_retry_.allow(now, cfg_.replan_rate)) return;
++                double start_time = 0.0;
++                bool finished = false;
++                planner_ptr_->getOneHeartbeatTime(start_time, finished);
++                if (finished && planner_ptr_->hasCommittedTrajectory() &&
++                    !planner_ptr_->isCommittedEndpointSafeToHold()) {
++                    setRecoveryState(RecoveryState::UNSAFE_STOP);
++                    ChangeState("UnsafeExpiredEndpoint", EMER_STOP);
++                    return;
++                }
+                 // ARRIVED-THRESHOLD (patch_super_arrived_threshold.py).  0.1 m is below the scale at
+                 // which a rest2rest MINCO problem is degenerate here, so a plan was being restarted
+                 // for a goal the aircraft was already sitting on: 190-264 consecutive
+@@ -188,6 +208,8 @@ namespace fsm {
+                     return;
+                 }
+                 if (retcode == SUCCESS || retcode == FINISH) {
++                    rest_retry_.reset();
++                    setRecoveryState(RecoveryState::TRACKING);
+                     gi_.new_goal = false;
+                     plan_from_rest_ = true;
+                     finish_plan = false;
+@@ -210,7 +232,8 @@ namespace fsm {
+                 break;
+             }
+             case EMER_STOP: {
+-                ChangeState("MainFsmCallback", WAIT_GOAL);
++                // Latched: only the mission owner may terminate/restart after an unsafe stop.
++                // Returning to WAIT_GOAL here would resume publishing the occupied old endpoint.
+                 break;
+             }
+             default:
+@@ -303,6 +326,7 @@ namespace fsm {
+     }
+ 
+     void Fsm::ChangeState(const string &call_func, const MACHINE_STATE &new_state) {
++        if (new_state == WAIT_GOAL) rest_retry_.onWaitForGoal();
+         fmt::print(fg(fmt::color::green), " -- [Fsm]: [{}] change state from [{}] to [{}].\n", call_func,
+                    MACHINE_STATE_STR[int(machine_state_)], MACHINE_STATE_STR[int(new_state)]);
+         machine_state_ = new_state;
+diff --git a/hku_super/super_planner/src/super_core/super_planner.cpp b/hku_super/super_planner/src/super_core/super_planner.cpp
+index f90e6fa..f85f092 100644
+--- a/hku_super/super_planner/src/super_core/super_planner.cpp
++++ b/hku_super/super_planner/src/super_core/super_planner.cpp
+@@ -22,6 +22,7 @@
+ */
+ 
+ #include <super_core/super_planner.h>
++#include <fsm/recovery_policy.hpp>
+ #include <limits>
+ #include <memory>
+ #include <cstdlib>
+@@ -531,9 +532,10 @@ namespace super_planner {
+             bool clear = false;
+             Trajectory stop = recoveryBrake(*map_ptr_, cfg_, cmd_traj_info_.posTraj(), time, blocked, clear);
+             const double duration = stop.getTotalDuration();
+-            if (!clear) {
+-                ros_ptr_->error(" -- [SUPER] COMMITTED-BRAKE: no verified full stop, braking continuously "
++            if (fsm::brakeDisposition(clear) == fsm::RecoveryState::UNSAFE_STOP) {
++                ros_ptr_->error(" -- [SUPER] UNSAFE-STOP: no verified full stop; refusing normal commit "
+                                 "(occupied sample in {:.2f} s).", old_start + blocked - now);
++                return EMER;
+             } else {
+                 ros_ptr_->warn(" -- [SUPER] COMMITTED-BRAKE: replacing occupied path with a {:.2f} s stop "
+                                "(occupied sample in {:.2f} s).", duration, old_start + blocked - now);
+@@ -836,6 +838,28 @@ namespace super_planner {
+         cmd_traj_info_.unlock();
+     }
+ 
++    bool SuperPlanner::hasCommittedTrajectory() {
++        cmd_traj_info_.lock();
++        const bool present = !cmd_traj_info_.empty();
++        cmd_traj_info_.unlock();
++        return present;
++    }
++
++    bool SuperPlanner::isCommittedEndpointSafeToHold() {
++        std::lock_guard<std::mutex> guard(replan_lock_);
++        cmd_traj_info_.lock();
++        const auto &trajectory = cmd_traj_info_.posTraj();
++        const double duration = trajectory.getTotalDuration();
++        bool safe = !trajectory.empty() && std::isfinite(duration) && duration > 0.0;
++        if (safe) {
++            const StatePVAJ end = trajectory.getState(duration);
++            safe = end.allFinite() && end.col(1).norm() <= 1e-3 && end.col(2).norm() <= 1e-3 &&
++                !std::isfinite(firstBlockedBodySample(*map_ptr_, cfg_, trajectory, duration, duration));
++        }
++        cmd_traj_info_.unlock();
++        return safe;
++    }
++
+     Trajectory SuperPlanner::getCommittedPositionTrajectory() {
+         return cmd_traj_info_.posTraj();
+     }
+diff --git a/scripts/check_ground_kinematics.py b/scripts/check_ground_kinematics.py
+new file mode 100644
+index 0000000..6766fb7
+--- /dev/null
++++ b/scripts/check_ground_kinematics.py
+@@ -0,0 +1,41 @@
++#!/usr/bin/env python3
++"""Check recorded native liftoff for position-clamped hidden upward travel."""
++import argparse
++import csv
++import json
++import statistics
++
++
++def liftoff_consistency(rows):
++    if len(rows)<2:raise ValueError('not enough native tap samples')
++    ground=statistics.median(-float(r['pd']) for r in rows[:min(100,len(rows))])
++    hidden=0.;clamped=0;release=None;previous=None
++    for r in rows:
++        t=float(r.get('t_sim_us') or r['t_us'])/1e6
++        z=-float(r['pd']);up=-float(r['vd'])
++        if z>ground+.002:
++            release=dict(time_s=t,height_m=z,up_speed_mps=up);break
++        if previous is not None:
++            dt=t-previous
++            if dt<0 or dt>.02:raise ValueError('discontinuous source data before first liftoff')
++            if abs(z-ground)<=.0001 and up>.1:
++                hidden+=up*dt;clamped+=1
++        previous=t
++    if release is None:raise ValueError('no liftoff in recorded samples')
++    return dict(ground_m=ground,hidden_upward_travel_m=hidden,clamped_rising_samples=clamped,
++                first_release=release,limit_m=.005,ok=hidden<=.005)
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--tap-csv',required=True)
++    parser.add_argument('--output')
++    args=parser.parse_args()
++    with open(args.tap_csv) as stream:result=liftoff_consistency(list(csv.DictReader(stream)))
++    text=json.dumps(result,indent=2)+'\n'
++    if args.output:
++        with open(args.output,'w') as stream:stream.write(text)
++    print(text,end='');return 0 if result['ok'] else 1
++
++
++if __name__=='__main__':raise SystemExit(main())
+diff --git a/scripts/check_sitl_ground_contact.py b/scripts/check_sitl_ground_contact.py
+new file mode 100644
+index 0000000..811605f
+--- /dev/null
++++ b/scripts/check_sitl_ground_contact.py
+@@ -0,0 +1,115 @@
++#!/usr/bin/env python3
++"""Compile the actual patched SITL contact predicate in a small isolated harness.
++
++This checks the changed contact code, not the full vehicle dynamics. Visible
++SITL flights separately verify integration and landing. Requires pinned checkout.
++"""
++import argparse
++from pathlib import Path
++import shutil
++import subprocess
++import tempfile
++
++ROOT=Path(__file__).resolve().parents[1]
++
++
++def contact_source(ardupilot, patched=True):
++    source=subprocess.check_output(['git','show','HEAD:libraries/SITL/SIM_Aircraft.cpp'],
++                                   cwd=ardupilot,text=True)
++    if patched:
++        with tempfile.TemporaryDirectory(prefix='ground-contact-source-') as tmp:
++            target=Path(tmp)/'libraries/SITL/SIM_Aircraft.cpp'
++            target.parent.mkdir(parents=True);target.write_text(source)
++            subprocess.run(['patch','-s','-p1','-i',str(ROOT/'sim/patches/ardupilot-ground-contact.patch')],
++                           cwd=tmp,check=True)
++            source=target.read_text()
++    start=source.index('    // Physical contact uses' if patched else '    // constrain height to the ground')
++    end=source.index('        // get speed of ground movement',start)
++    # Execute the production contact prefix and NO_MOVEMENT branch unchanged.
++    body=source.split('case GROUND_BEHAVIOR_NO_MOVEMENT:',1)[1].split('case GROUND_BEHAVIOR_FWD_ONLY:',1)[0]
++    fragment=source[start:end]+'float yaw_rate=0; const Vector3f gnd_movement;\n'+body.replace('break;','')+'    }\n'
++    hagl=source.split('float Aircraft::hagl() const\n{',1)[1].split('\n}',1)[0]
++    classification=source.split('bool Aircraft::on_ground() const\n{',1)[1].split('\n}',1)[0]
++    return fragment,hagl,classification
++
++
++def check(ardupilot, patched=True):
++    fragment,hagl,classification=contact_source(ardupilot,patched)
++    harness=r'''#include <cmath>
++#include <cstdio>
++#include <cstdint>
++#define GCS_SEND_TEXT(...) ((void)0)
++namespace AP_HAL { static uint32_t millis() { return 0; } }
++struct Vector3f {
++    float x=0,y=0,z=0;
++    void zero() { x=y=z=0; }
++};
++struct Dcm {
++    float r=.2f,p=-.3f,y=.4f;
++    void to_euler(float *a,float *b,float *c) { *a=r;*b=p;*c=y; }
++    void from_euler(float a,float b,float c) { r=a;p=b;y=c; }
++};
++struct Aircraft {
++    struct { double z; } position;
++    struct { int alt; } home;
++    float ground_level,frame_height,offset;
++    Vector3f velocity_ef,gyro;
++    Dcm dcm;
++    bool use_smoothing=false;
++    float delta_time=.000833f;
++    uint32_t last_ground_contact_ms=0;
++    float ground_height_difference() const { return offset; }
++    float hagl() const {
++HAGL
++    }
++    bool on_ground() const {
++CLASSIFICATION
++    }
++    double plane() const { return -(ground_level + frame_height - home.alt * 0.01f + ground_height_difference()); }
++    void constrain(bool was_on_ground=true) { CONTACT }
++};
++int main() {
++    int failures=0,checks=0;
++    for (int home : {0,10000,58400}) for (float offset : {0.0f,0.025f,-0.04f}) {
++        Aircraft a; a.home.alt=home; a.ground_level=home*.01f; a.frame_height=.1f; a.offset=offset;
++        double plane=a.plane();
++        a.position.z=plane; a.constrain(); ++checks;
++        if (a.position.z!=plane) ++failures;
++        a.velocity_ef={1,2,3};a.gyro={1,2,3};a.dcm={.2f,-.3f,.4f};
++        a.position.z=plane+.02; a.constrain(); ++checks;
++        if (a.position.z!=plane || a.velocity_ef.z!=0 || a.velocity_ef.x!=0 || a.velocity_ef.y!=0 ||
++            a.dcm.r!=0 || a.dcm.p!=0 || a.dcm.y!=.4f || a.gyro.x!=0 || !a.use_smoothing) ++failures;
++        a.position.z=plane-.0005; bool classified=a.on_ground(); a.constrain(); ++checks;
++        if (!classified || a.position.z!=plane-.0005) ++failures;
++        a.position.z=plane-.00001*.000833; double micro=a.position.z;
++        a.constrain(); ++checks;
++        if (a.position.z!=micro || a.position.z>=plane) ++failures;
++        a.position.z=plane; float up=0; double integrated=0; const float dt=.000833f;
++        for (int i=0;i<700;++i) {
++            up+=2*dt; integrated+=double(up*dt); a.position.z-=double(up*dt); a.constrain();
++        }
++        ++checks;
++        if (std::abs((plane-a.position.z)-integrated)>1e-10) ++failures;
++    }
++    std::printf("contact predicate checks=%d failures=%d\n",checks,failures);
++    return failures ? 1 : 0;
++}
++'''
++    harness='#include <initializer_list>\n'+harness.replace('HAGL',hagl).replace('CLASSIFICATION',classification).replace('CONTACT',fragment)
++    compiler=shutil.which('g++')
++    if compiler is None:raise RuntimeError('C++ compiler is required')
++    with tempfile.TemporaryDirectory(prefix='ground-contact-test-') as tmp:
++        cpp=Path(tmp)/'contact.cpp';binary=Path(tmp)/'contact';cpp.write_text(harness)
++        subprocess.run([compiler,'-std=c++17','-O0',str(cpp),'-o',str(binary)],check=True)
++        return subprocess.run([str(binary)],capture_output=True,text=True)
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--ardupilot',type=Path,default=ROOT/'.build/ardupilot')
++    parser.add_argument('--unpatched',action='store_true')
++    args=parser.parse_args();result=check(args.ardupilot,not args.unpatched)
++    print(result.stdout,end='');return result.returncode
++
++
++if __name__=='__main__':raise SystemExit(main())
+diff --git a/scripts/fly_hex.sh b/scripts/fly_hex.sh
+index b75180d..6759b9d 100644
+--- a/scripts/fly_hex.sh
++++ b/scripts/fly_hex.sh
+@@ -17,11 +17,11 @@ export FIRST_HOLD_S=${FIRST_HOLD_S:-0}
+ export FAST_STARTUP=${FAST_STARTUP:-1}
+ export SITL_MODEL="${SITL_MODEL:-x:$SIM_ROOT/models/quad_1630g_250mm.json}"
+ export NAV_LEAD_S=${NAV_LEAD_S:-0}
+-profile_parms=guided_limits_pva_2ms_pos22.parm
+-if [[ ${SUPER_CONFIG##*/} == super_planner_sitl_4ms.yaml ]]; then
+-    profile_parms=guided_limits_pva_4ms_pos26_yaw150.parm
++if [[ -z ${EXTRA_PARMS:-} ]]; then
++    source "$root/scripts/guided_profile.sh"
++    profile_parms=$(stage12_guided_profile "$SUPER_CONFIG")
++    export EXTRA_PARMS="$ARDUPILOT_DIR/params/$profile_parms"
+ fi
+-export EXTRA_PARMS=${EXTRA_PARMS:-"$ARDUPILOT_DIR/params/$profile_parms"}
+ export LIDAR_POINTS=${LIDAR_POINTS:-20000}
+ export TRUTH_SRC=${TRUTH_SRC:-tap}
+ export TAP_FANOUT_DECIMATE=${TAP_FANOUT_DECIMATE:-2}
+diff --git a/scripts/guided_profile.sh b/scripts/guided_profile.sh
+new file mode 100644
+index 0000000..bde6ecf
+--- /dev/null
++++ b/scripts/guided_profile.sh
+@@ -0,0 +1,10 @@
++# Pair each supported planner version with its unchanged FCU limits.
++stage12_guided_profile() {
++    case "${1##*/}" in
++        super_planner_sitl_2ms.yaml|super_planner_repair_2ms.yaml)
++            echo guided_limits_pva_2ms_pos22.parm ;;
++        super_planner_sitl_4ms.yaml|super_planner_repair_4ms.yaml)
++            echo guided_limits_pva_4ms_pos26_yaw150.parm ;;
++        *) echo 'Unknown planner profile: set EXTRA_PARMS explicitly' >&2; return 2 ;;
++    esac
++}
+diff --git a/scripts/make_small_square_world.py b/scripts/make_small_square_world.py
+new file mode 100644
+index 0000000..3a35651
+--- /dev/null
++++ b/scripts/make_small_square_world.py
+@@ -0,0 +1,43 @@
++"""Fixed compact regression scene; original dense-map geometry is not modified."""
++import argparse
++import copy
++from pathlib import Path
++
++import yaml
++
++from make_validation_worlds import avoidance_geometry,render_world
++
++
++def build_small_square(template):
++    world=copy.deepcopy(template)
++    centers=[(3,0),(6,3),(3,6),(0,3),(3,3),
++             (-2,-2),(-2,1),(-2,4),(-2,7),(1,-2),(4,-2),(7,-2),
++             (8,1),(8,4),(8,7),(1,8),(4,8),(7,8)]
++    world['pillars']=[]
++    for (x,y),profile in zip(centers,template['pillars']):
++        pillar=copy.deepcopy(profile);pillar['x']=float(x);pillar['y']=float(y)
++        world['pillars'].append(pillar)
++    world['arena']['walls']={'x':[-3.5,9.5],'y':[-3.5,9.5]}
++    world['mission']={'takeoff_alt':2.,'hold_s':0.,'laps':1,'shape':'rectangle',
++                      'corners':[[6.,0.,2.],[6.,6.,2.],[0.,6.,2.],[0.,0.,2.]]}
++    world['v2']={'mode':'fixed-small-square-regression','cols':6,'pitch':3.,
++                 'eligible_cells':len(centers),'physical_profiles':'unchanged first18 original dense pillars',
++                 'nominal_side_m':6.,'predeclared':True}
++    return world
++
++
++def main():
++    root=Path(__file__).resolve().parents[1]
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output',type=Path,default=root/'sim/worlds/small_square18.yaml')
++    args=parser.parse_args()
++    template=yaml.safe_load((root/'sim/worlds/forest_hex20_dense.yaml').read_text())
++    world=build_small_square(template)
++    check=avoidance_geometry(world,dense_clearance=.35)
++    if not check['route_connected'] or check['local_disconnected_legs']:
++        raise RuntimeError('small-square geometry is not feasible: '+str(check))
++    args.output.write_text(render_world(world))
++    print(str(args.output));print(check)
++
++
++if __name__=='__main__':main()
+diff --git a/scripts/viz_bridge.py b/scripts/viz_bridge.py
+index 668aab3..b6da8df 100644
+--- a/scripts/viz_bridge.py
++++ b/scripts/viz_bridge.py
+@@ -57,7 +57,11 @@ def main() -> int:
+     ap.add_argument("--fcu-topic", default="/fcu/odom")
+     ap.add_argument("--cmd-topic", default="/plan/cmd")
+     ap.add_argument("--max-points", type=int, default=8000, help="points kept per path")
++    ap.add_argument("--publish-hz", type=float, default=10.0,
++                    help="full-path display rate; 0 keeps legacy per-message publication")
+     args = ap.parse_args()
++    if not math.isfinite(args.publish_hz) or args.publish_hz < 0:
++        ap.error("--publish-hz must be finite and nonnegative")
+ 
+     import rclpy
+     from geometry_msgs.msg import PoseStamped
+@@ -75,6 +79,7 @@ def main() -> int:
+                          durability=DurabilityPolicy.TRANSIENT_LOCAL)
+ 
+     paths = {}
++    dirty = set()
+ 
+     def path_for(name):
+         if name not in paths:
+@@ -90,6 +95,20 @@ def main() -> int:
+ 
+     pubs = {n: pub_for(n) for n in ("truth_path", "lio_path", "fcu_path", "plan_path", "plan_pose")}
+ 
++    def updated(name):
++        if args.publish_hz == 0:
++            pubs[name].publish(paths[name])
++        else:
++            dirty.add(name)
++
++    def publish_paths():
++        for name in tuple(dirty):
++            pubs[name].publish(paths[name])
++        dirty.clear()
++
++    if args.publish_hz > 0:
++        node.create_timer(1.0 / args.publish_hz, publish_paths)
++
+     def on_odom(name):
+         def _cb(msg: Odometry):
+             p = path_for(name)
+@@ -102,7 +121,7 @@ def main() -> int:
+             if len(p.poses) > args.max_points:
+                 del p.poses[: len(p.poses) - args.max_points]
+             p.header.stamp = msg.header.stamp
+-            pubs[name].publish(p)
++            updated(name)
+         return _cb
+ 
+     def on_cmd(msg: PositionCommand):
+@@ -121,7 +140,7 @@ def main() -> int:
+         if len(p.poses) > args.max_points:
+             del p.poses[: len(p.poses) - args.max_points]
+         p.header.stamp = msg.header.stamp
+-        pubs["plan_path"].publish(p)
++        updated("plan_path")
+ 
+     node.create_subscription(Odometry, args.truth_topic, on_odom("truth_path"), best_effort)
+     node.create_subscription(Odometry, args.lio_topic, on_odom("lio_path"), best_effort)
+diff --git a/scripts/write_manifest.py b/scripts/write_manifest.py
+index 7c4dc76..d312ed1 100644
+--- a/scripts/write_manifest.py
++++ b/scripts/write_manifest.py
+@@ -67,6 +67,9 @@ def main():
+             "WS_SUPER", "LIO_WS", "ARDUPILOT_ROOT", "LIO_LOGS", "CALIB_FILE", "MID360_PATTERN",
+             "PLANNER", "SUPER_CONFIG", "WORLD_NAME", "WAYPOINTS", "LAPS", "Z_M", "BRIDGE_FIELDS",
+             "NAV_LEAD_S", "NAV_GATE_MPS", "NAV_SKIP_MAX", "LIDAR_POINTS", "GEOFENCE_M",
++            "STAGE12_IMU_WORKER", "STAGE12_RAYCAST_CPU_PULSE_MS", "STAGE12_RAYCAST_CPU_PULSE_INDEX",
++            "STAGE12_SENSOR_PUBLICATION_MODE", "STAGE12_SENSOR_TRANSPORT", "STAGE12_IMU_BOUNDARY_DIAGNOSTICS",
++            "STAGE12_TRUTH_PUBLICATION_MODE", "STAGE12_TRUTH_TRANSPORT", "STAGE12_TRUTH_BOUNDARY_DIAGNOSTICS",
+             "TRUTH_SRC", "TAP_FANOUT_DECIMATE", "SUPER_SITL_TILT_LEAD_S",
+             "PASS_BY_M", "PASS_BY_LONG_M", "PRE_GOAL_M", "ARRIVE_M", "FINAL_ARRIVE_M",
+             "ADVANCE_LOOKAHEAD_S", "ADVANCE_MARGIN_M", "DISPATCH_LOOKAHEAD",
+@@ -75,6 +78,15 @@ def main():
+             "REF_GOV_ALONG", "REF_MAX_MPS", "REPLAN_RATE",
+             "GOAL_PVA", "CORNER_MODE", "CORNER_SPEED", "CORNER_SPEED_LIST", "SETTLE_S",
+             "SETTLE_SPEED", "HOLD_S", "WARMUP_SECS", "EXTRA_PARMS")}
++    for key,default in [('STAGE12_IMU_WORKER','1'),('STAGE12_RAYCAST_CPU_PULSE_MS','0'),
++                        ('STAGE12_RAYCAST_CPU_PULSE_INDEX','320'),
++                        ('STAGE12_SENSOR_PUBLICATION_MODE','ASYNCHRONOUS'),
++                        ('STAGE12_SENSOR_TRANSPORT','udp_loopback'),
++                        ('STAGE12_TRUTH_PUBLICATION_MODE','ASYNCHRONOUS'),
++                        ('STAGE12_TRUTH_TRANSPORT','udp_loopback'),
++                        ('STAGE12_TRUTH_BOUNDARY_DIAGNOSTICS','0'),
++                        ('STAGE12_IMU_BOUNDARY_DIAGNOSTICS','0')]:
++        env[key]=os.environ.get(key,default)
+ 
+     # the planner binary actually run (the built fsm_node), and the config it reads
+     fsm = os.path.join(env.get("WS_SUPER") or "", "install/super_planner/lib/super_planner/fsm_node")
+diff --git a/setup/patch_ardupilot_tap.sh b/setup/patch_ardupilot_tap.sh
+index 7fe24ba..b27e8e1 100644
+--- a/setup/patch_ardupilot_tap.sh
++++ b/setup/patch_ardupilot_tap.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# Build the pinned SITL with its model-state export and Guided tilt feed-forward.
++# Build the pinned SITL with native export, Guided tilt lead and physical ground contact.
+ set -euo pipefail
+ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ . "$here/env.sh"
+@@ -7,6 +7,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ patches=(
+   "$SIM_ROOT/legacy/apm-0001-sitl-truth-tap.patch"
+   "$SIM_ROOT/patches/ardupilot-guided-tilt-lead.patch"
++  "$SIM_ROOT/patches/ardupilot-ground-contact.patch"
+ )
+ binary="$ARDUPILOT_ROOT/build/sitl/bin/arducopter"
+ destination="$binary.tap-patched"
+diff --git a/sim/config/sensor_udp_loopback.xml b/sim/config/sensor_udp_loopback.xml
+new file mode 100644
+index 0000000..cacae98
+--- /dev/null
++++ b/sim/config/sensor_udp_loopback.xml
+@@ -0,0 +1,20 @@
++<?xml version="1.0" encoding="UTF-8" ?>
++<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
++  <transport_descriptors>
++    <transport_descriptor>
++      <transport_id>stage12_sensor_udp_loopback</transport_id>
++      <type>UDPv4</type>
++      <interfaceWhiteList>
++        <address>127.0.0.1</address>
++      </interfaceWhiteList>
++    </transport_descriptor>
++  </transport_descriptors>
++  <participant profile_name="stage12_sensor_udp_loopback" is_default_profile="true">
++    <rtps>
++      <userTransports>
++        <transport_id>stage12_sensor_udp_loopback</transport_id>
++      </userTransports>
++      <useBuiltinTransports>false</useBuiltinTransports>
++    </rtps>
++  </participant>
++</profiles>
+diff --git a/sim/legacy/truth_rx.py b/sim/legacy/truth_rx.py
+index fcf6557..66b5efc 100644
+--- a/sim/legacy/truth_rx.py
++++ b/sim/legacy/truth_rx.py
+@@ -272,6 +272,10 @@ class RosSink:
+     """
+ 
+     def __init__(self, clock_hz=50.0, odom_hz=100.0, rtf_hz=1.0):
++        sys.path.insert(0,os.path.join(_REPO,'sim','src'))
++        from truth_transport import configure_truth_transport,inspect_truth_transport
++        self.transport_config=configure_truth_transport()
++        print('ROS truth transport: '+str(self.transport_config),flush=True)
+         import rclpy
+         from rclpy.node import Node
+         from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+@@ -297,6 +301,7 @@ class RosSink:
+         self.pub_rtf = self.node.create_publisher(Float32, "/sim/rtf", 10)
+         self.pub_odom = self.node.create_publisher(Odometry, "/sim/truth/odom", qos)
+         self.tf = TransformBroadcaster(self.node)
++        self.transport_evidence=inspect_truth_transport()
+         self.clock_period_us = int(1e6 / clock_hz)
+         self.odom_period_us = int(1e6 / odom_hz)
+         self.rtf_period_us = int(1e6 / rtf_hz)
+@@ -580,10 +585,24 @@ def main() -> int:
+     t_start_wall = time.monotonic()
+     last_progress = time.monotonic()
+     last_note = 0.0
++    operations = dict(recv=sock.recvfrom, parse=parse, stats_add=stats.add,
++                      csv_write=None if csv is None else csv.write,
++                      fan_send=None if fan is None else fan.sendto)
++    boundary = None
++    if os.environ.get('STAGE12_TRUTH_BOUNDARY_DIAGNOSTICS') == '1':
++        if not args.csv:
++            raise ValueError('truth boundary diagnostics require --csv')
++        sys.path.insert(0, os.path.join(_REPO, 'sim', 'src'))
++        from truth_diagnostics import attach
++        operations, boundary = attach(args.csv+'.truth-boundaries.json', operations, sink,
++            metadata=dict(raw_address=list(sock.getsockname()),fanout_port=args.fanout,
++                          fanout_decimate=args.fanout_decimate,
++                          truth_transport=None if sink is None else sink.transport_evidence,
++                          receive_buffer_bytes=sock.getsockopt(socket.SOL_SOCKET,socket.SO_RCVBUF)))
+     try:
+         while True:
+             try:
+-                data, _ = sock.recvfrom(2048)
++                data, _ = operations['recv'](2048)
+             except socket.timeout:
+                 now = time.monotonic()
+                 if stats.n == 0 and now - last_note >= 2.0:
+@@ -607,21 +626,21 @@ def main() -> int:
+                     print("\nstop requested (while the tap was silent)", flush=True)
+                     break
+                 continue
+-            s = parse(data.decode("ascii", "replace").strip())
++            s = operations['parse'](data.decode("ascii", "replace").strip())
+             if s is None:
+                 stats.bad_lines += 1
+                 continue
+-            stats.add(s)
++            operations['stats_add'](s)
+             if fan is not None:
+                 fan_seen += 1
+                 if fan_seen % max(1, args.fanout_decimate) == 0:
+                     try:
+-                        fan.sendto(data, fan_addr)
++                        operations['fan_send'](data, fan_addr)
+                         fanned += 1
+                     except OSError:
+                         pass
+             if csv is not None:
+-                csv.write("%d,%d,%s,%s,%s,%d\n" % (
++                operations['csv_write']("%d,%d,%s,%s,%s,%d\n" % (
+                     s.t_us, s.instance,
+                     ",".join("%.6f" % x for x in s.p_ned),
+                     ",".join("%.6f" % x for x in s.v_ned),
+@@ -656,6 +675,11 @@ def main() -> int:
+         sock.close()
+         if fan is not None:
+             fan.close()
++        if boundary is not None:
++            try:
++                boundary.close()
++            except Exception as exc:
++                print('WARNING: cannot finish optional truth boundaries: '+str(exc),flush=True)
+ 
+     if csv is not None:
+         csv.close()
+diff --git a/sim/patches/ardupilot-ground-contact.patch b/sim/patches/ardupilot-ground-contact.patch
+new file mode 100644
+index 0000000..d6ef8cb
+--- /dev/null
++++ b/sim/patches/ardupilot-ground-contact.patch
+@@ -0,0 +1,22 @@
++--- a/libraries/SITL/SIM_Aircraft.cpp
+++++ b/libraries/SITL/SIM_Aircraft.cpp
++@@ -768,13 +768,16 @@
++     // airspeed
++     update_eas_airspeed();
++ 
++-    // constrain height to the ground
++-    if (on_ground()) {
+++    // Physical contact uses the same represented plane as the clamp below.
+++    // on_ground() has a 1 mm classification tolerance: using it here pins
+++    // small upward integration steps while upward velocity keeps accumulating.
+++    const double contact_ground_z = -(ground_level + frame_height - home.alt * 0.01f + ground_height_difference());
+++    if (position.z >= contact_ground_z) {
++         if (!was_on_ground && AP_HAL::millis() - last_ground_contact_ms > 1000) {
++             GCS_SEND_TEXT(MAV_SEVERITY_INFO, "SIM Hit ground at %f m/s", velocity_ef.z);
++             last_ground_contact_ms = AP_HAL::millis();
++         }
++-        position.z = -(ground_level + frame_height - home.alt * 0.01f + ground_height_difference());
+++        position.z = contact_ground_z;
++ 
++         // get speed of ground movement (for ship takeoff/landing)
++         float yaw_rate = 0;
+diff --git a/sim/src/imu_boundary_probe.py b/sim/src/imu_boundary_probe.py
+new file mode 100644
+index 0000000..3417e1f
+--- /dev/null
++++ b/sim/src/imu_boundary_probe.py
+@@ -0,0 +1,104 @@
++"""Opt-in bounded stage timings; no I/O on the sensor's live sample paths."""
++import atexit
++import copy
++import functools
++import gc
++import json
++import os
++from pathlib import Path
++import threading
++import time
++
++
++class Probe:
++    def __init__(self,path,threshold_ms=50,max_events=8):
++        self.path=Path(path);self.threshold_ms=threshold_ms;self.max_events=max_events
++        self.stages={};self.active={};self.last_input=None
++        self.inputs=dict(count=0,max_gap_ms=0.0,largest=[])
++        self.garbage=[];self.gc_start=None;self.closed=False
++        self.lock=threading.RLock()
++        self.metadata=dict(pid=os.getpid(),monotonic_ns=time.monotonic_ns(),time_ns=time.time_ns(),
++                           affinity=sorted(os.sched_getaffinity(0)),threshold_ms=threshold_ms,
++                           max_events_per_stage=max_events,
++                           sensor_publication_mode=os.environ.get('STAGE12_SENSOR_PUBLICATION_MODE'),
++                           rmw_publication_mode=os.environ.get('RMW_FASTRTPS_PUBLICATION_MODE'),
++                           rmw_qos_from_xml=os.environ.get('RMW_FASTRTPS_USE_QOS_FROM_XML'))
++        gc.callbacks.append(self._gc);atexit.register(self.close)
++
++    def _keep(self,items,event,key='wall_ms'):
++        items.append(event);items.sort(key=lambda x:x[key],reverse=True)
++        del items[self.max_events:]
++
++    def wrap(self,name,function,source=None):
++        @functools.wraps(function)
++        def measured(*args,**kwargs):
++            if source=='input' and args:self.input(args[0])
++            tid=threading.get_native_id()
++            wall=time.monotonic_ns();cpu=time.thread_time_ns()
++            stamp=int(args[0]) if source=='first' and args else None
++            with self.lock:
++                recording=not self.closed
++                previous=self.active.get(tid)
++                if recording:self.active[tid]=dict(stage=name,start_ns=wall,source_us=stamp)
++            try:
++                return function(*args,**kwargs)
++            finally:
++                end=time.monotonic_ns();elapsed=(end-wall)/1e6
++                elapsed_cpu=(time.thread_time_ns()-cpu)/1e6
++                with self.lock:
++                    if recording and not self.closed:
++                        state=self.stages.setdefault(name,dict(calls=0,max_wall_ms=0.0,over_threshold=0,largest=[]))
++                        state['calls']+=1;state['max_wall_ms']=max(state['max_wall_ms'],elapsed)
++                        if elapsed>self.threshold_ms:state['over_threshold']+=1
++                        if len(state['largest'])<self.max_events or elapsed>state['largest'][-1]['wall_ms']:
++                            self._keep(state['largest'],dict(start_ns=wall,end_ns=end,wall_ms=elapsed,
++                                thread_cpu_ms=elapsed_cpu,tid=tid,source_us=stamp,last_input=self.last_input,
++                                other_active={str(k):dict(v) for k,v in self.active.items() if k!=tid}))
++                        if previous is None:self.active.pop(tid,None)
++                        else:self.active[tid]=previous
++        return measured
++
++    def input(self,data):
++        now=time.monotonic_ns()
++        try:
++            stamp=int(data[1]) if isinstance(data,tuple) else int(float(data.split(None,3)[2]))
++        except (ValueError,IndexError):return
++        with self.lock:
++            if self.closed:return
++            old=self.last_input;self.inputs['count']+=1
++            if old is not None:
++                gap=(now-old['monotonic_ns'])/1e6
++                self.inputs['max_gap_ms']=max(self.inputs['max_gap_ms'],gap)
++                if len(self.inputs['largest'])<self.max_events or gap>self.inputs['largest'][-1]['gap_ms']:
++                    self._keep(self.inputs['largest'],dict(gap_ms=gap,before_source_us=old['source_us'],
++                        after_source_us=stamp,start_ns=old['monotonic_ns'],end_ns=now),key='gap_ms')
++            self.last_input=dict(monotonic_ns=now,source_us=stamp)
++
++    def _gc(self,phase,info):
++        with self.lock:
++            if self.closed:return
++            if phase=='start':
++                self.gc_start=(time.monotonic_ns(),time.thread_time_ns(),threading.get_native_id())
++            elif self.gc_start is not None:
++                wall,cpu,tid=self.gc_start;self.gc_start=None
++                event=dict(start_ns=wall,end_ns=time.monotonic_ns(),tid=tid,generation=info.get('generation'),
++                    thread_cpu_ms=(time.thread_time_ns()-cpu)/1e6,collected=info.get('collected'))
++                event['wall_ms']=(event['end_ns']-wall)/1e6
++                if len(self.garbage)<self.max_events or event['wall_ms']>self.garbage[-1]['wall_ms']:
++                    self._keep(self.garbage,event)
++
++    def summary(self):
++        with self.lock:
++            return copy.deepcopy(dict(metadata=self.metadata,stages=self.stages,input=self.inputs,gc=self.garbage))
++
++    def close(self):
++        with self.lock:
++            if self.closed:return
++            self.closed=True
++            snapshot=self.summary()
++        if self._gc in gc.callbacks:gc.callbacks.remove(self._gc)
++        atexit.unregister(self.close)
++        try:
++            self.path.write_text(json.dumps(snapshot,indent=2)+'\n')
++        except OSError as exc:
++            print('WARNING: cannot write optional IMU boundary diagnostics: '+str(exc),flush=True)
+diff --git a/sim/src/imu_delivery.py b/sim/src/imu_delivery.py
+new file mode 100644
+index 0000000..c80b68e
+--- /dev/null
++++ b/sim/src/imu_delivery.py
+@@ -0,0 +1,135 @@
++"""Bounded independent IMU delivery; no fabricated, reordered or interpolated samples."""
++import heapq
++import math
++import queue
++import threading
++import time
++from types import SimpleNamespace
++import numpy as np
++
++
++class ImuDeliveryStats:
++    def __init__(self):
++        self.count=0
++        self.previous=None
++        self.histogram=[0]*2001
++        self.maximum_ms=0.0
++        self.max_source_gap_us=0
++        self.source_over_10=self.source_over_50=0
++        self.over_10=self.over_20=self.over_50=self.non_monotonic=0
++        self.largest=[]
++
++    def observe(self,stamp):
++        now=time.monotonic()
++        self.count+=1
++        if self.previous is not None:
++            wall,old_stamp=self.previous
++            source_gap=int(stamp)-old_stamp
++            self.max_source_gap_us=max(self.max_source_gap_us,source_gap)
++            self.source_over_10+=source_gap>10000
++            self.source_over_50+=source_gap>50000
++            gap=(now-wall)*1000
++            self.maximum_ms=max(self.maximum_ms,gap)
++            self.histogram[min(int(gap/.5),2000)]+=1
++            self.over_10+=gap>10
++            self.over_20+=gap>20
++            self.over_50+=gap>50
++            self.non_monotonic+=stamp<=old_stamp
++            item=(gap,int(old_stamp),int(stamp))
++            if len(self.largest)<8:heapq.heappush(self.largest,item)
++            elif item>self.largest[0]:heapq.heapreplace(self.largest,item)
++        self.previous=(now,int(stamp))
++
++    def summary(self):
++        target=math.ceil(sum(self.histogram)*.99)
++        cumulative=0
++        p99=None
++        for index,count in enumerate(self.histogram):
++            cumulative+=count
++            if target and cumulative>=target:p99=(index+1)*.5;break
++        return dict(published=self.count,max_publish_gap_ms=self.maximum_ms,
++            max_source_gap_us=self.max_source_gap_us,source_gaps_over_10ms=self.source_over_10,
++            source_gaps_over_50ms=self.source_over_50,
++            p99_gap_bucket_upper_ms=p99,gaps_over_10ms=self.over_10,gaps_over_20ms=self.over_20,
++            gaps_over_50ms=self.over_50,non_monotonic_source_stamps=self.non_monotonic,
++            largest_gaps=[dict(gap_ms=g,before_source_us=a,after_source_us=b)
++                          for g,a,b in sorted(self.largest,reverse=True)])
++
++
++class IndependentImu:
++    def __init__(self,sensor,decode,publish,want_hz,decimation,max_queue=4096):
++        self.sensor,self.decode,self.publish=sensor,decode,publish
++        self.want_hz,self.decimation=want_hz,decimation
++        self.queue=queue.Queue(maxsize=max_queue)
++        self.received=self.published=0
++        self.imu_every=self.imu_rate_hz=None
++        self.rate_probe=[]
++        self.previous=None
++        self.error=None
++        self.accepting=True
++        self.state_lock=threading.Lock()
++        self.thread=threading.Thread(target=self._run,name='sim-imu-publisher',daemon=True)
++        self.thread.start()
++
++    def submit(self,data):
++        # Admission and closing share a lock: accepted data must precede the sentinel.
++        with self.state_lock:
++            if not self.accepting:return False
++            try:self.queue.put_nowait(data);return True
++            except queue.Full:
++                self.error=RuntimeError('independent IMU queue full; stopping instead of silently losing samples')
++                self.accepting=False
++                return False
++
++    def _process(self,sample):
++        if sample is None:return
++        stamp,_,_,_,gyro,accel=sample
++        stamp=int(stamp)
++        self.received+=1
++        if self.imu_every is None:
++            self.rate_probe.append(stamp)
++            if len(self.rate_probe)>=40 and self.rate_probe[-1]>self.rate_probe[0]:
++                rate=(len(self.rate_probe)-1)*1e6/(self.rate_probe[-1]-self.rate_probe[0])
++                self.imu_every=self.decimation(rate,self.want_hz)
++                self.imu_rate_hz=rate/self.imu_every
++        if self.previous is None:
++            history=SimpleNamespace(t=np.array([stamp],dtype=np.int64),
++                gyro=np.asarray(gyro,dtype=float)[None,:],accel=np.asarray(accel,dtype=float)[None,:])
++        else:
++            old_stamp,old_gyro,old_accel=self.previous
++            history=SimpleNamespace(t=np.array([old_stamp,stamp],dtype=np.int64),
++                gyro=np.stack([old_gyro,gyro]),accel=np.stack([old_accel,accel]))
++        if self.imu_every is not None and self.received%self.imu_every==0:
++            # Same transform, lever arm, bias and noise. NumPy serializes shared Generator draws;
++            # the concurrent channel interleaving can differ from the legacy scheduling.
++            t,w,a=self.sensor.imu_sample(history,len(history.t)-1)
++            self.publish(t,w,a)
++            self.published+=1
++        self.previous=(stamp,np.asarray(gyro,dtype=float).copy(),np.asarray(accel,dtype=float).copy())
++
++    def _run(self):
++        try:
++            while True:
++                item=self.queue.get()
++                if item is None:break
++                self._process(self.decode(item))
++                if self.error is not None:break
++        except Exception as exc:
++            with self.state_lock:
++                if self.error is None:self.error=exc
++                self.accepting=False
++
++    def check(self):
++        if self.error is not None:raise RuntimeError('independent IMU delivery failed') from self.error
++
++    def close(self):
++        with self.state_lock:
++            self.accepting=False
++        # Do not hold the state lock while waiting for the worker or queue space.
++        if self.thread.is_alive():
++            try:self.queue.put(None,timeout=1)
++            except queue.Full:pass
++            self.thread.join(timeout=3)
++        with self.state_lock:
++            if self.thread.is_alive() and self.error is None:
++                self.error=RuntimeError('independent IMU publisher did not stop')
+diff --git a/sim/src/lidar_imu.py b/sim/src/lidar_imu.py
+index 1feff27..780945f 100644
+--- a/sim/src/lidar_imu.py
++++ b/sim/src/lidar_imu.py
+@@ -41,6 +41,7 @@ import os
+ import socket
+ import sys
+ import time
++import threading
+ 
+ import numpy as np
+ 
+@@ -66,6 +67,17 @@ except ImportError:                            # pragma: no cover
+ 
+ 
+ # --------------------------------------------------------------------------- truth buffer
++def decode_truth_sample(data):
++    if isinstance(data, tuple):
++        _, stamp, p, v, q, gyro, accel = data
++        return (int(stamp), *(np.asarray(x,dtype=float) for x in (p,v,q,gyro,accel)))
++    parts = data.decode("ascii", "replace").split()
++    if len(parts) != 19 or parts[0] != "TAP":
++        return None
++    values = np.array(parts[2:19],dtype=float)
++    return int(values[0]), values[1:4], values[4:7], values[7:11], values[11:14], values[14:17]
++
++
+ class TruthBuffer:
+     """The tap's samples, with pose interpolation at any instant inside the window.
+ 
+@@ -329,9 +341,23 @@ def ros_init_without_signal_handlers(rclpy):
+         rclpy.init(args=[])
+ 
+ 
++def configure_publication_mode():
++    # This process only: never change planner/FCU publishing via a global launcher setting.
++    mode = os.environ.get('STAGE12_SENSOR_PUBLICATION_MODE','ASYNCHRONOUS')
++    if mode is not None:
++        if mode not in ('ASYNCHRONOUS','SYNCHRONOUS','AUTO'):
++            raise ValueError('invalid STAGE12_SENSOR_PUBLICATION_MODE: '+mode)
++        os.environ['RMW_FASTRTPS_PUBLICATION_MODE'] = mode
++
++
+ class RosOut:
+     def __init__(self, cloud_topic, imu_topic, frame_id, truth_topic="", truth_imu_topic="",
+                  truth_cb=None):
++        configure_publication_mode()
++        from sensor_transport import configure_sensor_transport
++        self.transport_config = configure_sensor_transport()
++        print('  ROS sensor transport: '+str(self.transport_config),flush=True)
++        print('  ROS sensor publication: '+os.environ['RMW_FASTRTPS_PUBLICATION_MODE'],flush=True)
+         import rclpy
+         from rclpy.node import Node
+         from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+@@ -344,6 +370,9 @@ class RosOut:
+                          reliability=ReliabilityPolicy.BEST_EFFORT)
+         self.pub_cloud = self.node.create_publisher(PointCloud2, cloud_topic, qos)
+         self.pub_imu = self.node.create_publisher(Imu, imu_topic, qos)
++        from sensor_transport import inspect_sensor_transport
++        self.transport_inspection = inspect_sensor_transport()
++        print('  ROS sensor transport inspection: '+str(self.transport_inspection),flush=True)
+         # ---- PHASE 1b truth subscriptions (paired by header stamp: the client publishes
+         #      /sim/state and /sim/state/imu with identical stamps) ----
+         self.truth_cb = truth_cb
+@@ -663,16 +692,31 @@ def main() -> int:
+                     gyro_bias=0.0 if args.no_noise else args.gyro_bias,
+                     accel_bias=0.0 if args.no_noise else args.accel_bias,
+                     rate_hz=args.imu_hz)
++    if os.environ.get('STAGE12_SCAN_DIAGNOSTICS') == '1' and args.scan_csv:
++        import scan_diagnostics
++        scan_diagnostics.attach(raycast, sensor, args.scan_csv + '.diagnostics.jsonl')
++    pulse_ms=float(os.environ.get('STAGE12_RAYCAST_CPU_PULSE_MS','0'))
++    if pulse_ms>0:
++        import raycast_cpu_pulse
++        raycast_cpu_pulse.install(raycast,pulse_ms,int(os.environ.get('STAGE12_RAYCAST_CPU_PULSE_INDEX','320')),
++            args.scan_csv+'.cpu-pulse.json' if args.scan_csv else None)
+     print("noise: range sigma %.4f m, gyro %.4f rad/s, accel %.4f m/s^2 per sample (density "
+           "%.4f / %.3f at %.1f Hz), bias gyro %.4f accel %.4f%s"
+           % (sensor.range_noise, sensor.gyro_sigma, sensor.accel_sigma, args.gyro_noise,
+              args.accel_noise, args.imu_hz, args.gyro_bias, args.accel_bias,
+              "  [DISABLED]" if args.no_noise else ""), flush=True)
+     incoming = []
++    imu_stream = None
++    truth_lock = threading.Lock()
++    def enqueue_truth(data):
++        with truth_lock:
++            incoming.append(data)
++            if imu_stream is not None:
++                imu_stream.submit(data)
+     if args.truth_topic:
+         # PHASE 1b: the reconstructed SIM_STATE truth arrives over ROS from our own MAVLink client.
+         def _truth_cb(t_us, p, v, q, w, a):
+-            incoming.append(("ros", t_us, p, v, q, w, a))
++            enqueue_truth(("ros", t_us, p, v, q, w, a))
+             if os.environ.get("TRUTH_DEBUG") and not getattr(_truth_cb, "_dbg", False):
+                 _truth_cb._dbg = True
+                 print("  TRUTH_DEBUG first paired sample t_us=%d queue=%d" % (t_us, len(incoming)),
+@@ -682,6 +726,34 @@ def main() -> int:
+                      truth_cb=_truth_cb)
+     else:
+         out = RosOut(args.cloud_topic, args.imu_topic, args.frame)
++    from imu_delivery import ImuDeliveryStats, IndependentImu
++    delivery_stats = ImuDeliveryStats()
++    original_imu = out.imu
++    def tracked_imu(stamp, gyro, accel):
++        original_imu(stamp,gyro,accel)
++        delivery_stats.observe(stamp)
++    out.imu = tracked_imu
++    if os.environ.get('STAGE12_IMU_WORKER','1') == '1':
++        with truth_lock:
++            imu_stream = IndependentImu(sensor,decode_truth_sample,out.imu,args.imu_hz,imu_decimation)
++            for item in incoming:
++                imu_stream.submit(item)
++        print('  IMU delivery: independent publisher; raycast remains on the scan thread',flush=True)
++    else:
++        print('  IMU delivery: legacy shared scan/publish thread',flush=True)
++    boundary = None
++    if os.environ.get('STAGE12_IMU_BOUNDARY_DIAGNOSTICS') == '1' and args.scan_csv:
++        from imu_boundary_probe import Probe
++        boundary = Probe(args.scan_csv+'.imu-boundaries.json')
++        enqueue_truth = boundary.wrap('input.enqueue',enqueue_truth,source='input')
++        out.cloud = boundary.wrap('cloud.total',out.cloud,source='first')
++        out.pub_cloud.publish = boundary.wrap('cloud.dds_publish',out.pub_cloud.publish)
++        out.pub_imu.publish = boundary.wrap('imu.dds_publish',out.pub_imu.publish)
++        if imu_stream is not None:
++            imu_stream.publish = boundary.wrap('imu.total_publish',imu_stream.publish,source='first')
++            imu_stream.queue.get = boundary.wrap('imu.queue_wait',imu_stream.queue.get)
++            imu_stream.decode = boundary.wrap('imu.decode',imu_stream.decode)
++            sensor.imu_sample = boundary.wrap('imu.arithmetic',sensor.imu_sample)
+     stop = install_stop_handler()
+ 
+     sock = None
+@@ -694,24 +766,24 @@ def main() -> int:
+             pass
+         sock.bind(("127.0.0.1", args.port))
+         sock.settimeout(0.5)
++        receive = sock.recvfrom if boundary is None else boundary.wrap('input.recv',sock.recvfrom)
+ 
+         # READER THREAD.  MEASURED 2026-10-13: casting 20 000 points takes ~15 ms, and while the main loop
+         # was inside numpy the kernel buffer filled and the node silently lost 73 % of the tap -- which
+         # starved the LIO, which made the FCU report "VisOdom: not healthy", which aborted every flight.
+         # A thread that only reads the socket and appends parsed samples cannot be starved by the caster,
+         # and the parsing is light enough to interleave with numpy's GIL-free stretches.
+-        import threading
+         stop_reader = threading.Event()
+ 
+         def reader():
+             while not stop_reader.is_set():
+                 try:
+-                    data, _ = sock.recvfrom(2048)
++                    data, _ = receive(2048)
+                 except socket.timeout:
+                     continue
+                 except OSError:
+                     break
+-                incoming.append(data)
++                enqueue_truth(data)
+ 
+         reader_thread = threading.Thread(target=reader, daemon=True)
+         reader_thread.start()
+@@ -761,28 +833,18 @@ def main() -> int:
+           flush=True)
+ 
+     # ==========================================================================================
+-    # THE LOOP IS SPLIT IN TWO, AND THE ORDER IS THE WHOLE POINT
+-    #
+-    # MEASURED (docs/FLIGHT-ANALYSIS.md 17.11): raycast.cast is a BLAS-thread-parallel kernel that
+-    # takes ~15 ms on a good run and ~130 ms when its thread pool cannot rendezvous, and
+-    # Sensor.scan additionally pays pose_at over every point (6.8 ms).  The old loop interleaved
+-    # that work with the IMU stream ONE TAP LINE AT A TIME, so one slow scan stalled the IMU for
+-    # exactly as long as the scan ran.  MEASURED on the same report line: `cast 122 ms` with
+-    # `imu 65 Hz`, versus `imu 196 Hz` whenever the cast was 16 ms.
+-    #
+-    # That coupling is the wrong way round.  A lidar-inertial filter tolerates a slow -- or even
+-    # a DROPPED -- scan; it does NOT tolerate an irregular IMU, because both the point de-skew
+-    # and the propagation between scans are driven by IMU timestamps.  So the cheap, must-be-
+-    # steady stream is served first and never waits.
+-    #
+-    # The sensor rates are NOT touched here.  10 Hz scan / 200 Hz IMU / 20000 points come from
+-    # the hardware and from the command line.
++    # The legacy ordered loop still blocks IMU delivery while casting. Its rollback path is
++    # retained below, but default IMU delivery now runs from the same truth input on its own
++    # worker. A scan overrun therefore does not withhold the next real IMU samples.
++    # No samples are invented or interpolated; rates and noise parameters remain unchanged.
+     # ==========================================================================================
+     scan_win_us = int(round(times[-1] * 1e6))
+     MAX_DRAIN = 400            # bound one catch-up so the report/stop checks still run promptly
+ 
+     try:
+         while not stop["flag"]:
++            if imu_stream is not None:
++                imu_stream.check()
+             # The truth thread owns callbacks. The main loop only publishes.
+             drained = 0
+             t_last = None
+@@ -791,32 +853,16 @@ def main() -> int:
+             #      ~31 us of arithmetic per line, no ROS spin, no scan.  Nothing here can block.
+             while incoming and drained < MAX_DRAIN:
+                 data = incoming.pop(0)
+-                if isinstance(data, tuple):
+-                    # ROS truth item from RosOut._truth_cb: already in the tap's NED/FRD convention
+-                    _, t_us, p_ned, v_ned, q_ned, gyro, accel = data
+-                    t_us = int(t_us)
+-                    p_ned = np.asarray(p_ned, float)
+-                    v_ned = np.asarray(v_ned, float)
+-                    q_ned = np.asarray(q_ned, float)
+-                    gyro = np.asarray(gyro, float)
+-                    accel = np.asarray(accel, float)
+-                else:
+-                    parts = data.decode("ascii", "replace").split()
+-                    if len(parts) != 19 or parts[0] != "TAP":
+-                        continue
+-                    # ONE conversion for the 17 numbers, instead of 18 float() calls spread over
+-                    # six list comprehensions (this is on the 200 Hz path, so it is worth it)
+-                    vals = np.array(parts[2:19], dtype=float)
+-                    t_us = int(vals[0])
+-                    p_ned, v_ned = vals[1:4], vals[4:7]
+-                    q_ned = vals[7:11]
+-                    gyro, accel = vals[11:14], vals[14:17]
++                sample = decode_truth_sample(data)
++                if sample is None:
++                    continue
++                t_us, p_ned, v_ned, q_ned, gyro, accel = sample
+                 p_w, v_w, q_w = frames.wire_to_world(p_ned, v_ned, q_ned)
+                 buf.add(t_us, p_w, v_w, q_w, gyro, accel)
+                 drained += 1
+                 t_last = t_us
+ 
+-                if imu_every is None:
++                if imu_stream is None and imu_every is None:
+                     rate_probe.append(t_us)
+                     if len(rate_probe) >= 40 and rate_probe[-1] > rate_probe[0]:
+                         tap_hz = (len(rate_probe) - 1) * 1e6 / (rate_probe[-1] - rate_probe[0])
+@@ -831,13 +877,16 @@ def main() -> int:
+ 
+                 # IMU: decimate the tap (never interpolate across real samples)
+                 imu_counter += 1
+-                if imu_every is not None and imu_counter % imu_every == 0:
++                if imu_stream is None and imu_every is not None and imu_counter % imu_every == 0:
+                     i = len(buf.t) - 1
+                     t_i, w_i, a_i = sensor.imu_sample(buf, i)
+                     out.imu(t_i, w_i, a_i)
+                     imu_published += 1
+ 
+             now = time.monotonic()
++            if imu_stream is not None:
++                imu_every, imu_rate_hz = imu_stream.imu_every, imu_stream.imu_rate_hz
++                rate_probe, imu_published = imu_stream.rate_probe, imu_stream.published
+ 
+             if drained == 0:
+                 if now - t_start_wall > 20.0 and scans == 0:
+@@ -918,14 +967,67 @@ def main() -> int:
+     except KeyboardInterrupt:
+         print("\ninterrupted", flush=True)
+     finally:
++        primary_error = sys.exc_info()[1]
++        cleanup_errors = []
++        def cleanup(action):
++            try:
++                action()
++            except Exception as exc:
++                cleanup_errors.append(exc)
++                print("  WARNING: sensor cleanup failed: %s" % exc, flush=True)
+         if sock is not None:
+             stop_reader.set()
+-            sock.close()
+-        if scan_fh is not None:
+-            scan_fh.flush()
+-            scan_fh.close()
++            cleanup(sock.close)
++            cleanup(lambda: reader_thread.join(timeout=1))
++        if imu_stream is not None:
++            cleanup(imu_stream.close)
++            imu_every, imu_rate_hz = imu_stream.imu_every, imu_stream.imu_rate_hz
++            rate_probe, imu_published = imu_stream.rate_probe, imu_stream.published
++        try:
++            if args.scan_csv:
++                import json
++                summary=delivery_stats.summary()
++                if hasattr(out,'transport_inspection'):
++                    from sensor_transport import inspect_sensor_transport
++                    summary['transport']=inspect_sensor_transport()
++                else:
++                    summary['transport']=None
++                summary['mode']='independent' if imu_stream is not None else 'legacy'
++                summary['worker_error']=None if imu_stream is None or imu_stream.error is None else repr(imu_stream.error)
++                try:
++                    with open(args.scan_csv+'.imu-delivery.json','w') as handle:
++                        json.dump(summary,handle,indent=2)
++                except OSError as exc:
++                    print("  WARNING: cannot write IMU delivery summary: %s" % exc, flush=True)
++        finally:
++            try:
++                if scan_fh is not None:
++                    try:
++                        scan_fh.flush()
++                    finally:
++                        scan_fh.close()
++            except OSError as exc:
++                print("  WARNING: cannot finish scan CSV: %s" % exc, flush=True)
++            finally:
++                if imu_stream is None or not imu_stream.thread.is_alive():
++                    cleanup(out.shutdown)
++                else:
++                    # Never destroy ROS underneath a publisher that has not stopped.
++                    cleanup_errors.append(RuntimeError('IMU worker still active; ROS teardown withheld'))
++        if boundary is not None:
++            try:
++                boundary.close()
++            except Exception as exc:
++                print('  WARNING: cannot finish optional IMU boundary diagnostics: '+str(exc),flush=True)
++        if primary_error is None:
++            if imu_stream is not None:
++                imu_stream.check()
++            if cleanup_errors:
++                raise cleanup_errors[0]
+ 
+     wall = time.monotonic() - t_start_wall
++    if imu_stream is not None:
++        imu_stream.check()
+     print("\nsim/lidar_imu report")
+     print("  scans          %d in %.2f s wall (%.2f Hz)" % (scans, wall, scans / max(1e-9, wall)))
+     print("  points         %d total, %d per scan HIT of %d rays (%.1f %% of the rays return)"
+@@ -953,7 +1055,6 @@ def main() -> int:
+     hit_frac = per_scan / max(1, len(rays))
+     ok = (scans >= 1 and skipped_scans == 0 and 0.05 <= hit_frac <= 1.0 and per_scan >= 500.0)
+     print("GATE: %s" % ("PASS" if ok else "FAIL"))
+-    out.shutdown()
+     return 0 if ok else 1
+ 
+ 
+diff --git a/sim/src/raycast_cpu_pulse.py b/sim/src/raycast_cpu_pulse.py
+new file mode 100644
+index 0000000..0ad2195
+--- /dev/null
++++ b/sim/src/raycast_cpu_pulse.py
+@@ -0,0 +1,24 @@
++"""Explicit validation-only CPU pulse; every extra cast computes the same exact geometry."""
++import json
++from pathlib import Path
++import time
++
++
++def install(caster, milliseconds, scan_index, output_path):
++    original=caster.cast
++    calls=0
++    def injected(*args,**kwargs):
++        nonlocal calls
++        calls+=1
++        result=original(*args,**kwargs)
++        if calls==scan_index:
++            cpu=time.thread_time();wall=time.monotonic();extra=0
++            while (time.thread_time()-cpu)*1000<milliseconds:
++                result=original(*args,**kwargs);extra+=1
++            record=dict(kind='explicit_validation_cpu_pulse',requested_cpu_ms=milliseconds,
++                scan_index=scan_index,extra_identical_geometry_calls=extra,
++                wall_ms=(time.monotonic()-wall)*1000,thread_cpu_ms=(time.thread_time()-cpu)*1000)
++            print('  VALIDATION ONLY CPU PULSE: '+json.dumps(record),flush=True)
++            if output_path:Path(output_path).write_text(json.dumps(record,indent=2)+'\n')
++        return result
++    caster.cast=injected
+diff --git a/sim/src/scan_diagnostics.py b/sim/src/scan_diagnostics.py
+new file mode 100644
+index 0000000..6808a73
+--- /dev/null
++++ b/sim/src/scan_diagnostics.py
+@@ -0,0 +1,156 @@
++"""Opt-in, bounded measurements around unchanged simulated LiDAR calculations."""
++import atexit
++from collections import deque
++import functools
++import gc
++import json
++import os
++from pathlib import Path
++import resource
++import threading
++import time
++
++
++def _number(path):
++    try:
++        return int(Path(path).read_text().strip())
++    except (OSError, ValueError):
++        return None
++
++
++def _state():
++    base = '/sys/devices/system/cpu/cpu4'
++    return dict(
++        reported_khz=_number(base + '/cpufreq/scaling_cur_freq'),
++        core_throttle_count=_number(base + '/thermal_throttle/core_throttle_count'),
++        package_throttle_count=_number(base + '/thermal_throttle/package_throttle_count'),
++        max_rss_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++    )
++
++
++def _usage():
++    r = resource.getrusage(resource.RUSAGE_THREAD)
++    return dict(minor_faults=r.ru_minflt, major_faults=r.ru_majflt,
++                voluntary_switches=r.ru_nvcsw, involuntary_switches=r.ru_nivcsw)
++
++
++class Probe:
++    def __init__(self, caster, sensor, path, threshold_ms, max_events):
++        self.path = Path(path)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        self.file = self.path.open('w', buffering=1)
++        self.threshold_ms = threshold_ms
++        self.max_events = max_events
++        self.frames = self.slow = self.saved = 0
++        self.maximum_ms = 0.0
++        self.previous = deque(maxlen=3)
++        self.stage_totals = {}
++        self.restores = []
++        self.frame = None
++        self.thread_ident = threading.get_ident()
++        self.gc_begin = None
++        self.closed = False
++        self._write(dict(kind='metadata', pid=os.getpid(), tid=threading.get_native_id(),
++                         affinity=sorted(os.sched_getaffinity(0)), threshold_ms=threshold_ms,
++                         max_events=max_events, state=_state(),
++                         thread_environment={k:os.environ.get(k) for k in
++                             ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')}))
++        for name in ('cast', '_cast_trunks_flat', '_cast_obbs_banded', '_cast_obbs_flat'):
++            if hasattr(caster, name):
++                self._wrap(caster, name)
++        original = sensor.scan
++        self.restores.append((sensor, 'scan', original))
++
++        @functools.wraps(original)
++        def scan(buf, stamp):
++            before = _state()
++            usage = _usage()
++            frame = dict(t_start_us=int(stamp), stages=[], gc=[])
++            self.frame = frame
++            wall = time.perf_counter_ns()
++            cpu = time.thread_time_ns()
++            try:
++                return original(buf, stamp)
++            finally:
++                frame['wall_ms'] = (time.perf_counter_ns() - wall) / 1e6
++                frame['thread_cpu_ms'] = (time.thread_time_ns() - cpu) / 1e6
++                self.frame = None
++                frame['usage_delta'] = {k:v - usage[k] for k,v in _usage().items()}
++                self.frames += 1
++                self.maximum_ms = max(self.maximum_ms, frame['wall_ms'])
++                if frame['wall_ms'] > self.threshold_ms:
++                    self.slow += 1
++                    if self.saved < self.max_events:
++                        self.saved += 1
++                        self._write(dict(kind='slow_scan', before=before, after=_state(),
++                                         previous=list(self.previous), frame=frame))
++                self.previous.append(frame)
++        sensor.scan = scan
++        gc.callbacks.append(self._gc)
++        atexit.register(self.close)
++
++    def _write(self, record):
++        if self.file is not None:
++            try:
++                self.file.write(json.dumps(record, ensure_ascii=False) + '\n')
++            except OSError:
++                # Diagnostic I/O must not stop the sensor or alter its numerical result.
++                try:
++                    self.file.close()
++                except OSError:
++                    pass
++                self.file = None
++
++    def _gc(self, phase, info):
++        if threading.get_ident() != self.thread_ident or self.frame is None:
++            return
++        if phase == 'start':
++            self.gc_begin = time.perf_counter_ns()
++        elif self.gc_begin is not None:
++            if len(self.frame['gc']) < 8:
++                self.frame['gc'].append(dict(generation=info.get('generation'),
++                    wall_ms=(time.perf_counter_ns()-self.gc_begin)/1e6,
++                    collected=info.get('collected')))
++            self.gc_begin = None
++
++    def _wrap(self, owner, name):
++        original = getattr(owner, name)
++        self.restores.append((owner, name, original))
++
++        @functools.wraps(original)
++        def measured(*args, **kwargs):
++            wall = time.perf_counter_ns()
++            cpu = time.thread_time_ns()
++            try:
++                return original(*args, **kwargs)
++            finally:
++                elapsed = (time.perf_counter_ns()-wall)/1e6
++                elapsed_cpu = (time.thread_time_ns()-cpu)/1e6
++                summary = self.stage_totals.setdefault(name, dict(calls=0, wall_ms=0.0, thread_cpu_ms=0.0, max_wall_ms=0.0))
++                summary['calls'] += 1
++                summary['wall_ms'] += elapsed
++                summary['thread_cpu_ms'] += elapsed_cpu
++                summary['max_wall_ms'] = max(summary['max_wall_ms'], elapsed)
++                if self.frame is not None and len(self.frame['stages']) < 64:
++                    self.frame['stages'].append(dict(name=name, wall_ms=elapsed,
++                        thread_cpu_ms=elapsed_cpu, shapes=[list(getattr(a,'shape',())) for a in args[:4]]))
++        setattr(owner, name, measured)
++
++    def close(self):
++        if self.closed:
++            return
++        self.closed = True
++        if self._gc in gc.callbacks:
++            gc.callbacks.remove(self._gc)
++        for owner, name, original in reversed(self.restores):
++            setattr(owner, name, original)
++        self._write(dict(kind='summary', frames=self.frames, over_threshold_frames=self.slow,
++                         saved_events=self.saved, max_sensor_scan_ms=self.maximum_ms,
++                         stages=self.stage_totals, final_state=_state()))
++        if self.file is not None:
++            self.file.close()
++        atexit.unregister(self.close)
++
++
++def attach(caster, sensor, path, threshold_ms=100.0, max_events=4):
++    return Probe(caster, sensor, path, threshold_ms, max_events)
+diff --git a/sim/src/sensor_transport.py b/sim/src/sensor_transport.py
+new file mode 100644
+index 0000000..21da423
+--- /dev/null
++++ b/sim/src/sensor_transport.py
+@@ -0,0 +1,83 @@
++"""Configure this sensor process before rclpy.init; inspect once after DDS init.
++
++Fast DDS XML alone is insufficient: rmw_fastrtps LOCALHOST discovery adds
++SHM again. SYSTEM_DEFAULT avoids that override; the XML restricts UDP to
++127.0.0.1. Other processes retain their existing discovery configuration.
++Set STAGE12_SENSOR_TRANSPORT=builtin to retain the inherited environment.
++"""
++
++import os
++from pathlib import Path
++
++
++_PROFILE_PATH = Path(__file__).resolve().parents[1] / "config" / "sensor_udp_loopback.xml"
++_PROC_MAPS_PATH = Path("/proc/self/maps")
++_MAX_MAPS_BYTES = 1024 * 1024
++_MAX_SHM_MAPPINGS = 16
++
++
++def configure_sensor_transport(mode=None):
++    """Set only this process's DDS discovery environment, before DDS creation.
++
++    Return the selected mode and absolute profile path. Invalid modes, missing
++    profiles and nonempty ROS_STATIC_PEERS fail before any environment change.
++    Static peer configurations have not been verified with this loopback mode;
++    leave them untouched and require an explicit builtin rollback instead.
++    """
++    if mode is None:mode = os.environ.get("STAGE12_SENSOR_TRANSPORT", "udp_loopback")
++    if mode == "builtin":
++        return {"mode": mode, "profile_path": None}
++    if mode != "udp_loopback":
++        raise ValueError("STAGE12_SENSOR_TRANSPORT must be udp_loopback or builtin")
++    if os.environ.get("ROS_STATIC_PEERS", ""):
++        raise ValueError("ROS_STATIC_PEERS is unverified with udp_loopback; use builtin or clear it explicitly")
++    profile_path = _PROFILE_PATH.resolve()
++    if not profile_path.is_file():
++        raise FileNotFoundError(f"sensor UDP loopback profile is missing: {profile_path}")
++    os.environ.update({
++        "FASTRTPS_DEFAULT_PROFILES_FILE": str(profile_path),
++        "ROS_LOCALHOST_ONLY": "0",
++        "ROS_AUTOMATIC_DISCOVERY_RANGE": "SYSTEM_DEFAULT",
++    })
++    return {"mode": mode, "profile_path": str(profile_path)}
++
++
++def inspect_sensor_transport(mode=None):
++    """Return bounded, read-only evidence of this process's Fast DDS SHM maps.
++
++    An empty list is only absence of mapping evidence in the captured prefix,
++    not proof that DDS is initialized or every transport avoids SHM. Check
++    maps_error and maps_truncated before interpreting an empty result.
++    """
++    result = {
++        "mode": mode if mode is not None else os.environ.get("STAGE12_SENSOR_TRANSPORT", "udp_loopback"),
++        "profile_path": os.environ.get("FASTRTPS_DEFAULT_PROFILES_FILE"),
++        "fastrtps_shm_mappings": [],
++        "maps_truncated": False,
++        "maps_error": None,
++    }
++    try:
++        with _PROC_MAPS_PATH.open("rb") as stream:
++            captured = stream.read(_MAX_MAPS_BYTES + 1)
++    except OSError as exc:
++        result["maps_error"] = f"{type(exc).__name__}: {exc}"
++        return result
++
++    result["maps_truncated"] = len(captured) > _MAX_MAPS_BYTES
++    captured = captured[:_MAX_MAPS_BYTES]
++    # Ignore a partial trailing record rather than invent a mapping name.
++    if result["maps_truncated"] and not captured.endswith(b"\n"):
++        captured = captured.rpartition(b"\n")[0]
++    mappings = result["fastrtps_shm_mappings"]
++    for line in captured.decode("utf-8", errors="replace").splitlines():
++        fields = line.split(None, 5)
++        if len(fields) < 6 or not fields[5].startswith("/dev/shm/fastrtps_"):
++            continue
++        name = fields[5]
++        if name in mappings:
++            continue
++        if len(mappings) >= _MAX_SHM_MAPPINGS:
++            result["maps_truncated"] = True
++            break
++        mappings.append(name)
++    return result
+diff --git a/sim/src/truth_diagnostics.py b/sim/src/truth_diagnostics.py
+new file mode 100644
+index 0000000..a2a1eb6
+--- /dev/null
++++ b/sim/src/truth_diagnostics.py
+@@ -0,0 +1,188 @@
++"""Opt-in, bounded TAP/fanout diagnostics; no sample-path file writes or ROS imports."""
++import copy
++import functools
++import os
++from pathlib import Path
++import threading
++import time
++
++from imu_boundary_probe import Probe
++
++_PROC_MAPS_PATH = Path('/proc/self/maps')
++_MAX_MAPS_BYTES = 1024 * 1024
++_MAX_SHM_MAPPINGS = 16
++_ENVIRONMENT_KEYS = (
++    'RMW_IMPLEMENTATION', 'RMW_FASTRTPS_PUBLICATION_MODE', 'RMW_FASTRTPS_USE_QOS_FROM_XML',
++    'FASTRTPS_DEFAULT_PROFILES_FILE', 'FASTDDS_DEFAULT_PROFILES_FILE',
++    'ROS_LOCALHOST_ONLY', 'ROS_AUTOMATIC_DISCOVERY_RANGE', 'ROS_STATIC_PEERS', 'ROS_DOMAIN_ID',
++)
++
++
++def _inspect_maps():
++    result = dict(fastrtps_shm_mappings=[], maps_truncated=False, maps_error=None)
++    try:
++        with _PROC_MAPS_PATH.open('rb') as stream:
++            captured = stream.read(_MAX_MAPS_BYTES + 1)
++    except OSError as exc:
++        result['maps_error'] = f'{type(exc).__name__}: {exc}'
++        return result
++    result['maps_truncated'] = len(captured) > _MAX_MAPS_BYTES
++    captured = captured[:_MAX_MAPS_BYTES]
++    if result['maps_truncated'] and not captured.endswith(b'\n'):
++        captured = captured.rpartition(b'\n')[0]
++    mappings = result['fastrtps_shm_mappings']
++    for line in captured.decode('utf-8', errors='replace').splitlines():
++        fields = line.split(None, 5)
++        if len(fields) < 6 or not fields[5].startswith('/dev/shm/fastrtps_'):
++            continue
++        if fields[5] not in mappings:
++            if len(mappings) >= _MAX_SHM_MAPPINGS:
++                result['maps_truncated'] = True
++                break
++            mappings.append(fields[5])
++    return result
++
++
++class TruthProbe(Probe):
++    def __init__(self, path):
++        super().__init__(path)
++        # The sensor's opt-in settings say nothing about this process's DDS configuration.
++        for key in ('sensor_publication_mode', 'rmw_publication_mode', 'rmw_qos_from_xml'):
++            self.metadata.pop(key, None)
++        self.metadata.update(role='truth_rx',
++            effective_environment={key: os.environ.get(key) for key in _ENVIRONMENT_KEYS},
++            proc_maps=_inspect_maps())
++        self.fanout = dict(count=0, max_gap_ms=0.0, largest=[], last=None,
++                           attempts=0, failures=0, errors=[])
++        self._work_anchor=None
++
++    def input(self, data):
++        try:
++            stamp=int(data.split(None,3)[2])
++        except (AttributeError,TypeError,ValueError,IndexError):return
++        now=time.monotonic_ns();cpu=time.thread_time_ns();tid=threading.get_native_id()
++        with self.lock:
++            if self.closed:return
++            old=self.last_input;self.inputs['count']+=1
++            if old is not None:
++                gap=(now-old['monotonic_ns'])/1e6
++                self.inputs['max_gap_ms']=max(self.inputs['max_gap_ms'],gap)
++                if len(self.inputs['largest'])<self.max_events or gap>self.inputs['largest'][-1]['gap_ms']:
++                    self._keep(self.inputs['largest'],dict(gap_ms=gap,before_source_us=old['source_us'],
++                        after_source_us=stamp,start_ns=old['monotonic_ns'],end_ns=now,tid=tid,
++                        thread_cpu_ms=(cpu-old['thread_cpu_ns'])/1e6 if tid==old['tid'] else None),key='gap_ms')
++            self.last_input=dict(monotonic_ns=now,source_us=stamp,thread_cpu_ns=cpu,tid=tid)
++            self._work_anchor=self.last_input
++
++    def before_receive(self):
++        """Receive-return to next receive-start includes every local loop operation."""
++        now=time.monotonic_ns();cpu=time.thread_time_ns();tid=threading.get_native_id()
++        with self.lock:
++            old=self._work_anchor;self._work_anchor=None
++            if self.closed or old is None:return
++            elapsed=(now-old['monotonic_ns'])/1e6
++            state=self.stages.setdefault('truth.loop_work',dict(calls=0,max_wall_ms=0.,over_threshold=0,largest=[]))
++            state['calls']+=1;state['max_wall_ms']=max(state['max_wall_ms'],elapsed)
++            if elapsed>self.threshold_ms:state['over_threshold']+=1
++            if len(state['largest'])<self.max_events or elapsed>state['largest'][-1]['wall_ms']:
++                self._keep(state['largest'],dict(start_ns=old['monotonic_ns'],end_ns=now,wall_ms=elapsed,
++                    thread_cpu_ms=(cpu-old['thread_cpu_ns'])/1e6 if tid==old['tid'] else None,
++                    tid=tid,source_us=old['source_us']))
++
++    def send_attempt(self):
++        with self.lock:
++            if not self.closed:self.fanout['attempts']+=1
++
++    def send_error(self,data,start,exc):
++        try:stamp=int(data.split(None,3)[2])
++        except (AttributeError,TypeError,ValueError,IndexError):stamp=None
++        with self.lock:
++            if self.closed:return
++            self.fanout['failures']+=1
++            # First bounded failures retain errno/source without sample-path disk I/O.
++            if len(self.fanout['errors'])<self.max_events:
++                self.fanout['errors'].append(dict(source_us=stamp,start_ns=start,end_ns=time.monotonic_ns(),
++                    errno=getattr(exc,'errno',None),error=type(exc).__name__))
++
++    def fanout_completed(self, data):
++        try:
++            stamp = int(data.split(None, 3)[2])
++        except (AttributeError, TypeError, ValueError, IndexError):
++            return
++        now = time.monotonic_ns()
++        cpu = time.thread_time_ns()
++        tid = threading.get_native_id()
++        with self.lock:
++            if self.closed:
++                return
++            old = self.fanout['last']
++            self.fanout['count'] += 1
++            if old is not None:
++                gap = (now - old['monotonic_ns']) / 1e6
++                self.fanout['max_gap_ms'] = max(self.fanout['max_gap_ms'], gap)
++                if len(self.fanout['largest']) < self.max_events or gap > self.fanout['largest'][-1]['gap_ms']:
++                    self._keep(self.fanout['largest'], dict(gap_ms=gap,
++                        before_source_us=old['source_us'], after_source_us=stamp,
++                        start_ns=old['monotonic_ns'], end_ns=now, tid=tid,
++                        thread_cpu_ms=(cpu-old['thread_cpu_ns'])/1e6 if tid == old['tid'] else None),
++                        key='gap_ms')
++            self.fanout['last'] = dict(source_us=stamp, monotonic_ns=now, thread_cpu_ns=cpu, tid=tid)
++
++    def summary(self):
++        with self.lock:
++            snapshot = super().summary()
++            snapshot['fanout'] = copy.deepcopy(self.fanout)
++            return snapshot
++
++
++def attach(path, operations, sink=None, metadata=None):
++    """Return (wrapped operation dict, probe); optionally wrap a live truth RosSink.
++
++    Operation keys are recv, parse, stats_add, csv_write and fan_send; each is
++    optional. recv returns (raw TAP bytes, address). fan_send accepts raw TAP
++    bytes first. Only successful returns mark raw input or fanout completion.
++    close() persists the bounded summary through Probe's existing exit hook.
++    """
++    probe = TruthProbe(path)
++    if metadata is not None:probe.metadata['connection']=copy.deepcopy(metadata)
++    wrapped = dict(operations)
++    stages = dict(recv='tap.recv', parse='tap.parse', stats_add='tap.stats',
++                  csv_write='tap.csv', fan_send='fanout.send')
++    for key, name in stages.items():
++        if key in wrapped and wrapped[key] is not None:
++            wrapped[key] = probe.wrap(name, wrapped[key])
++    if wrapped.get('recv') is not None:
++        receive = wrapped['recv']
++        @functools.wraps(receive)
++        def received(*args, **kwargs):
++            probe.before_receive()
++            result = receive(*args, **kwargs)
++            probe.input(result[0])
++            return result
++        wrapped['recv'] = received
++    if wrapped.get('fan_send') is not None:
++        send = wrapped['fan_send']
++        @functools.wraps(send)
++        def sent(*args, **kwargs):
++            data=args[0] if args else kwargs.get('data')
++            start=time.monotonic_ns();probe.send_attempt()
++            try:result = send(*args, **kwargs)
++            except Exception as exc:
++                probe.send_error(data,start,exc)
++                raise
++            probe.fanout_completed(data)
++            return result
++        wrapped['fan_send'] = sent
++    if sink is not None:
++        for attribute, name in (('pub_clock', 'truth.clock_publish'),
++                                ('pub_rtf', 'truth.rtf_publish'),
++                                ('pub_odom', 'truth.odom_publish')):
++            publisher = getattr(sink, attribute, None)
++            if publisher is not None:
++                publisher.publish = probe.wrap(name, publisher.publish)
++        transform = getattr(sink, 'tf', None)
++        if transform is not None:
++            transform.sendTransform = probe.wrap('truth.tf_send', transform.sendTransform)
++        sink.publish = probe.wrap('truth.publish', sink.publish)
++        sink.spin_once = probe.wrap('truth.spin_once', sink.spin_once)
++    return wrapped, probe
+diff --git a/sim/src/truth_transport.py b/sim/src/truth_transport.py
+new file mode 100644
+index 0000000..6be1b2a
+--- /dev/null
++++ b/sim/src/truth_transport.py
+@@ -0,0 +1,26 @@
++"""Truth-process-only transport setup, before ROS init; builtin is full rollback.
++
++A real truth odometry publish blocked the raw TAP fanout loop for 331 ms.
++Use the already verified loopback profile to avoid SHM and use asynchronous sending.
++Finite runtime checks cannot guarantee all future publication calls are bounded.
++"""
++import os
++from sensor_transport import configure_sensor_transport,inspect_sensor_transport
++
++
++def configure_truth_transport():
++    mode=os.environ.get('STAGE12_TRUTH_TRANSPORT','udp_loopback')
++    if mode not in ('builtin','udp_loopback'):
++        raise ValueError('STAGE12_TRUTH_TRANSPORT must be udp_loopback or builtin')
++    if mode=='builtin':return dict(mode=mode,profile_path=None,publication_mode=os.environ.get('RMW_FASTRTPS_PUBLICATION_MODE'))
++    publication=os.environ.get('STAGE12_TRUTH_PUBLICATION_MODE','ASYNCHRONOUS')
++    if publication not in ('ASYNCHRONOUS','SYNCHRONOUS','AUTO'):
++        raise ValueError('invalid STAGE12_TRUTH_PUBLICATION_MODE: '+publication)
++    configured=configure_sensor_transport(mode=mode)
++    os.environ['RMW_FASTRTPS_PUBLICATION_MODE']=publication
++    return dict(configured,publication_mode=publication)
++
++
++def inspect_truth_transport():
++    return dict(inspect_sensor_transport(mode=os.environ.get('STAGE12_TRUTH_TRANSPORT','udp_loopback')),
++                publication_mode=os.environ.get('RMW_FASTRTPS_PUBLICATION_MODE'))
+diff --git a/sim/src/world_markers.py b/sim/src/world_markers.py
+index 036faa6..0c369b1 100644
+--- a/sim/src/world_markers.py
++++ b/sim/src/world_markers.py
+@@ -26,6 +26,26 @@ except ImportError:              # pragma: no cover
+     yaml = None
+ 
+ 
++def prism_triangle_vertices(prisms):
++    """Exact box surfaces batched for display; sensor/world geometry is untouched."""
++    if not len(prisms):
++        return np.empty((0, 3), dtype=float)
++    x, y, hx, hy, yaw, z0, z1 = np.asarray(prisms, dtype=float).T
++    signs_x = np.array([-1, 1, 1, -1, -1, 1, 1, -1])
++    signs_y = np.array([-1, -1, 1, 1, -1, -1, 1, 1])
++    lx, ly = hx[:, None]*signs_x, hy[:, None]*signs_y
++    c, s = np.cos(yaw)[:, None], np.sin(yaw)[:, None]
++    corners = np.empty((len(x), 8, 3), dtype=float)
++    corners[:, :, 0] = x[:, None]+c*lx-s*ly
++    corners[:, :, 1] = y[:, None]+s*lx+c*ly
++    corners[:, :4, 2] = z0[:, None]
++    corners[:, 4:, 2] = z1[:, None]
++    faces = np.array([[0,2,1],[0,3,2],[4,5,6],[4,6,7],
++                      [0,1,5],[0,5,4],[1,2,6],[1,6,5],
++                      [2,3,7],[2,7,6],[3,0,4],[3,4,7]])
++    return corners[:, faces, :].reshape(-1, 3)
++
++
+ def main() -> int:
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--world", default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+@@ -34,6 +54,10 @@ def main() -> int:
+     ap.add_argument("--topic", default="/sim/world/markers")
+     ap.add_argument("--latch-seconds", type=float, default=0.0,
+                     help="keep republishing for this long (0 = forever at 1 Hz)")
++    ap.add_argument("--publish-once", action="store_true",
++                    help="publish static geometry once and keep the transient-local writer alive")
++    ap.add_argument("--batch-prisms", action="store_true",
++                    help="draw identical prism surfaces as a batched triangle mesh")
+     args = ap.parse_args()
+ 
+     import rclpy
+@@ -66,7 +90,22 @@ def main() -> int:
+ 
+     squares = [(x, y, h, h, 0.0, z0, z1) for x, y, h, z0, z1 in world.boxes]
+     squares.extend((x, y, h, h, yaw, z0, z1) for x, y, h, yaw, z0, z1 in world.obbs)
+-    for cx, cy, hx, hy, yaw, z0, z1 in (*squares, *world.rect_prisms):
++    prisms = [*squares, *world.rect_prisms]
++    if args.batch_prisms and prisms:
++        m = Marker()
++        m.header.frame_id = args.frame
++        m.ns = "pillars_mesh"
++        m.id = mid
++        mid += 1
++        m.type = Marker.TRIANGLE_LIST
++        m.action = Marker.ADD
++        m.pose.orientation.w = 1.0
++        m.scale.x = m.scale.y = m.scale.z = 1.0
++        m.color.r, m.color.g, m.color.b, m.color.a = 0.55, 0.55, 0.6, 0.85
++        m.points = [Point(x=float(x), y=float(y), z=float(z))
++                    for x, y, z in prism_triangle_vertices(prisms)]
++        msgs.markers.append(m)
++    for cx, cy, hx, hy, yaw, z0, z1 in (() if args.batch_prisms else prisms):
+         m = Marker()
+         m.header.frame_id = args.frame
+         m.ns = "pillars"
+@@ -156,6 +195,12 @@ def main() -> int:
+         for m in msgs.markers:
+             m.header.stamp = stamp
+         pub.publish(msgs)
++        if args.publish_once:
++            # RViz requests TRANSIENT_LOCAL: late/recreated subscriptions receive the retained map.
++            # Keep the writer alive without repeatedly serializing thousands of unchanged markers.
++            while rclpy.ok() and (args.latch_seconds == 0.0 or time.monotonic()-t0 < args.latch_seconds):
++                rclpy.spin_once(node, timeout_sec=1.0)
++            break
+         rclpy.spin_once(node, timeout_sec=0.1)
+         time.sleep(period)
+ 
+diff --git a/sim/worlds/small_square18.yaml b/sim/worlds/small_square18.yaml
+new file mode 100644
+index 0000000..5b56460
+--- /dev/null
++++ b/sim/worlds/small_square18.yaml
+@@ -0,0 +1,323 @@
++# Generated by scripts/make_validation_worlds.py.
++spawn:
++  x: 0.0
++  y: 0.0
++  z: 0.205
++  yaw_deg: 0.0
++pad:
++  x: 0.0
++  y: 0.0
++  radius: 0.35
++  height: 0.205
++sensor:
++  frame: mid360_link
++  mount:
++    x: 0.05
++    y: 0.0
++    z: 0.1
++    roll: 0.0
++    pitch: 45.0
++    yaw: 0.0
++  pattern_file: mid360_pattern.csv
++  scan_rate_hz: 10.0
++  points_per_scan: 20000
++  range_min: 0.1
++  range_max: 40.0
++  range_noise_sigma: 0.02
++  range_resolution: 0.0
++  blind_zone: 0.1
++imu:
++  rate_hz: 200.0
++  gyro_noise_sigma: 0.0002
++  accel_noise_sigma: 0.02
++  gyro_bias:
++  - 0.0
++  - 0.0
++  - 0.0
++  accel_bias:
++  - 0.0
++  - 0.0
++  - 0.0
++  gravity_norm: 9.7946
++fake_truth:
++  rate_hz: 400.0
++  speed: 0.2
++  climb_s: 8.0
++pillar_geometry:
++  type: box_below_cylinder_above
++  box_half_side_m: 0.1
++  cylinder_radius_m: 0.1
++  z_split: 2.1
++  note: 'SPEC S2: the pillar is a 0.2 m square below z_split and a 0.2 m diameter
++    cylinder above; the mission flies at 2.0 m (the box)'
++arena:
++  floor_z: 0.0
++  ceiling_z: 4.5
++  walls:
++    x:
++    - -3.5
++    - 9.5
++    y:
++    - -3.5
++    - 9.5
++mission:
++  takeoff_alt: 2.0
++  hold_s: 0.0
++  laps: 1
++  shape: rectangle
++  corners:
++  - - 6.0
++    - 0.0
++    - 2.0
++  - - 6.0
++    - 6.0
++    - 2.0
++  - - 0.0
++    - 6.0
++    - 2.0
++  - - 0.0
++    - 0.0
++    - 2.0
++v2:
++  mode: fixed-small-square-regression
++  cols: 6
++  pitch: 3.0
++  eligible_cells: 18
++  physical_profiles: unchanged first18 original dense pillars
++  nominal_side_m: 6.0
++  predeclared: true
++pillars:
++- x: 3.0
++  y: 0.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.5
++  yaw_deg: 38.22
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 3.0, z1: 3.5, half_x: 0.075, half_y: 0.075}
++- x: 6.0
++  y: 3.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.5
++  yaw_deg: 8.47
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 3.0, z1: 3.5, half_x: 0.075, half_y: 0.125}
++- x: 3.0
++  y: 6.0
++  r: 0.125
++  z0: 0.0
++  z1: 2.5
++  yaw_deg: 76.51
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.075}
++- x: 0.0
++  y: 3.0
++  r: 0.125
++  z0: 0.0
++  z1: 2.5
++  yaw_deg: 44.09
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.075}
++- x: 3.0
++  y: 3.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.5
++  yaw_deg: 79.14
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 3.0, z1: 3.5, half_x: 0.125, half_y: 0.125}
++- x: -2.0
++  y: -2.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.5
++  yaw_deg: 24.33
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.5, z1: 3.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 3.0, z1: 3.5, half_x: 0.075, half_y: 0.075}
++- x: -2.0
++  y: 1.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 80.54
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.5, z1: 3.0, half_x: 0.125, half_y: 0.075}
++- x: -2.0
++  y: 4.0
++  r: 0.125
++  z0: 0.0
++  z1: 2.5
++  yaw_deg: 54.44
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.125}
++- x: -2.0
++  y: 7.0
++  r: 0.125
++  z0: 0.0
++  z1: 4.0
++  yaw_deg: 88.77
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 3.0, z1: 3.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 3.5, z1: 4.0, half_x: 0.125, half_y: 0.075}
++- x: 1.0
++  y: -2.0
++  r: 0.125
++  z0: 0.0
++  z1: 2.5
++  yaw_deg: 58.37
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.125, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.125}
++- x: 4.0
++  y: -2.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 38.38
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.075}
++- x: 7.0
++  y: -2.0
++  r: 0.125
++  z0: 0.0
++  z1: 2.5
++  yaw_deg: 63.39
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.125, half_y: 0.125}
++- x: 8.0
++  y: 1.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 42.45
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.5, z1: 3.0, half_x: 0.125, half_y: 0.075}
++- x: 8.0
++  y: 4.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 49.32
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.5, z1: 3.0, half_x: 0.125, half_y: 0.125}
++- x: 8.0
++  y: 7.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 50.13
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.075}
++- x: 1.0
++  y: 8.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 6.33
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 2.5, z1: 3.0, half_x: 0.075, half_y: 0.075}
++- x: 4.0
++  y: 8.0
++  r: 0.125
++  z0: 0.0
++  z1: 3.0
++  yaw_deg: 38.74
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.125, half_y: 0.125}
++  - {z0: 0.5, z1: 1.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.125}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 2.5, z1: 3.0, half_x: 0.125, half_y: 0.125}
++- x: 7.0
++  y: 8.0
++  r: 0.125
++  z0: 0.0
++  z1: 2.5
++  yaw_deg: 72.69
++  segments:
++  - {z0: 0.0, z1: 0.5, half_x: 0.075, half_y: 0.075}
++  - {z0: 0.5, z1: 1.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 1.0, z1: 1.5, half_x: 0.075, half_y: 0.125}
++  - {z0: 1.5, z1: 2.0, half_x: 0.125, half_y: 0.075}
++  - {z0: 2.0, z1: 2.5, half_x: 0.075, half_y: 0.125}
+diff --git a/sim/worlds/stage12_diag_open.yaml b/sim/worlds/stage12_diag_open.yaml
+new file mode 100644
+index 0000000..951f39e
+--- /dev/null
++++ b/sim/worlds/stage12_diag_open.yaml
+@@ -0,0 +1,71 @@
++spawn:
++  x: 0.0
++  y: 0.0
++  z: 0.205
++  yaw_deg: 0.0
++pad:
++  x: 0.0
++  y: 0.0
++  radius: 0.35
++  height: 0.205
++sensor:
++  frame: mid360_link
++  mount:
++    x: 0.05
++    y: 0.0
++    z: 0.1
++    roll: 0.0
++    pitch: 45.0
++    yaw: 0.0
++  pattern_file: mid360_pattern.csv
++  scan_rate_hz: 10.0
++  points_per_scan: 20000
++  range_min: 0.1
++  range_max: 40.0
++  range_noise_sigma: 0.02
++  range_resolution: 0.0
++  blind_zone: 0.1
++imu:
++  rate_hz: 200.0
++  gyro_noise_sigma: 0.0002
++  accel_noise_sigma: 0.02
++  gyro_bias:
++  - 0.0
++  - 0.0
++  - 0.0
++  accel_bias:
++  - 0.0
++  - 0.0
++  - 0.0
++  gravity_norm: 9.7946
++fake_truth:
++  rate_hz: 400.0
++  speed: 0.2
++  climb_s: 8.0
++pillar_geometry:
++  type: box_below_cylinder_above
++  box_half_side_m: 0.1
++  cylinder_radius_m: 0.1
++  z_split: 2.1
++  note: 'SPEC S2: the pillar is a 0.2 m square below z_split and a 0.2 m diameter
++    cylinder above; the mission flies at 2.0 m (the box)'
++arena:
++  floor_z: 0.0
++  ceiling_z: 4.5
++  walls:
++    x:
++    - -14.0
++    - 14.0
++    y:
++    - -14.0
++    - 14.0
++mission:
++  takeoff_alt: 2.0
++  hold_s: 0.0
++  laps: 1
++  shape: straight
++  corners:
++  - - 10.0
++    - 0.0
++    - 2.0
++pillars: []
+diff --git a/tests/test_ground_kinematics.py b/tests/test_ground_kinematics.py
+new file mode 100644
+index 0000000..b2d0e94
+--- /dev/null
++++ b/tests/test_ground_kinematics.py
+@@ -0,0 +1,44 @@
++from pathlib import Path
++import sys
++import unittest
++import shutil
++
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
++from check_ground_kinematics import liftoff_consistency
++from check_sitl_ground_contact import check
++
++
++class LiftoffKinematics(unittest.TestCase):
++    def samples(self,clamp):
++        rows=[];z=.1;v=0.;dt=1/1200
++        for i in range(1800):
++            if i>200:
++                v+=2*dt;z+=v*dt
++                if clamp and z<=.101:z=.1
++            rows.append(dict(t_us=i*dt*1e6,pd=-z,vd=-v))
++        return rows
++
++    def test_detects_old_one_millimetre_clamp_stiction(self):
++        result=liftoff_consistency(self.samples(True))
++        self.assertFalse(result['ok']);self.assertGreater(result['hidden_upward_travel_m'],.2)
++
++    def test_consistent_liftoff_has_no_hidden_rise(self):
++        result=liftoff_consistency(self.samples(False))
++        self.assertTrue(result['ok']);self.assertEqual(result['clamped_rising_samples'],0)
++
++
++@unittest.skipUnless((Path(__file__).resolve().parents[1]/'.build/ardupilot/.git').exists()
++                     and shutil.which('g++'), 'needs pinned SITL checkout and native C++ compiler')
++class ProductionContactPredicate(unittest.TestCase):
++    def test_old_actual_contact_code_fails_liftoff_and_boundary_checks(self):
++        result=check(Path(__file__).resolve().parents[1]/'.build/ardupilot',False)
++        self.assertEqual(result.returncode,1,result.stdout+result.stderr)
++        self.assertIn('checks=45 failures=27',result.stdout)
++
++    def test_patched_actual_contact_code_passes_contact_and_no_movement_checks(self):
++        result=check(Path(__file__).resolve().parents[1]/'.build/ardupilot',True)
++        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
++        self.assertIn('checks=45 failures=0',result.stdout)
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/tests/test_guided_profile.py b/tests/test_guided_profile.py
+new file mode 100644
+index 0000000..13845a7
+--- /dev/null
++++ b/tests/test_guided_profile.py
+@@ -0,0 +1,27 @@
++import subprocess
++from pathlib import Path
++import unittest
++
++ROOT=Path(__file__).resolve().parents[1]
++
++
++class GuidedProfilePairing(unittest.TestCase):
++    def profile(self,name):
++        return subprocess.run(['bash','-c','source "$1"; stage12_guided_profile "$2"',
++                               'test',str(ROOT/'scripts/guided_profile.sh'),name],capture_output=True,text=True)
++
++    def test_original_and_repair_profiles_keep_their_fcu_speed_limits(self):
++        for kind in ['sitl','repair']:
++            for speed,expected in [(2,'guided_limits_pva_2ms_pos22.parm'),(4,'guided_limits_pva_4ms_pos26_yaw150.parm')]:
++                with self.subTest(kind=kind,speed=speed):
++                    result=self.profile(f'/config/super_planner_{kind}_{speed}ms.yaml')
++                    self.assertEqual(result.returncode,0,result.stderr)
++                    self.assertEqual(result.stdout.strip(),expected)
++
++    def test_unrecognized_profile_requires_explicit_fcu_parameters(self):
++        result=self.profile('unknown.yaml')
++        self.assertNotEqual(result.returncode,0)
++        self.assertEqual(result.stdout,'')
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/tests/test_recovery_policy.cpp b/tests/test_recovery_policy.cpp
+new file mode 100644
+index 0000000..f8a5d96
+--- /dev/null
++++ b/tests/test_recovery_policy.cpp
+@@ -0,0 +1,34 @@
++// Standalone production-policy behavior, no ROS graph or planner dependencies.
++#include "fsm/recovery_policy.hpp"
++#include <iostream>
++
++int main() {
++    int failures = 0;
++    const auto check = [&](bool ok, const char *name) {
++        if (!ok) { std::cerr << "FAIL: " << name << '\n'; ++failures; }
++    };
++    check(fsm::brakeDisposition(false) == fsm::RecoveryState::UNSAFE_STOP,
++          "an unverified brake must terminate normal tracking");
++    check(fsm::brakeDisposition(true) == fsm::RecoveryState::HOLDING_REPLAN,
++          "a verified brake preserves the goal for recovery");
++    check(fsm::recoveryTransition(fsm::RecoveryState::UNSAFE_STOP, fsm::RecoveryState::TRACKING)
++              == fsm::RecoveryState::UNSAFE_STOP, "new goal cannot clear a terminal unsafe state");
++    check(fsm::recoveryTransition(fsm::RecoveryState::TRACKING, fsm::RecoveryState::HOLDING_REPLAN)
++              == fsm::RecoveryState::HOLDING_REPLAN, "safe recovery may retain its active goal");
++    fsm::RestRetryGate retry;
++    check(retry.allow(10.0, 10.0), "first rest attempt is immediate");
++    check(!retry.allow(10.01, 10.0), "10ms FSM tick must not trigger another solve");
++    check(retry.allow(10.11, 10.0), "the next replan period may retry the retained goal");
++    check(!retry.expired(17.99), "temporary failure remains recoverable");
++    check(retry.expired(18.0), "fresh held samples cannot hide eight seconds without a new plan");
++    retry.reset();
++    check(!retry.expired(100.0), "an accepted plan clears the rest-failure deadline");
++    check(retry.allow(100.0, 10.0), "a later goal may start a new recovery cycle");
++    retry.onWaitForGoal();
++    check(!retry.expired(120.0), "intentional goal idle is not failed replanning time");
++    check(retry.allow(120.0, 10.0), "a new goal after idle gets its own planning attempt");
++    check(!retry.expired(127.99), "new goal keeps the complete retry window");
++    check(retry.expired(128.0), "new failed cycle still expires after eight seconds");
++    if (!failures) std::cout << "PASS recovery policy\n";
++    return failures ? 1 : 0;
++}
+diff --git a/tests/test_sensor_transport.py b/tests/test_sensor_transport.py
+new file mode 100644
+index 0000000..b45f0a6
+--- /dev/null
++++ b/tests/test_sensor_transport.py
+@@ -0,0 +1,140 @@
++"""Process-local UDP transport and bounded SHM evidence regression tests."""
++
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++import xml.etree.ElementTree as ET
++
++SRC = Path(__file__).resolve().parents[1] / "sim" / "src"
++sys.path.insert(0, str(SRC))
++
++
++class SensorTransportTest(unittest.TestCase):
++    def setUp(self):
++        # Import inside setUp so an absent implementation is an explicit RED failure.
++        import importlib.util
++        self.assertIsNotNone(importlib.util.find_spec("sensor_transport"), "sensor transport configuration is missing")
++        import sensor_transport
++        self.transport = sensor_transport
++
++    def test_default_sets_only_sensor_process_discovery_environment(self):
++        initial = {
++            "ROS_LOCALHOST_ONLY": "1",
++            "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
++            "FASTRTPS_DEFAULT_PROFILES_FILE": "/old/user.xml",
++            "RMW_FASTRTPS_PUBLICATION_MODE": "ASYNCHRONOUS",
++            "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
++            "ROS_DOMAIN_ID": "182",
++            "KEEP_ME": "unchanged",
++        }
++        with patch.dict(os.environ, initial, clear=True):
++            configured = self.transport.configure_sensor_transport()
++            profile = Path(configured["profile_path"])
++            self.assertEqual(configured["mode"], "udp_loopback")
++            self.assertTrue(profile.is_absolute())
++            self.assertTrue(profile.is_file())
++            self.assertEqual(dict(os.environ), dict(initial, FASTRTPS_DEFAULT_PROFILES_FILE=str(profile),
++                ROS_LOCALHOST_ONLY="0", ROS_AUTOMATIC_DISCOVERY_RANGE="SYSTEM_DEFAULT"))
++            child = subprocess.check_output([sys.executable, "-c", "import os; print(os.environ['ROS_LOCALHOST_ONLY'])"], text=True)
++            self.assertEqual(child.strip(), "0")
++
++    def test_builtin_rollback_preserves_environment_even_with_static_peers(self):
++        initial = {"STAGE12_SENSOR_TRANSPORT": "builtin", "ROS_LOCALHOST_ONLY": "1",
++                   "ROS_STATIC_PEERS": "192.0.2.1", "FASTRTPS_DEFAULT_PROFILES_FILE": "/user.xml"}
++        with patch.dict(os.environ, initial, clear=True):
++            self.assertEqual(self.transport.configure_sensor_transport(), {"mode": "builtin", "profile_path": None})
++            self.assertEqual(dict(os.environ), initial)
++
++    def test_unknown_or_empty_mode_fails_before_environment_changes(self):
++        for mode in ("udp", "UDP_LOOPBACK", "", "../udp_loopback"):
++            initial = {"STAGE12_SENSOR_TRANSPORT": mode, "ROS_LOCALHOST_ONLY": "1"}
++            with self.subTest(mode=mode), patch.dict(os.environ, initial, clear=True):
++                with self.assertRaisesRegex(ValueError, "STAGE12_SENSOR_TRANSPORT"):
++                    self.transport.configure_sensor_transport()
++                self.assertEqual(dict(os.environ), initial)
++
++    def test_missing_profile_fails_before_environment_changes(self):
++        initial = {"ROS_LOCALHOST_ONLY": "1"}
++        with tempfile.TemporaryDirectory() as directory:
++            missing = Path(directory) / "missing.xml"
++            with patch.dict(os.environ, initial, clear=True), patch.object(self.transport, "_PROFILE_PATH", missing):
++                with self.assertRaisesRegex(FileNotFoundError, "sensor.*profile"):
++                    self.transport.configure_sensor_transport()
++                self.assertEqual(dict(os.environ), initial)
++
++    def test_nonempty_static_peers_fail_without_network_scope_change(self):
++        for peers in ("192.0.2.1", "127.0.0.1", "localhost;192.0.2.1"):
++            initial = {"ROS_STATIC_PEERS": peers, "ROS_LOCALHOST_ONLY": "1"}
++            with self.subTest(peers=peers), patch.dict(os.environ, initial, clear=True):
++                with self.assertRaisesRegex(ValueError, "ROS_STATIC_PEERS"):
++                    self.transport.configure_sensor_transport()
++                self.assertEqual(dict(os.environ), initial)
++        with patch.dict(os.environ, {"ROS_STATIC_PEERS": ""}, clear=True):
++            self.assertEqual(self.transport.configure_sensor_transport()["mode"], "udp_loopback")
++
++    def test_profile_disables_builtin_and_limits_all_user_transports_to_loopback_udp(self):
++        with patch.dict(os.environ, {}, clear=True):
++            configured = self.transport.configure_sensor_transport()
++        root = ET.parse(configured["profile_path"]).getroot()
++        ns = {"dds": "http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles"}
++        descriptors = root.findall("dds:transport_descriptors/dds:transport_descriptor", ns)
++        self.assertEqual(len(descriptors), 1)
++        descriptor = descriptors[0]
++        self.assertEqual(descriptor.findtext("dds:type", namespaces=ns), "UDPv4")
++        self.assertEqual([node.text for node in descriptor.findall("dds:interfaceWhiteList/dds:address", ns)], ["127.0.0.1"])
++        participant = root.find("dds:participant", ns)
++        self.assertEqual(participant.get("is_default_profile"), "true")
++        self.assertEqual(participant.findtext("dds:rtps/dds:useBuiltinTransports", namespaces=ns), "false")
++        self.assertEqual([node.text for node in participant.findall("dds:rtps/dds:userTransports/dds:transport_id", ns)],
++                         [descriptor.findtext("dds:transport_id", namespaces=ns)])
++
++    def test_inspection_reports_only_unique_fastrtps_shared_memory_paths(self):
++        maps = (
++            "1-2 rw-s 0 00:01 1 /dev/shm/fastrtps_port7420\n"
++            "3-4 rw-s 0 00:01 1 /dev/shm/fastrtps_port7420\n"
++            "5-6 rw-s 0 00:01 2 /dev/shm/fastrtps_abcd (deleted)\n"
++            "7-8 rw-s 0 00:01 3 /dev/shm/lttng-ust-wait-8\n"
++            "9-a r-xp 0 00:01 4 /lib/libfastrtps.so\n"
++        )
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "maps"
++            path.write_text(maps)
++            initial = {"STAGE12_SENSOR_TRANSPORT": "builtin", "FASTRTPS_DEFAULT_PROFILES_FILE": "/existing.xml"}
++            with patch.dict(os.environ, initial, clear=True), patch.object(self.transport, "_PROC_MAPS_PATH", path):
++                inspected = self.transport.inspect_sensor_transport()
++                self.assertEqual(dict(os.environ), initial)
++            self.assertEqual(inspected["fastrtps_shm_mappings"], ["/dev/shm/fastrtps_port7420", "/dev/shm/fastrtps_abcd (deleted)"])
++            self.assertEqual(inspected["mode"], "builtin")
++            self.assertEqual(inspected["profile_path"], "/existing.xml")
++            self.assertFalse(inspected["maps_truncated"])
++            self.assertIsNone(inspected["maps_error"])
++
++    def test_inspection_bounds_input_and_mapping_output(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "maps"
++            lines = [f"1-2 rw-s 0 00:01 1 /dev/shm/fastrtps_{index}\n" for index in range(10)]
++            path.write_text("".join(lines))
++            with patch.object(self.transport, "_PROC_MAPS_PATH", path), patch.object(self.transport, "_MAX_SHM_MAPPINGS", 2):
++                inspected = self.transport.inspect_sensor_transport()
++            self.assertEqual(inspected["fastrtps_shm_mappings"], ["/dev/shm/fastrtps_0", "/dev/shm/fastrtps_1"])
++            self.assertTrue(inspected["maps_truncated"])
++            with patch.object(self.transport, "_PROC_MAPS_PATH", path), patch.object(self.transport, "_MAX_MAPS_BYTES", len(lines[0])):
++                inspected = self.transport.inspect_sensor_transport()
++            self.assertEqual(inspected["fastrtps_shm_mappings"], ["/dev/shm/fastrtps_0"])
++            self.assertTrue(inspected["maps_truncated"])
++
++    def test_unavailable_maps_is_visible_without_startup_failure(self):
++        with tempfile.TemporaryDirectory() as directory:
++            with patch.object(self.transport, "_PROC_MAPS_PATH", Path(directory) / "missing"):
++                inspected = self.transport.inspect_sensor_transport()
++        self.assertEqual(inspected["fastrtps_shm_mappings"], [])
++        self.assertIsInstance(inspected["maps_error"], str)
++        self.assertFalse(inspected["maps_truncated"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_small_square_world.py b/tests/test_small_square_world.py
+new file mode 100644
+index 0000000..0add604
+--- /dev/null
++++ b/tests/test_small_square_world.py
+@@ -0,0 +1,42 @@
++import copy
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++import numpy as np
++import yaml
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/'scripts'))
++from make_small_square_world import build_small_square
++from make_validation_worlds import avoidance_geometry,render_world
++from score_sitl import World,clearance_samples
++
++
++class SmallSquareWorldTest(unittest.TestCase):
++    def test_fixed_small_square_preserves_physical_profiles_and_has_obstructed_feasible_legs(self):
++        template=yaml.safe_load((ROOT/'sim/worlds/forest_hex20_dense.yaml').read_text())
++        original=copy.deepcopy(template)
++        world=build_small_square(template)
++        self.assertEqual(template,original)
++        self.assertEqual(len(world['pillars']),18)
++        self.assertEqual(world['mission']['corners'],[[6.,0.,2.],[6.,6.,2.],[0.,6.,2.],[0.,0.,2.]])
++        for source,pillar in zip(template['pillars'],world['pillars']):
++            self.assertEqual(source['segments'],pillar['segments'])
++            self.assertEqual(source['yaw_deg'],pillar['yaw_deg'])
++        geometry=avoidance_geometry(world,dense_clearance=.35)
++        self.assertTrue(geometry['route_connected'])
++        self.assertEqual(geometry['local_disconnected_legs'],[])
++        with tempfile.TemporaryDirectory() as temp:
++            path=Path(temp)/'world.yaml';path.write_text(render_world(world))
++            physical=World.load(str(path))
++            blocked=np.array([[3,0,2],[6,3,2],[3,6,2],[0,3,2]])
++            trunk,_=clearance_samples(blocked,physical,.225)
++            self.assertTrue(np.all(trunk<0),'each nominal direct leg must meet a real pillar')
++            corners=np.array(world['mission']['corners'])
++            trunk,walls=clearance_samples(corners,physical,.225)
++            self.assertTrue(np.all(np.minimum(trunk,walls)>.5))
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/tests/test_super_recovery_contract.py b/tests/test_super_recovery_contract.py
+new file mode 100644
+index 0000000..75ff738
+--- /dev/null
++++ b/tests/test_super_recovery_contract.py
+@@ -0,0 +1,71 @@
++"""Recovery contracts exercise real adapter/policy code without a ROS graph."""
++from pathlib import Path
++import sys
++from types import SimpleNamespace as NS
++import unittest
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bridge_nodes"))
++from common.frames import Calib
++from planner.cmd_stream import TRAJECTROY_STATUS_ABORT, TRAJECTORY_STATUS_READY, TourPacer
++from thin.planner_source_super import apply_super_reference
++from thin.recovery_watchdog import RecoveryWatchdog
++
++
++class NativeRecoveryContract(unittest.TestCase):
++    def test_native_abort_cannot_be_wrapped_as_a_ready_mission_sample(self):
++        msg = NS(header=NS(stamp=None), trajectory_flag=TRAJECTORY_STATUS_READY, yaw=0.0)
++        vector = lambda: NS(x=1.0, y=2.0, z=3.0)
++        ref = NS(header=NS(stamp=NS(sec=1, nanosec=0)), position=vector(),
++                 velocity=vector(), acceleration=vector(), yaw=0.0,
++                 trajectory_flag=TRAJECTROY_STATUS_ABORT)
++        result = apply_super_reference(msg, ref, Calib(np.eye(3), np.zeros(3)))
++        self.assertEqual(result.trajectory_flag, TRAJECTROY_STATUS_ABORT)
++
++
++class RecoveryLiveness(unittest.TestCase):
++    def test_real_pacer_intentional_fifteen_second_dwell_does_not_abort(self):
++        pacer = TourPacer(np.array([[0.,0.,2.],[2.,0.,2.]]),15.,.3,.3,0.,60.,0.,
++                          arm_above_m=-float('inf'),entry_hold_s=15.)
++        guard = RecoveryWatchdog()
++        for now in range(18):
++            pacer.step(np.array([0.,0.,2.]),0.,float(now))
++            self.assertIsNone(guard.observe(pacer.i_leg,[0.,0.,2.],float(now),dwelling=pacer.dwelling))
++        self.assertEqual(pacer.i_leg,1)
++        self.assertIsNone(guard.observe(1,[0.,0.,2.],27.9))
++        self.assertIsNotNone(guard.observe(1,[0.,0.,2.],28.))
++
++    def test_unsafe_status_aborts_and_cannot_be_cleared_by_later_tracking(self):
++        guard = RecoveryWatchdog()
++        self.assertIsNotNone(guard.update_status("UNSAFE_STOP"), "unsafe recovery must terminate the mission")
++        self.assertIn("UNSAFE_STOP", guard.update_status("TRACKING"))
++
++    def test_fresh_stationary_references_do_not_reset_progress_deadline(self):
++        guard = RecoveryWatchdog()
++        self.assertIsNone(guard.observe(2, [1.0, 0.0, 2.0], 10.0))
++        for i in range(1, 120):
++            self.assertIsNone(guard.observe(2, [1.01, 0.0, 2.0], 10.0 + i / 10.0))
++        failure = guard.observe(2, [1.01, 0.0, 2.0], 22.0)
++        self.assertIsNotNone(failure, "stationary endpoint samples must not refresh progress")
++        self.assertIn("no measured progress", failure)
++
++    def test_one_failed_plan_with_safe_incumbent_does_not_abort(self):
++        guard = RecoveryWatchdog()
++        guard.update_status("TRACKING")
++        self.assertIsNone(guard.observe(2, [0.0, 0.0, 2.0], 1.0))
++        self.assertIsNone(guard.observe(2, [0.4, 0.0, 2.0], 2.0))
++        guard.update_status("HOLDING_REPLAN")
++        self.assertIsNone(guard.observe(2, [0.4, 0.0, 2.0], 3.0))
++        guard.update_status("TRACKING")
++        self.assertIsNone(guard.observe(2, [0.8, 0.0, 2.0], 4.0))
++
++    def test_new_leg_starts_a_fresh_progress_window(self):
++        guard = RecoveryWatchdog()
++        guard.observe(2, [0.0, 0.0, 2.0], 1.0)
++        self.assertIsNone(guard.observe(3, [0.0, 0.0, 2.0], 12.9))
++        self.assertIsNone(guard.observe(3, [0.1, 0.0, 2.0], 24.0))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_truth_diagnostics.py b/tests/test_truth_diagnostics.py
+new file mode 100644
+index 0000000..434830d
+--- /dev/null
++++ b/tests/test_truth_diagnostics.py
+@@ -0,0 +1,204 @@
++"""Truth boundary diagnostics preserve delivery and retain only bounded evidence."""
++import importlib.util
++import json
++import os
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++SRC = Path(__file__).resolve().parents[1] / "sim" / "src"
++sys.path.insert(0, str(SRC))
++
++
++class TruthDiagnosticsTest(unittest.TestCase):
++    def setUp(self):
++        self.assertIsNotNone(importlib.util.find_spec("truth_diagnostics"),
++                             "truth boundary diagnostics are missing")
++        import truth_diagnostics
++        self.module = truth_diagnostics
++        self.directory = tempfile.TemporaryDirectory()
++        self.addCleanup(self.directory.cleanup)
++        self.path = Path(self.directory.name) / "truth.json"
++
++    def attach(self, operations, sink=None):
++        wrapped, probe = self.module.attach(self.path, operations, sink)
++        self.addCleanup(probe.close)
++        return wrapped, probe
++
++    def test_operations_preserve_results_arguments_exceptions_and_original_mapping(self):
++        # Catches skipped calls, changed payloads/results, swallowed errors, or eager I/O.
++        payload = b"TAP 0 1000 rest"
++        received = (payload, ("127.0.0.1", 1))
++        parsed = object()
++        written = []
++        failure = RuntimeError("write failed")
++        def receive(size):
++            self.assertEqual(size, 2048)
++            return received
++        def parse(data):
++            self.assertIs(data, payload)
++            return parsed
++        def stats_add(sample):
++            self.assertIs(sample, parsed)
++            return sample
++        def csv_write(line):
++            written.append(line)
++            raise failure
++        operations = dict(recv=receive, parse=parse, stats_add=stats_add, csv_write=csv_write)
++        wrapped, probe = self.attach(operations)
++        self.assertIs(operations['recv'], receive)
++        self.assertIs(wrapped['recv'](2048), received)
++        self.assertIs(wrapped['parse'](payload), parsed)
++        self.assertIs(wrapped['stats_add'](parsed), parsed)
++        with self.assertRaises(RuntimeError) as caught:
++            wrapped['csv_write']("line")
++        self.assertIs(caught.exception, failure)
++        self.assertEqual(written, ["line"])
++        self.assertFalse(self.path.exists())
++        summary = probe.summary()
++        self.assertEqual(summary['input']['count'], 1)
++        for stage in ('tap.recv', 'tap.parse', 'tap.stats', 'tap.csv'):
++            self.assertEqual(summary['stages'][stage]['calls'], 1)
++            event = summary['stages'][stage]['largest'][0]
++            self.assertGreaterEqual(event['end_ns'], event['start_ns'])
++            self.assertGreaterEqual(event['thread_cpu_ms'], 0)
++        probe.close()
++        self.assertEqual(json.loads(self.path.read_text())['input']['count'], 1)
++
++    def test_raw_and_fanout_streams_record_completion_independently_and_are_bounded(self):
++        # Catches fanout incorrectly marking raw input or observing before a send succeeds.
++        source = iter(range(1000, 26000, 1000))
++        delivered = []
++        def receive(size):
++            return (f"TAP 0 {next(source)} rest".encode(), ("127.0.0.1", 2))
++        def send(data, destination):
++            delivered.append((data, destination))
++            return len(data)
++        wrapped, probe = self.attach(dict(recv=receive, fan_send=send))
++        for index in range(25):
++            data, _ = wrapped['recv'](2048)
++            if index % 2 == 0:
++                self.assertEqual(wrapped['fan_send'](data, ('127.0.0.1', 3)), len(data))
++        self.assertEqual(len(delivered), 13)
++        summary = probe.summary()
++        self.assertEqual(summary['input']['count'], 25)
++        self.assertEqual(summary['fanout']['count'], 13)
++        self.assertEqual(len(summary['input']['largest']), 8)
++        self.assertEqual(len(summary['fanout']['largest']), 8)
++        self.assertEqual(summary['fanout']['last']['source_us'], 25000)
++        self.assertIn('thread_cpu_ns', summary['fanout']['last'])
++        self.assertEqual(summary['stages']['fanout.send']['calls'], 13)
++        self.assertEqual(summary['stages']['truth.loop_work']['calls'], 24)
++        self.assertIn('thread_cpu_ms', summary['input']['largest'][0])
++        self.assertIn('tid', summary['input']['largest'][0])
++        self.assertEqual(len(summary['stages']['fanout.send']['largest']), 8)
++        summary['fanout']['largest'].clear()
++        self.assertEqual(len(probe.summary()['fanout']['largest']), 8)
++
++    def test_failed_receive_and_send_do_not_create_successful_stream_boundaries(self):
++        # Catches phantom packet/completion observations on socket failures.
++        failure = OSError("network unavailable")
++        def fail(*args):
++            raise failure
++        wrapped, probe = self.attach(dict(recv=fail, fan_send=fail))
++        for operation, arguments in ((wrapped['recv'], (2048,)),
++                                     (wrapped['fan_send'], (b'TAP 0 1000 rest', ('127.0.0.1', 3)))):
++            with self.assertRaises(OSError) as caught:
++                operation(*arguments)
++            self.assertIs(caught.exception, failure)
++        summary = probe.summary()
++        self.assertEqual(summary['input']['count'], 0)
++        self.assertEqual(summary['fanout']['count'], 0)
++        self.assertEqual(summary['stages']['tap.recv']['calls'], 1)
++        self.assertEqual(summary['stages']['fanout.send']['calls'], 1)
++
++    def test_failed_fanout_keeps_bounded_errno_source_and_attempt_evidence(self):
++        def fail(*args):raise BlockingIOError(11, 'temporarily unavailable')
++        wrapped, probe = self.attach(dict(fan_send=fail))
++        for stamp in range(20):
++            with self.assertRaises(BlockingIOError):
++                wrapped['fan_send'](f'TAP 0 {stamp} rest'.encode(), ('127.0.0.1',3))
++        state=probe.summary()['fanout']
++        self.assertEqual(state['attempts'],20);self.assertEqual(state['failures'],20)
++        self.assertEqual(state['count'],0);self.assertEqual(len(state['errors']),8)
++        self.assertEqual(state['errors'][0]['errno'],11)
++        self.assertIsInstance(state['errors'][0]['source_us'],int)
++        self.assertGreaterEqual(state['errors'][0]['end_ns'],state['errors'][0]['start_ns'])
++
++    def test_local_work_boundary_excludes_subsequent_receive_timeout(self):
++        _,probe=self.attach({})
++        with patch.object(self.module.time,'monotonic_ns',return_value=1000000):
++            probe.input(b'TAP 0 1000 rest')
++        with patch.object(self.module.time,'monotonic_ns',return_value=76000000):
++            probe.before_receive()
++        with patch.object(self.module.time,'monotonic_ns',return_value=600000000):
++            probe.before_receive()
++        state=probe.summary()['stages']['truth.loop_work']
++        self.assertEqual(state['calls'],1);self.assertEqual(state['max_wall_ms'],75.)
++
++    def test_sink_wrappers_preserve_delivery_and_nested_stage_evidence(self):
++        # ROS is an external dependency; this double exercises the real wrapper nesting.
++        delivered = []
++        token = object()
++        class Publisher:
++            def __init__(self, name): self.name = name
++            def publish(self, message):
++                delivered.append((self.name, message))
++                return token
++        class Transform:
++            def sendTransform(self, message):
++                delivered.append(('tf', message))
++                return token
++        class Sink:
++            def __init__(self):
++                self.pub_clock = Publisher('clock')
++                self.pub_rtf = Publisher('rtf')
++                self.pub_odom = Publisher('odom')
++                self.tf = Transform()
++            def publish(self, message):
++                self.pub_clock.publish(message)
++                self.pub_rtf.publish(message)
++                self.pub_odom.publish(message)
++                return self.tf.sendTransform(message)
++            def spin_once(self): return token
++        sink = Sink()
++        _, probe = self.attach({}, sink)
++        message = object()
++        self.assertIs(sink.publish(message), token)
++        self.assertIs(sink.spin_once(), token)
++        self.assertEqual(delivered, [('clock', message), ('rtf', message), ('odom', message), ('tf', message)])
++        stages = probe.summary()['stages']
++        for name in ('truth.clock_publish', 'truth.rtf_publish', 'truth.odom_publish',
++                     'truth.tf_send', 'truth.publish', 'truth.spin_once'):
++            self.assertEqual(stages[name]['calls'], 1)
++        self.assertEqual(probe.active, {})
++
++    def test_metadata_reports_inherited_runtime_without_mutating_environment_or_claiming_sensor_mode(self):
++        # Catches accidental transport reconfiguration and unbounded/unavailable map evidence.
++        maps = Path(self.directory.name) / 'maps'
++        maps.write_text('1-2 rw-s 0 00:01 1 /dev/shm/fastrtps_port42\n'
++                        '3-4 rw-s 0 00:01 1 /dev/shm/fastrtps_port42\n'
++                        '5-6 r-xp 0 00:01 2 /lib/libfastrtps.so\n')
++        initial = {'ROS_LOCALHOST_ONLY': '1', 'RMW_FASTRTPS_PUBLICATION_MODE': 'SYNCHRONOUS',
++                   'STAGE12_SENSOR_TRANSPORT': 'udp_loopback'}
++        with patch.dict(os.environ, initial, clear=True), patch.object(self.module, '_PROC_MAPS_PATH', maps):
++            _, probe = self.attach({})
++            self.assertEqual(dict(os.environ), initial)
++        metadata = probe.summary()['metadata']
++        self.assertEqual(metadata['role'], 'truth_rx')
++        self.assertEqual(metadata['effective_environment']['RMW_FASTRTPS_PUBLICATION_MODE'], 'SYNCHRONOUS')
++        self.assertNotIn('sensor_publication_mode', metadata)
++        self.assertNotIn('mode', metadata['proc_maps'])
++        self.assertEqual(metadata['proc_maps']['fastrtps_shm_mappings'], ['/dev/shm/fastrtps_port42'])
++        with patch.object(self.module, '_PROC_MAPS_PATH', maps), patch.object(self.module, '_MAX_MAPS_BYTES', 50):
++            _, bounded = self.attach({})
++        self.assertTrue(bounded.summary()['metadata']['proc_maps']['maps_truncated'])
++        with patch.object(self.module, '_PROC_MAPS_PATH', maps.with_name('absent')):
++            _, unavailable = self.attach({})
++        self.assertIn('FileNotFoundError', unavailable.summary()['metadata']['proc_maps']['maps_error'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_truth_transport.py b/tests/test_truth_transport.py
+new file mode 100644
+index 0000000..5fca3fb
+--- /dev/null
++++ b/tests/test_truth_transport.py
+@@ -0,0 +1,50 @@
++"""Truth ROS transport cannot inherit the sensor's independent mode switch."""
++import os
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'sim/src'))
++
++
++class TruthTransportTest(unittest.TestCase):
++    def module(self):
++        import truth_transport
++        return truth_transport
++
++    def test_default_truth_only_uses_loopback_async_before_ros_init(self):
++        module=self.module()
++        initial=dict(STAGE12_SENSOR_TRANSPORT='builtin',ROS_LOCALHOST_ONLY='1',KEEP_ME='value')
++        with patch.dict(os.environ,initial,clear=True):
++            config=module.configure_truth_transport()
++            self.assertEqual(config['mode'],'udp_loopback')
++            self.assertEqual(os.environ['STAGE12_SENSOR_TRANSPORT'],'builtin')
++            self.assertEqual(os.environ['RMW_FASTRTPS_PUBLICATION_MODE'],'ASYNCHRONOUS')
++            self.assertEqual(os.environ['ROS_LOCALHOST_ONLY'],'0')
++            self.assertEqual(os.environ['ROS_AUTOMATIC_DISCOVERY_RANGE'],'SYSTEM_DEFAULT')
++            self.assertEqual(os.environ['KEEP_ME'],'value')
++            self.assertTrue(Path(config['profile_path']).is_file())
++
++    def test_builtin_rollback_preserves_entire_inherited_environment(self):
++        module=self.module()
++        initial=dict(STAGE12_TRUTH_TRANSPORT='builtin',ROS_LOCALHOST_ONLY='1',ROS_STATIC_PEERS='192.0.2.1')
++        with patch.dict(os.environ,initial,clear=True):
++            self.assertEqual(module.configure_truth_transport()['mode'],'builtin')
++            self.assertEqual(dict(os.environ),initial)
++
++    def test_invalid_mode_or_publication_mode_is_rejected_before_mutation(self):
++        module=self.module()
++        for extra in [dict(STAGE12_TRUTH_TRANSPORT='bad'),dict(STAGE12_TRUTH_PUBLICATION_MODE='bad'),dict(ROS_STATIC_PEERS='192.0.2.1')]:
++            initial=dict(ROS_LOCALHOST_ONLY='1',**extra)
++            with self.subTest(extra=extra),patch.dict(os.environ,initial,clear=True):
++                with self.assertRaises(ValueError):module.configure_truth_transport()
++                self.assertEqual(dict(os.environ),initial)
++
++    def test_runtime_inspection_labels_truth_mode_even_when_sensor_mode_differs(self):
++        module=self.module()
++        with patch.dict(os.environ,dict(STAGE12_TRUTH_TRANSPORT='builtin',STAGE12_SENSOR_TRANSPORT='udp_loopback'),clear=True):
++            evidence=module.inspect_truth_transport()
++        self.assertEqual(evidence['mode'],'builtin')
++
++
++if __name__=='__main__':unittest.main()
