@@ -1,0 +1,52 @@
+{
+  "status": "finalized",
+  "units": "mm",
+  "source": "current desktop Stage 8 final files",
+  "single_valid_solid": true,
+  "current_STEP_matches_latest_verified_bracket": true,
+  "symmetric_difference_mm3": 0.0,
+  "four_post_bore_axes_XZ_mm": [
+    [
+      32.539007,
+      -22.0
+    ],
+    [
+      32.539007,
+      22.0
+    ],
+    [
+      101.539007,
+      -22.0
+    ],
+    [
+      101.539007,
+      22.0
+    ]
+  ],
+  "four_post_bore_diameter_mm": 3.7,
+  "common_base_row_spacing_mm": [
+    81,
+    69,
+    62
+  ],
+  "base_lateral_spacing_mm": 44,
+  "STL_watertight_single_component": true,
+  "STL_relative_volume_error": 3.963702333590398e-05,
+  "STL_bounds_match_STEP": true,
+  "bounds_mm": [
+    [
+      -69.4609929078,
+      -1e-07,
+      -76.0000001
+    ],
+    [
+      169.5390071922,
+      82.4472221513625,
+      76.0000001
+    ]
+  ],
+  "source_native_sha256": "4f69ba74e02bc95702354037d233f4642b031c585d59d92b55c9347117d99bd6",
+  "source_STEP_sha256": "59879f1b56942b3fb5a43d844f20b67456b29e3d5273dad043db82f7753110de",
+  "earlier_checks_reference": "frame_stage8_sync_20261203/final_verified.json",
+  "ordinary_long_straight_driver_access_to_every_screw_not_asserted": true
+}

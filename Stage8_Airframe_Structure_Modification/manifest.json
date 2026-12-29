@@ -1,30 +1,37 @@
 {
-  "snapshot_date": "2026-11-28",
+  "stage": "Stage 8 — Airframe Structure Modification",
+  "status": "finalized",
+  "units": "mm",
   "files": [
     {
+      "file": "bracket_current.png",
+      "bytes": 67953,
+      "sha256": "c5c09be85ac9ea21828845d2cf4f04e98e631404c90f49fb3487516ceed37c9b"
+    },
+    {
       "file": "models/支架_最终版.SLDPRT",
-      "bytes": 558727,
-      "sha256": "4803b56e533943f49cbb9f5115bfbb6ad0d51d68fb37aee91a8362edc43745b0"
+      "bytes": 557184,
+      "sha256": "4f69ba74e02bc95702354037d233f4642b031c585d59d92b55c9347117d99bd6"
     },
     {
       "file": "models/支架_最终版.STEP",
-      "bytes": 1332908,
-      "sha256": "53228d0c455c632aac3b2871cd9ed0fdf45d27b38c343120e1456014458b0c4e"
+      "bytes": 1483659,
+      "sha256": "59879f1b56942b3fb5a43d844f20b67456b29e3d5273dad043db82f7753110de"
     },
     {
       "file": "printing/支架_最终版.stl",
-      "bytes": 3178684,
-      "sha256": "abe499845090d042ce0266ead898e5a877034e2030cae1580953f6ff6969152f"
+      "bytes": 1780684,
+      "sha256": "01cbfeee30a7a708717d4a841cb9f4dec15ebff0066f878f7fad1ac99d8b2d72"
     },
     {
-      "file": "checks/支架_核对结果.json",
-      "bytes": 9103,
-      "sha256": "4cc4de7123b6e398c9b828f5430c86d1d75e707088baf491a681d7047bd1af6a"
+      "file": "README.md",
+      "bytes": 1993,
+      "sha256": "afcf87ede207998786fe397c863231a2539f17d3e4bab8a81d0b0746863b583e"
     },
     {
-      "file": "checks/支架_核对说明.txt",
-      "bytes": 1953,
-      "sha256": "c01b2e351bf2d6a975a1dcec5ff2ed95974f6be5d9ce5498e481c4b836364d47"
+      "file": "verification/geometry_checks.json",
+      "bytes": 1240,
+      "sha256": "bf702a1f02124b8dec38b5cfee8ffe901884993b51c97c81ac0e3491149b54a0"
     }
   ]
 }
