@@ -1,0 +1,45 @@
+{
+  "changed_instances": 10,
+  "nearby_interference_checks": 42,
+  "max_intersection_mm3": 0.0,
+  "nut_aligned_overlap_mm3": 0.0,
+  "nut_rotated_30_degrees_overlap_mm3": 1.7738046176441096,
+  "yoke_volume_mm3": 121799.71720320413,
+  "added_solid_yoke_mass_each_g": 13.66717209947597,
+  "wrench_flats_mm": 8,
+  "wrench_clearance_checks": 4,
+  "wrench_max_overlap_mm3": 0.0,
+  "print_extents_mm": [
+    225.78889455332032,
+    225.78889455332032,
+    63.9999999
+  ],
+  "print_mesh_watertight": true,
+  "support_centres_mm": [
+    242,
+    240
+  ],
+  "mount_face_to_steel_mm": 65.5,
+  "steel_screw_recess_nominal_mm": 0.2,
+  "native": {
+    "yoke": {
+      "method": "symmetric_boolean",
+      "difference_mm3": 0.0
+    },
+    "post": {
+      "method": "symmetric_boolean",
+      "difference_mm3": 0.0
+    }
+  },
+  "aircraft_components": 45,
+  "gear_components": 30,
+  "current_aircraft_step_solids": 45,
+  "reopened_and_resolved": true,
+  "original_transforms_preserved": true,
+  "unchanged_component_hashes_verified": 16,
+  "relocated_solidworks_component_counts": {
+    "无人机整机装配.SLDASM": 45,
+    "第十阶段_完整脚架.SLDASM": 30
+  },
+  "packaged_native_part_count": 16
+}
