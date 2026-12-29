@@ -1,0 +1,3 @@
+[submodule "Stage13_M20_Navigation_Reproduction/upstream"]
+	path = Stage13_M20_Navigation_Reproduction/upstream
+	url = https://github.com/wangfanxin/M20_webUI_navi.git

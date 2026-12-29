@@ -10,6 +10,7 @@
 | [第八阶段：机架改装](Stage8_Airframe_Structure_Modification/README.md) | 当前支架CAD成果包与核对 |
 | [第九阶段：上罩结构](Stage9_Upper_Enclosure_Structure/README.md) | 当前SolidWorks/STEP模型、效果图及几何核对 |
 | [第十二阶段：避障仿真](Stage12_SUPER_LIO_Simulation/README.md) | 当前源码修复、运行入口、结果摘要和未完成项 |
+| [第十三阶段：M20 导航复现](Stage13_M20_Navigation_Reproduction/README.md) | 固定上游源码、部署接续与复现记录；目标系统待定，尚未编译运行 |
 
 第十二阶段目前小方阵修后4/4通过；当前0.45米repair包络在原密集地图18轮任务均未通过，不能称完整工况已跑通。具体配置边界见阶段页。
 

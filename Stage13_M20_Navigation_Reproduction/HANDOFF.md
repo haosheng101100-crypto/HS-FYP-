@@ -1,0 +1,41 @@
+# 第十三阶段跨系统接续
+
+## 已明确的任务
+
+用户要求把 M20 导航项目放入本人 GitHub 的第十三阶段，之后在另一个尚未确定的系统重新部署，仅用于复现，不重新开发算法。
+
+- 本人仓库：https://github.com/haosheng101100-crypto/HS-FYP-
+- 阶段目录：`Stage13_M20_Navigation_Reproduction/`
+- 上游：https://github.com/wangfanxin/M20_webUI_navi
+- 固定提交：`1a12d2e32c05a6d5d05e3772fe22eefa5dd8f031`
+- 上游子目录：`ros2_m20pro_deploy`
+- 本轮状态：资料与源码引用准备；未在目标系统安装、编译、运行。
+
+## 下一次从这里开始
+
+先读取 README、DEPLOYMENT、REVIEW_NOTES 和 source.json，确认实际 OS、架构、ROS 版本、内存、磁盘与已有工作区。目标系统尚未决定，不假设沿用第十二阶段的 Linux 或 ROS 环境。
+
+在本人仓库执行：
+
+```bash
+git submodule update --init --checkout -- Stage13_M20_Navigation_Reproduction/upstream
+python3 Stage13_M20_Navigation_Reproduction/check_source.py
+```
+
+子模块固定到提交，不运行上游 `git pull`、不切到浮动分支。验证通过后进入 DEPLOYMENT 的环境和构建步骤。
+
+## 复现边界
+
+- 先做不连接机器人的 PC 软件闭环，明确选用自定义 SCAN 链路。
+- 不执行 GOS/NOS 部署、SSH、systemd 服务切换或实机发车。
+- 不运行原厂 v0 控制台作为替代证明。
+- 保留算法、速度、包络、障碍阈值、到达门限和时间戳处理原值。
+- 若编译或原测试失败，记录命令、日志、提交和失败用例。本阶段停在明确失败处，不自行修算法或把失败改成通过。
+- 缺少依赖可按已确认 Linux / ROS 环境补齐；需要迁移 ROS 版本、修改源码或更换基线时另行明确范围并记录。
+- 第十二阶段是另一套无人机避障项目，不混用其补丁、配置、结果或验收结论。
+
+## 应当汇报什么
+
+实际系统、上游提交、工作区、执行命令、依赖与编译结果、测试原始汇总、仿真终点误差和停止原因。若上游报告 REACHED，应独立计算到原目标距离，并区分替代位置停车。
+
+未执行写“未执行”；失败写失败；上游的历史 42/42、76 场景等只作为来源记录，不能转记为本人结果。
