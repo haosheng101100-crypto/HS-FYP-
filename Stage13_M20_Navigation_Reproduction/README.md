@@ -30,6 +30,8 @@
 
 ## 4. 使用与复现
 
+[Go2 四足步态生成与运动学仿真](go2_motion/README.md) 可独立编译两个原始节点。进入本阶段目录后运行 `python3 go2_motion/run.py`，观察机身轨迹和 12 个虚拟关节角。Linux 联跑待验证。
+
 在本阶段目录执行 `bash pc/run.sh --results` 播放四场景，或用 `bash pc/run.sh --replay` 播放平地路线。回放仅需 Python 3.10+ 和 PySide6。新建仿真工作区请先读 [PC 操作说明](pc/README.md)。
 
 [来源与许可](ATTRIBUTION.md) · [原版部署步骤](DEPLOYMENT.md) · [交接记录](HANDOFF.md) · [结果记录](results/README.md)

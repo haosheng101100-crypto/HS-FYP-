@@ -28,7 +28,7 @@
 | 阶段 | 研究任务 | 代表成果与验证范围 |
 | --- | --- | --- |
 | [12](Stage12_SUPER_LIO_Simulation/README.md) | [SUPER 避障仿真与 Super-LIO 建图](Stage12_SUPER_LIO_Simulation/README.md) | 小方阵 4/4 通过，0.45 m 包络在原密集地图为 0/18 |
-| [13](Stage13_M20_Navigation_Reproduction/README.md) | [M20 导航系统复现](Stage13_M20_Navigation_Reproduction/README.md) | PC 激光雷达精简版完成闭环仿真。堵墙和点云中断停车通过，直角弯与绕柱均提前报告到达 |
+| [13](Stage13_M20_Navigation_Reproduction/README.md) | [M20 导航系统复现](Stage13_M20_Navigation_Reproduction/README.md) · [Go2 步态与运动学](Stage13_M20_Navigation_Reproduction/go2_motion/README.md) | PC 激光雷达精简版完成闭环仿真。堵墙和点云中断停车通过，直角弯与绕柱均提前报告到达 |
 
 ## 版本与复现
 
