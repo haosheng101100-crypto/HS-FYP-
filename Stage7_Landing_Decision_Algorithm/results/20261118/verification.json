@@ -1,0 +1,70 @@
+{
+  "scenarios": {
+    "controlled_aligned": {
+      "candidates": 12,
+      "before": 8,
+      "after": 8,
+      "refinement": {}
+    },
+    "controlled_wait_window": {
+      "candidates": 12,
+      "before": 2,
+      "after": 8,
+      "refinement": {
+        "RECOVERED": 6
+      }
+    },
+    "real_stage6_sample": {
+      "candidates": 12,
+      "before": 0,
+      "after": 0,
+      "refinement": {
+        "CONSTRAINED_PLAN_INFEASIBLE": 8
+      }
+    },
+    "short_horizon_high_gap": {
+      "candidates": 12,
+      "before": 0,
+      "after": 0,
+      "refinement": {}
+    },
+    "real_stage6_lower_gap": {
+      "candidates": 16,
+      "before": 0,
+      "after": 1,
+      "refinement": {
+        "RECOVERED": 1,
+        "NO_NEW_TERMINAL_CONSTRAINT": 1,
+        "CONSTRAINED_PLAN_INFEASIBLE": 9,
+        "CONSTRAINED_PLAN_UNAVAILABLE": 1
+      }
+    }
+  },
+  "tests": {
+    "refined_regression_tests.log": 17,
+    "refined_regression_tests_core.log": 36,
+    "refined_regression_tests_legacy.log": 15,
+    "refined_tests.log": 10
+  },
+  "original_cases_sha256": "0cf58b0440f30e08a6f2d4764d0f05cbd61156c70c1724b9d0768fbbda9f1f56",
+  "evidence_sha256": {
+    "refined_regression_tests.log": "8fa992ed9cb5afe941c90de2c0d9e03de786307de4f4658ae9f48d311e172982",
+    "refined_regression_tests_core.log": "2290a22cb43228d2ae07cd4be8400b59e90585477a2635be550c18525f58d734",
+    "refined_regression_tests_legacy.log": "da075dbadb41eb4f9753c9e894ca0d9070645d76618672a4332c73b7dae485d9",
+    "refined_tests.log": "573a78d99a5db2a625a360b91f03cbbdcb53fb4cba3e4ccb0b6a7f02ec2684f4",
+    "stage7_refined_cases.json": "ca80c65ba7e4fe153c1a0705fc36fd5fb24c600eecc6164dbbe0c87126260964",
+    "refined_reserve_check.json": "560502d9d35026a5569e1abedc7084e187fb9ea98ff95c7bda3d7d520fea3044"
+  },
+  "environment": "Ubuntu VMware, Python 3.10.12",
+  "physics_run": false,
+  "reserve_check": {
+    "configured_m_s": 0.005,
+    "peak_tangential_speed_m_s": 0.044763285589553115,
+    "samples": 48
+  },
+  "implementation_sha256": {
+    "stage5_terminal_constraints.patch": "9db6474783e4384c7e9913e1dfccb82e0be4ed0bf489630d4475b3ccc6998012",
+    "refinement.py": "19d80cf3a5e68b101549eae1171eff7e23e34f64d40ce04ea38958918cb0bac8",
+    "opportunities.py": "ed21d9f601b183e5a9b7e5ea179ec0ea0c5c0da5c95554c27060963ffc7760a4"
+  }
+}

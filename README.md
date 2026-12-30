@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | [05](Stage5_Trajectory_Planning_Algorithm/README.md) | [移动平台着陆轨迹规划](Stage5_Trajectory_Planning_Algorithm/README.md) | 4 场落台，1 场安全退出，5 场均符合各自判据 |
 | [06](Stage6_Platform_Prediction_Algorithm/README.md) | [车辆平台运动预测](Stage6_Platform_Prediction_Algorithm/README.md) | 匀速、变速各落台一次，预测中断时完成安全退出 |
-| [07](Stage7_Landing_Decision_Algorithm/README.md) | [无人机择机降落决策](Stage7_Landing_Decision_Algorithm/README.md) | 已形成流程、代价函数与验收方案 |
+| [07](Stage7_Landing_Decision_Algorithm/README.md) | [无人机择机降落决策](Stage7_Landing_Decision_Algorithm/README.md) | 已交付离线候选比较与约束重算，覆盖 16 项决策测试，在线闭环待验证 |
 
 ## 机体与停机平台结构
 
@@ -44,3 +44,4 @@
 后续同步以源码、必要配置、精简结论和有价值的图/演示为主。重复快照、逐轮日志和大批过程数据留在本机，确需定位时仅上传关键片段。失败保留必要结论与版本条件，避免重复上传整批过程。
 
 第五阶段下载和校验方法见其README；各阶段本机路径、运行环境和验收范围以对应说明为准。
+

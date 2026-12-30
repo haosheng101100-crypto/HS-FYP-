@@ -1,0 +1,13 @@
+test_deck_cache_respects_height_and_dimensions (test_preparation.PreparationTests) ... ok
+test_horizontal_acceleration_is_propagated_to_descent_solver (test_preparation.PreparationTests) ... /home/haosheng/stage7_audit_20261118/venv/lib/python3.10/site-packages/cvxpy/reductions/solvers/solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+ok
+test_horizontal_acceleration_preparation_preserves_pva (test_preparation.PreparationTests) ... ok
+test_new_packet_has_independent_deck_cache (test_preparation.PreparationTests) ... ok
+test_preparation_rejects_acceleration_limit (test_preparation.PreparationTests) ... ok
+test_preparation_rejects_speed_limit_crossing (test_preparation.PreparationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.493s
+
+OK

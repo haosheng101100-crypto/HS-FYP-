@@ -1,0 +1,21 @@
+test_late_candidate_cannot_renew_the_original_forecast (test_opportunities.OpportunityTests) ... ok
+test_level_preparation_requires_compatible_initial_state (test_opportunities.OpportunityTests) ... ok
+test_missing_prediction_branch_cannot_enter_ranking (test_opportunities.OpportunityTests) ... ok
+test_old_packet_with_same_elapsed_grid_does_not_extend_validity (test_opportunities.OpportunityTests) ... ok
+test_one_incompatible_branch_rejects_the_common_reference (test_opportunities.OpportunityTests) ... /home/haosheng/stage7_audit_20261118/venv/lib/python3.10/site-packages/cvxpy/reductions/solvers/solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+ok
+test_preparation_end_state_is_the_descent_start (test_opportunities.OpportunityTests) ... ok
+test_unknown_forecast_timestamp_rejected (test_opportunities.OpportunityTests) ... ok
+test_wait_is_selected_when_an_early_branch_exceeds_speed_limit (test_opportunities.OpportunityTests) ... ok
+test_horizontal_acceleration_is_propagated_to_descent_solver (test_preparation.PreparationTests) ... ok
+test_horizontal_acceleration_preparation_preserves_pva (test_preparation.PreparationTests) ... ok
+test_preparation_rejects_acceleration_limit (test_preparation.PreparationTests) ... ok
+test_preparation_rejects_speed_limit_crossing (test_preparation.PreparationTests) ... ok
+test_common_contact_velocity_can_rescue_early_candidate (test_refinement.RefinementTests) ... ok
+test_nonoverlapping_deck_footprints_remain_rejected (test_refinement.RefinementTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 56.204s
+
+OK

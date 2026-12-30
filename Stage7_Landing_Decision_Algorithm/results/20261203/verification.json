@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "test_counts": {
+    "optimization_20261203_tests.log": 17,
+    "optimization_20261203_tests_core.log": 36,
+    "optimization_20261203_tests_legacy.log": 15,
+    "optimization_preparation_20261203.log": 6,
+    "optimization_tests_20261203.log": 14
+  },
+  "paired_candidates_verified": 4,
+  "mapping_300_calls_s": {
+    "rebuild": 0.5931475769999963,
+    "reuse": 0.0006604430000152206
+  },
+  "scope": "Offline prototype, constant horizontal acceleration preparation and packet-local deck cache; runtime control and physics pending",
+  "files": {
+    "work\\stage7_offline_20261118\\stage7\\opportunities.py": "23e3a6ddbe13a04fa5eda98eb7d12f3377631e58f8ae0f27ef534a0db1f32582",
+    "work\\stage7_offline_20261118\\tests\\test_preparation.py": "3ffe363a1e95e6bb6f6090e4901825eb79601b4a4156ae8fbcb95a91c2ffd34e",
+    "outputs\\stage7_optimization_20261203\\optimization_20261203.json": "91fbfd84b52fb7e5fa624cfc0c787dca28c4a6d99305d937a0f5e177cb355739"
+  }
+}

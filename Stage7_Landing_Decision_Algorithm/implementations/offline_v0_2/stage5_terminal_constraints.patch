@@ -1,0 +1,76 @@
+--- a/landing/receding_landing.py
++++ b/landing/receding_landing.py
+@@ -272,8 +272,14 @@
+             raise ValueError('Tracking feedback must precede the future planning start')
+         return data
+ 
+-    def solve(self, state, platform, now, duration, uncertainty=None,tracking_envelope=None):
+-        """One fixed-time SOCP; no flight permissions, no implicit fallback."""
++    def solve(self, state, platform, now, duration, uncertainty=None,tracking_envelope=None, *, terminal_constraints=None):
++        """One fixed-time SOCP; no flight permissions, no implicit fallback.
++
++        An optional constraint builder receives terminal COM XY position and
++        velocity expressions in world units. It replaces nominal XY velocity
++        equality with constraints on the common terminal state. Vertical
++        terminal conditions and all trajectory constraints continue to apply.
++        """
+         import cvxpy as cp
+         started = time.perf_counter(); L = self.limits
+         tracking_envelope=self._tracking_feedback(tracking_envelope,now)
+@@ -323,7 +329,7 @@
+         dt = duration/L.segments
+         if self._template is not None:
+             problem, C, P = self._template
+-            return self._run_template(state, platform, now, duration, radius, target, target_v, contact_height, started, reserve,tracking_envelope)
++            return self._run_template(state, platform, now, duration, radius, target, target_v, contact_height, started, reserve,tracking_envelope, terminal_constraints)
+         P = {key: cp.Parameter(nonneg=True) for key in ('iv', 'ia', 'ij', 'wj', 'ws', 'radius')}
+         P.update({key: cp.Parameter(3) for key in ('p0', 'v0_scaled', 'a0_scaled', 'pf', 'vf_scaled')})
+         P['centers'] = cp.Parameter((L.segments*8, 3))
+@@ -390,18 +396,21 @@
+             cost += sum(P['wj']*cp.quad_form(raw[3][:, ax], G3)+P['ws']*cp.quad_form(raw[4][:, ax], G4) for ax in range(3))
+         for a, b in zip(ds, ds[1:]):
+             cons += [x[-1] == y[0] for x, y in zip(a[:4], b[:4])]
++        nominal_end_velocity = P['vf_scaled']+P['offset_velocity_scaled']@landing_xy
++        self._nominal_end_xy_velocity = ds[-1][1][-1, :2] == nominal_end_velocity[:2]
+         cons += [ds[0][0][0] == P['p0'], ds[0][1][0] == P['v0_scaled'],
+             ds[0][2][0] == P['a0_scaled'], ds[-1][0][-1] == P['pf']+landing_xyz,
+-            ds[-1][1][-1] == P['vf_scaled']+P['offset_velocity_scaled']@landing_xy,
++            ds[-1][1][-1, 2] == nominal_end_velocity[2],
++            self._nominal_end_xy_velocity,
+             ds[-1][2][-1] == 0, ds[-1][3][-1] == 0]
+         problem = cp.Problem(cp.Minimize(cost), cons)
+         if not problem.is_dpp(): raise RuntimeError('Expected reusable DPP conic template')
+         self._template = (problem, C, P)
+         self._landing_xy = landing_xy
+         self._template_limits = L
+-        return self._run_template(state, platform, now, duration, radius, target, target_v, contact_height, started, reserve,tracking_envelope)
+-
+-    def _run_template(self, state, platform, now, duration, radius, target, target_v, contact_height, started, reserve,tracking_envelope):
++        return self._run_template(state, platform, now, duration, radius, target, target_v, contact_height, started, reserve,tracking_envelope, terminal_constraints)
++
++    def _run_template(self, state, platform, now, duration, radius, target, target_v, contact_height, started, reserve,tracking_envelope, terminal_constraints):
+         import cvxpy as cp
+         problem, C, P = self._template; L = self.limits; dt = duration/L.segments
+         for key, value in dict(iv=7/dt, ia=42/dt**2, ij=210/dt**3,
+@@ -445,6 +454,12 @@
+                 # heading chord of the shifted terminal curve as well.
+                 correction=[np.array(f['axis'])@error+f['heading_chord']*np.linalg.norm(error[:2])+attitude for f in facets]
+                 P['tracking_facet_rhs'].value=np.array(rhs[-8:])-np.array(correction)
++        if terminal_constraints is not None:
++            end_xy = C[-1][-1, :2]
++            end_velocity_xy = (7/dt)*(end_xy-C[-1][-2, :2])
++            constraints = [c for c in problem.constraints if c is not self._nominal_end_xy_velocity]
++            constraints.extend(terminal_constraints(end_xy, end_velocity_xy))
++            problem = cp.Problem(problem.objective, constraints)
+         try:
+             # Keep the compiled DPP problem, but rebuild Clarabel's numerical
+             # solver for each new set of coefficients. Shortening the segment
+@@ -464,6 +479,8 @@
+         delta = np.r_[self._landing_xy.value, 0.]
+         target = target+delta
+         target_v = target_v+np.cross((0., 0., omega), delta)
++        if terminal_constraints is not None:
++            target_v[:2] = end_velocity_xy.value
+         plan = LandingPlan(now, duration, np.array([c.value for c in C]), tuple(target), tuple(target_v),
+             self.offset, float(problem.value))
+         plan.audit['landing_point_offset_world_m'] = delta.tolist()
