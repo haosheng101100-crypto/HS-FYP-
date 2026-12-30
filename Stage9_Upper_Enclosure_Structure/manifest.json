@@ -22,9 +22,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 3166,
-      "sha256": "3f5453510805e5bbbde844ddbe800843eec6be250bbbcb8b5bfa79653aa55c65",
-      "git_blob_sha": "390379fc9eaa8948bafdd6a277e03623f6fa8b0e"
+      "bytes": 4278,
+      "sha256": "ce816911466e72b50e3b34931ef241f60e6bb5ba8bb313aa39f5eeaa335e7e5f",
+      "git_blob_sha": "f57eb22479a441be72ae46a1f14dcb429e63f1a1"
     },
     {
       "path": "verification/geometry_checks.json",

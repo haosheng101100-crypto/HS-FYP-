@@ -25,8 +25,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 1993,
-      "sha256": "afcf87ede207998786fe397c863231a2539f17d3e4bab8a81d0b0746863b583e"
+      "bytes": 3047,
+      "sha256": "f6ade40f660bb7f1d9f5fea8ff17bf4e37a2d99afd0eaf03a8715f006c287941"
     },
     {
       "file": "verification/geometry_checks.json",
