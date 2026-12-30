@@ -1,0 +1,4 @@
+[SIM t=  0.0s] pos=(+0.00,+0.02,+0.00) prog=  0.0% goal_d=2.83m replans=0 vx=+0.00 vyaw=+0.00 [FLAT]
+[SIM t=  5.0s] pos=(+0.91,+0.02,+0.00) prog= 24.0% goal_d=2.28m replans=3 vx=+0.34 vyaw=+0.00 [FLAT]
+[SIM t= 10.0s] pos=(+1.98,+1.23,+0.00) prog= 78.6% goal_d=0.78m replans=5 vx=+0.43 vyaw=+0.03 [FLAT]
+[INFO] [1798608783.054473213] [scan_planner_node]: M20 route 1798608773793229081 REACHED

@@ -1,0 +1,26 @@
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_gos_onboard_dds_and_mapping_configs
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_map_editor_layers_ground_z_astar_and_cross_floor
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_map_editor_offline_http_api_roundtrip
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_guard_sweep[point0-cmd0-feedback0-obstacle]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_guard_sweep[point1-cmd1-feedback1-obstacle]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_guard_sweep[point3-cmd3-feedback3-obstacle]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_guard_sweep[point4-cmd4-feedback4-obstacle]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_guard_blind_side_memory_and_timeout
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_single_return_survives_four_seconds_at_different_cloud_rates[hit0-10]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_single_return_survives_four_seconds_at_different_cloud_rates[hit0-20]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_single_return_survives_four_seconds_at_different_cloud_rates[hit1-10]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_single_return_survives_four_seconds_at_different_cloud_rates[hit1-20]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_astar_checks_actual_endpoints_and_preserves_short_turns
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_http_no_bypass_for_imported_path
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_floor_transfer_needs_matching_box_and_bridge_ack
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_narrow_floor_retry_preserves_wall_and_support_checks
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_elbow_clearance_and_endpoints_in_both_editor_workflows
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_bend_does_not_override_required_points_or_close_a_blocked_leg
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_editor_follows_oblique_turns_in_both_directions
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_coupled_turns_keep_endpoints_and_avoid_the_divider
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_return_bend_cannot_bridge_a_wall_or_unsupported_floor
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_stair_correction_never_invents_rotation_or_overrides_braking
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_stair_unmapped_objects_survive_matching_and_memory[hit0]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_stair_unmapped_objects_survive_matching_and_memory[hit1]
+FAILED src/planner/plan_manage/test/test_m20_pipeline_unit.py::test_stair_unmapped_objects_survive_matching_and_memory[hit2]
+25 failed, 64 passed in 3.69s

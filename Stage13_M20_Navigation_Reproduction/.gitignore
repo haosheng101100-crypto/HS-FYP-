@@ -1,2 +1,7 @@
 __pycache__/
 results/local/
+pc/state/
+pc/m20/
+pc/lidar/
+pc/pc/
+pc/deps/

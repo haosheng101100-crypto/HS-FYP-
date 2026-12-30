@@ -1,0 +1,8 @@
+find_package(boost_headers 1.90.0 EXACT CONFIG REQUIRED)
+if(NOT EXISTS "$ENV{E}/include/boost/system/error_code.hpp")
+  message(FATAL_ERROR "Boost.System headers unavailable")
+endif()
+if(NOT TARGET Boost::system)
+  add_library(Boost::system INTERFACE IMPORTED)
+  set_property(TARGET Boost::system PROPERTY INTERFACE_LINK_LIBRARIES Boost::headers)
+endif()

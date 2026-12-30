@@ -1,0 +1,4 @@
+[SIM t=  0.0s] pos=(+0.00,-0.48,+0.00) prog=  0.0% goal_d=4.00m replans=0 vx=+0.00 vyaw=+0.00 [FLAT]
+[SIM t=  5.0s] pos=(+1.30,-0.48,-0.01) prog= 31.8% goal_d=2.70m replans=4 vx=+0.00 vyaw=+0.00 [FLAT] [EXEC-FROZEN]
+outage trigger x=1.017, maximum recorded x=1.303, final vx=0.000, hold ticks=46
+[ERROR] [1798608831.650678417] [twist_to_nav_cmd_bridge]: Latched stop on sensor fault: cloud_timeout

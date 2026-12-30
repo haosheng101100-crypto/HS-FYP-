@@ -1,0 +1,100 @@
+{
+  "case": "outage",
+  "source": "1a12d2e32c05a6d5d05e3772fe22eefa5dd8f031",
+  "build": "LiDAR-only PC, bridge dryrun",
+  "rmw": "rmw_fastrtps_cpp",
+  "ros": "jazzy",
+  "python": "3.12.16",
+  "command": "sim_m20_blocked.py outage",
+  "params": {
+    "zones_json": "",
+    "body_height": 0.5,
+    "max_vx": 0.55,
+    "max_vy": 0.35,
+    "max_vyaw": 0.55,
+    "planning_horizon": 2.4,
+    "z_up": 0.1,
+    "max_time": 9.0,
+    "with_bridge": true,
+    "clear_door_radius": 0.0
+  },
+  "map": "building_sc_2.pcd",
+  "map_sha": "7f9034ee5ece70aa4dacd924406fd14714c79ad9",
+  "route_sha": "f1f4b2f47939cc3017469f00eee64254c44cecbc",
+  "summary": {
+    "ok": false,
+    "planner_status": "REOBSERVING",
+    "done_reason": "timeout",
+    "elapsed_sec": 8.89,
+    "ref_length_m": 4.0,
+    "traveled_length_m": 1.3,
+    "progress_pct": 31.8,
+    "final_goal_err_3d_m": 2.732,
+    "total_bspline_replans": 4,
+    "replan_rate_hz": 0.45,
+    "execution_freeze_count": 2,
+    "stairwell_entries": 0,
+    "rmse_3d_m": 0.016,
+    "rmse_xy_m": 0.015,
+    "rmse_z_m": 0.005,
+    "max_dev_3d_m": 0.043,
+    "cleared_door_pts": 0,
+    "start_xyz": [
+      0.0,
+      -0.48,
+      -0.5
+    ],
+    "goal_xyz": [
+      4.0,
+      -0.48,
+      -0.5640000000000001
+    ],
+    "bridge_dryrun": true,
+    "execution_hold_ticks": 46
+  },
+  "final": {
+    "position": [
+      1.2679478513543474,
+      -0.48,
+      -0.5150315825115551
+    ],
+    "xy_m": 2.7320521486456526,
+    "z_m": 0.04896841748844494,
+    "speed_mps": 9.49170256253682e-28,
+    "yaw_rate_radps": 0.0
+  },
+  "waypoints": [
+    [
+      0.0,
+      -0.48,
+      -0.5
+    ],
+    [
+      1.0,
+      -0.48,
+      -0.516
+    ],
+    [
+      2.0,
+      -0.48,
+      -0.532
+    ],
+    [
+      3.0,
+      -0.48,
+      -0.548
+    ],
+    [
+      4.0,
+      -0.48,
+      -0.5640000000000001
+    ]
+  ],
+  "max_recorded_x": 1.2679,
+  "max_abs_final_5_vx": 0.0,
+  "max_abs_final_5_vy": 0.0,
+  "max_speed_final_5": 0.0,
+  "margin_to_x_limit_m": 0.042100000000000026,
+  "substitute_stop_logged": false,
+  "exit": 0
+}

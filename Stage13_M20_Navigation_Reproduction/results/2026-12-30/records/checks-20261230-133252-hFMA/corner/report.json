@@ -1,0 +1,211 @@
+{
+  "case": "corner",
+  "source": "1a12d2e32c05a6d5d05e3772fe22eefa5dd8f031",
+  "build": "LiDAR-only PC, bridge dryrun",
+  "rmw": "rmw_fastrtps_cpp",
+  "ros": "jazzy",
+  "python": "3.12.16",
+  "command": "sim_m20_passage.run(corner, 1.0, 0.017, block_exit=False)",
+  "params": {
+    "zones_json": "",
+    "body_height": 0.5,
+    "max_vx": 0.55,
+    "max_vy": 0.35,
+    "max_vyaw": 0.55,
+    "planning_horizon": 2.4,
+    "z_up": 0.1,
+    "max_time": 26.0,
+    "with_bridge": true,
+    "clear_door_radius": 0.0
+  },
+  "map": "walls.pcd",
+  "map_sha": "ddab017a00701779b3049b8b08c4020924fe6f9a",
+  "route_sha": "874f0af34e8a3c2d2407f718e11e763425b011e7",
+  "summary": {
+    "ok": false,
+    "planner_status": "REACHED",
+    "done_reason": "false_arrival",
+    "elapsed_sec": 10.29,
+    "ref_length_m": 3.69,
+    "traveled_length_m": 3.04,
+    "progress_pct": 84.0,
+    "final_goal_err_3d_m": 0.595,
+    "total_bspline_replans": 6,
+    "replan_rate_hz": 0.58,
+    "execution_freeze_count": 1,
+    "stairwell_entries": 0,
+    "rmse_3d_m": 0.034,
+    "rmse_xy_m": 0.034,
+    "rmse_z_m": 0.0,
+    "max_dev_3d_m": 0.057,
+    "cleared_door_pts": 0,
+    "start_xyz": [
+      0.0,
+      0.017,
+      -0.5
+    ],
+    "goal_xyz": [
+      2.0,
+      2.017,
+      -0.5
+    ],
+    "bridge_dryrun": true,
+    "execution_hold_ticks": 0
+  },
+  "final": {
+    "position": [
+      1.9867927149493303,
+      1.4223624608453158,
+      -0.5
+    ],
+    "xy_m": 0.594784192249885,
+    "z_m": 0.0,
+    "speed_mps": 0.3942681902205444,
+    "yaw_rate_radps": 0.0003147157372993301
+  },
+  "waypoints": [
+    [
+      0.0,
+      0.017,
+      -0.5
+    ],
+    [
+      1.2812,
+      0.017,
+      -0.5
+    ],
+    [
+      1.4215,
+      0.0308,
+      -0.5
+    ],
+    [
+      1.5563,
+      0.0717,
+      -0.5
+    ],
+    [
+      1.6806,
+      0.1381,
+      -0.5
+    ],
+    [
+      1.7895,
+      0.2275,
+      -0.5
+    ],
+    [
+      1.8789,
+      0.3364,
+      -0.5
+    ],
+    [
+      1.9453,
+      0.4607,
+      -0.5
+    ],
+    [
+      1.9862,
+      0.5955,
+      -0.5
+    ],
+    [
+      2.0,
+      0.7358,
+      -0.5
+    ],
+    [
+      2.0,
+      2.017,
+      -0.5
+    ]
+  ],
+  "max_recorded_x": 1.9847,
+  "max_abs_final_5_vx": 0.461,
+  "max_abs_final_5_vy": 0.0,
+  "max_speed_final_5": 0.461,
+  "substitute_stop_logged": false,
+  "test": {
+    "case": "corner",
+    "width": 1.0,
+    "phase": 0.017,
+    "degrees": 0.0,
+    "route": [
+      [
+        0.0,
+        0.017,
+        -0.5
+      ],
+      [
+        1.2812,
+        0.017,
+        -0.5
+      ],
+      [
+        1.4215,
+        0.0308,
+        -0.5
+      ],
+      [
+        1.5563,
+        0.0717,
+        -0.5
+      ],
+      [
+        1.6806,
+        0.1381,
+        -0.5
+      ],
+      [
+        1.7895,
+        0.2275,
+        -0.5
+      ],
+      [
+        1.8789,
+        0.3364,
+        -0.5
+      ],
+      [
+        1.9453,
+        0.4607,
+        -0.5
+      ],
+      [
+        1.9862,
+        0.5955,
+        -0.5
+      ],
+      [
+        2.0,
+        0.7358,
+        -0.5
+      ],
+      [
+        2.0,
+        2.017,
+        -0.5
+      ]
+    ],
+    "arc_radius": null,
+    "right": false,
+    "approach": 2.0,
+    "departure": 2.0,
+    "offset": 0.0,
+    "heading": 0.0,
+    "joins": 4,
+    "max_dp": 0.0004,
+    "max_dv": 0.0001,
+    "bend_splines": 5,
+    "splines": 5,
+    "status": "false_arrival",
+    "ok": false,
+    "planner": "REACHED",
+    "guard_mm": 37.5,
+    "body_mm": 114.5,
+    "held": 0,
+    "final_error": 0.595,
+    "seconds": 10.29
+  },
+  "exit": 1
+}

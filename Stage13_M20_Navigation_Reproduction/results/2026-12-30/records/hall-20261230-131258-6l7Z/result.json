@@ -1,0 +1,31 @@
+{
+  "ok": false,
+  "planner_status": "REACHED",
+  "done_reason": "false_arrival",
+  "elapsed_sec": 18.94,
+  "ref_length_m": 8.0,
+  "traveled_length_m": 7.14,
+  "progress_pct": 92.5,
+  "final_goal_err_3d_m": 0.587,
+  "total_bspline_replans": 18,
+  "replan_rate_hz": 0.95,
+  "execution_freeze_count": 2,
+  "stairwell_entries": 0,
+  "rmse_3d_m": 0.065,
+  "rmse_xy_m": 0.065,
+  "rmse_z_m": 0.0,
+  "max_dev_3d_m": 0.175,
+  "cleared_door_pts": 0,
+  "start_xyz": [
+    0.0,
+    0.0,
+    -0.5
+  ],
+  "goal_xyz": [
+    4.0,
+    4.0,
+    -0.5
+  ],
+  "bridge_dryrun": true,
+  "execution_hold_ticks": 1
+}

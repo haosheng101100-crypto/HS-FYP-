@@ -1,0 +1,31 @@
+[0.246008] (plan_env) JobEnded: {'identifier': 'plan_env', 'rc': 1}
+[0.263403] (basic) JobEnded: {'identifier': 'basic', 'rc': 0}
+[0.422896] (map_generator) JobEnded: {'identifier': 'map_generator', 'rc': 0}
+[0.681846] (pose_utils) JobEnded: {'identifier': 'pose_utils', 'rc': 1}
+[0.804220] (drdds) JobEnded: {'identifier': 'drdds', 'rc': 0}
+[1.148949] (scan_planner_msgs) JobEnded: {'identifier': 'scan_planner_msgs', 'rc': 0}
+[1.223475] (go2_description) JobEnded: {'identifier': 'go2_description', 'rc': 0}
+[1.557955] (local_sensing_node) JobEnded: {'identifier': 'local_sensing_node', 'rc': 1}
+[1.692750] (mockamap) JobEnded: {'identifier': 'mockamap', 'rc': 0}
+[10.168009] (waypoint_generator) JobEnded: {'identifier': 'waypoint_generator', 'rc': 0}
+[70.246878] (super_lio) JobEnded: {'identifier': 'super_lio', 'rc': 0}
+[70.257363] (odom_visualization) JobSkipped: {'identifier': 'odom_visualization'}
+[70.257398] (path_searching) JobSkipped: {'identifier': 'path_searching'}
+[70.257407] (bspline_opt) JobSkipped: {'identifier': 'bspline_opt'}
+[70.257414] (traj_utils) JobSkipped: {'identifier': 'traj_utils'}
+[70.257420] (scan_planner) JobSkipped: {'identifier': 'scan_planner'}
+CMake Error at CMakeLists.txt:12 (find_package):
+  By not providing "Findcv_bridge.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "cv_bridge", but CMake did not find one.
+
+CMake Error at CMakeLists.txt:10 (find_package):
+  By not providing "Findcv_bridge.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "cv_bridge", but CMake did not find one.
+
+CMake Error at <ROS_PREFIX>/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:233 (message):
+  Could NOT find Armadillo (missing: ARMADILLO_INCLUDE_DIR)
+Call Stack (most recent call first):
+  <ROS_PREFIX>/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:603 (_FPHSA_FAILURE_MESSAGE)
+  <ROS_PREFIX>/share/cmake-3.31/Modules/FindArmadillo.cmake:120 (find_package_handle_standard_args)

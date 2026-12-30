@@ -1,0 +1,18 @@
+{
+  "original_goal": [
+    4.0,
+    4.0,
+    -0.5
+  ],
+  "final_ground_position": [
+    3.992065089717979,
+    3.406709185924747,
+    -0.5
+  ],
+  "xy_error_m": 0.5933438740454479,
+  "z_error_m": 0.0,
+  "speed_m_s": 0.5499147174987169,
+  "yaw_rate_rad_s": -1.6047796645701395e-14,
+  "route_status": "REACHED",
+  "reason": "false_arrival"
+}

@@ -9,16 +9,21 @@
   "workspace_path": "upstream/ros2_m20pro_deploy",
   "source_delivery": "git submodule pinned to commit",
   "purpose": "Reproduction only; preserve upstream algorithms and parameters",
-  "target_system": "not selected",
+  "target_system": "Ubuntu 26.04.1 LTS x86_64, RoboStack ROS 2 Jazzy",
   "execution_chain": "custom SCAN Mode 3 PC software loop; factory v0 is separate",
   "dependency_lock_scope": "Source commit pinned. OS, ROS and package versions must be recorded on target system; not a hermetic dependency lock.",
   "status": {
     "source_reference": "prepared",
-    "target_environment": "not verified",
-    "dependencies": "not installed",
-    "build": "not run",
-    "tests": "not run",
-    "simulation": "not run",
+    "target_environment": "PC checked 2026-12-30",
+    "dependencies": "partial; reused native RoboStack underlay",
+    "build": "full build incomplete: 8 built, 3 failed, 5 skipped; separate LiDAR-only PC build ran",
+    "tests": "64 passed, 25 failed in Python suite; Super-LIO colcon reported 3 tests and 0 failures",
+    "simulation": "4 hall runs and 6 scenario checks recorded; early arrivals failed acceptance",
     "hardware": "not run"
+  },
+  "local_variant": {
+    "scope": "Separate PC copy without depth-camera path. Unchanged LiDAR planner and test thresholds.",
+    "entry": "pc/run.sh",
+    "results": "results/2026-12-30/README.md"
   }
 }

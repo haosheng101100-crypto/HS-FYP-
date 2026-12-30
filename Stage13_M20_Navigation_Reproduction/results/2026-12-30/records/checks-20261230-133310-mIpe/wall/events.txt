@@ -1,0 +1,4 @@
+[SIM t=  0.0s] pos=(+0.00,-0.48,+0.00) prog=  0.0% goal_d=4.00m replans=0 vx=+0.00 vyaw=+0.00 [FLAT]
+[SIM t=  5.0s] pos=(+1.10,-0.48,-0.01) prog= 27.3% goal_d=2.90m replans=4 vx=+0.00 vyaw=+0.00 [FLAT]
+wall trigger x=1.034, maximum recorded x=1.100, final vx=0.000, hold ticks=0
+[NO_SAFE_CONTINUATION]: from REPLAN_TRAJ to EMERGENCY_STOP
