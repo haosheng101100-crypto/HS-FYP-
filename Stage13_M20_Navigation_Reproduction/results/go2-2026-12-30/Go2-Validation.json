@@ -1,0 +1,25 @@
+{
+  "recording": "run_p5mo9vbe",
+  "regression_cases": 2,
+  "motion_checks": 12,
+  "manifest_files": 12,
+  "video": {
+    "codec_name": "h264",
+    "width": 1440,
+    "height": 840,
+    "nb_read_frames": "363",
+    "duration": "12.100000",
+    "r_frame_rate": "30/1",
+    "sha256": "57da374f2f876ad1b10244f4c5a4a88545abc26e82d5c9b92740ec3d09c940a3",
+    "bytes": 2433542
+  },
+  "manifest_before_after": "pass",
+  "archive_regression": "pass",
+  "offline_recompute": "12/12 pass",
+  "offline_player": "six scenes and seek pass",
+  "video_full_decode": "pass",
+  "archive": {
+    "bytes": 491865,
+    "sha256": "697afb18e99e2f0e1236572090863620a41d7ea99a84801c61d441f50c6497bd"
+  }
+}

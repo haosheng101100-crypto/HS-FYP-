@@ -2,7 +2,7 @@
 
 [项目首页](../../README.md) · [第 13 阶段](../README.md) · [导航仿真](../pc/README.md)
 
-用两个原始 C++ 节点观察机身如何移动、四条腿如何交替摆动。已核对源码，Linux ROS 2 联跑待验证。
+用两个原始 C++ 节点观察机身如何移动、四条腿如何交替摆动。2026-12-30 在 Linux ROS 2 Jazzy 上完成两轮原始 C++ 节点联跑；[结果、视频与复核说明](../results/go2-2026-12-30/README.md)已保存。
 
 ## 1. 研究目标与范围
 
@@ -26,9 +26,11 @@
 | --- | --- | --- |
 | 两个 C++ 文件、许可与署名 | Git 文件哈希与固定版本相同 | [上游工作区](https://github.com/wangfanxin/M20_webUI_navi/tree/1a12d2e32c05a6d5d05e3772fe22eefa5dd8f031/ros2_m20pro_deploy) · [LICENSE](LICENSE) · [NOTICE](NOTICE) |
 | [演示脚本](run.py) 的数据检查 | Windows 合成直行样本通过，注入 0.12 rad 对角偏差后被拒绝 | report 函数的独立检查，未运行 ROS 节点 |
-| Linux 编译、联跑、绘图 | 待验证 | 后续保存本机 CSV 与运行输出 |
+| Linux 编译、联跑、绘图 | 两轮均通过原脚本检查；两轮各六动作共 12 项补充方程检查通过 | [实际采样、结果包与复核](../results/go2-2026-12-30/README.md) |
 
 ## 4. 使用与复现
+
+已有结果可从[下载页](../results/go2-2026-12-30/README.md)获取 ZIP 和视频。解压后执行 `python3 go2_verify.py` 重算，或在有 PySide6 的环境执行 `python3 go2_view.py` 回放，不需要 ROS。回放与汇总均按 CSV 首帧里程计时间排序，解压后的文件时间不会改变轮次。两种时间戳回归测试可用 `python3 test_go2_replay_selection.py` 运行。
 
 在 Linux 上更新本人仓库，激活含 ROS 2 Jazzy 的环境。可沿用第 13 阶段的 RoboStack 环境。需要 Python 3、CMake、C++17 编译器、ament_cmake、rclcpp、rclpy、geometry_msgs、nav_msgs、sensor_msgs、tf2、tf2_ros、tf2_geometry_msgs。Matplotlib 用于可选绘图。无需初始化上游子模块。
 
@@ -46,4 +48,4 @@ python3 Stage13_M20_Navigation_Reproduction/go2_motion/run.py
 
 ## 5. 局限与后续工作
 
-本例能观察平面运动和虚拟关节状态，不能验证足地接触、动态平衡、狗背起伏或 M20 实机控制。首次联跑时记录环境、终端输出和曲线，重点解释为什么原地转向时机身转了而腿没动。
+本例能观察平面运动和虚拟关节状态，不能验证足地接触、动态平衡、狗背起伏或 M20 实机控制。本次已保存环境、精简运行记录和曲线。原地转向时机身偏航约 0.99 rad，虚拟关节保持站姿，因为原步态节点只按水平速度决定幅度。

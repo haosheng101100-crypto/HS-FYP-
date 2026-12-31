@@ -14,6 +14,8 @@
 
 ## 3. 成果与验证
 
+[Go2 两轮运动学与虚拟步态结果](results/go2-2026-12-30/README.md)：两个原始 C++ 节点完成站立、直行、弧线、侧移、原地转向和停止；12 项补充检查通过。该结论与下表的导航到达验收分开。
+
 [四场景回放 MP4](results/2026-12-30/M20-Navigation-Checks.mp4) · [平地回放 MP4](results/2026-12-30/M20-Hall.mp4) · [六次专项测试 CSV](results/2026-12-30/M20-Checks.csv) · [详细记录](results/2026-12-30/README.md)
 
 | 对象或工况 | 结果 | 依据 |
@@ -30,7 +32,7 @@
 
 ## 4. 使用与复现
 
-[Go2 四足步态生成与运动学仿真](go2_motion/README.md) 可独立编译两个原始节点。进入本阶段目录后运行 `python3 go2_motion/run.py`，观察机身轨迹和 12 个虚拟关节角。Linux 联跑待验证。
+[Go2 四足步态生成与运动学仿真](go2_motion/README.md) 可独立编译两个原始节点。进入本阶段目录后运行 `python3 go2_motion/run.py`，观察机身轨迹和 12 个虚拟关节角。2026-12-30 已完成 Linux 两轮联跑，12 项补充方程检查通过；[结果包、视频与复核说明](results/go2-2026-12-30/README.md)已保存。
 
 在本阶段目录执行 `bash pc/run.sh --results` 播放四场景，或用 `bash pc/run.sh --replay` 播放平地路线。回放仅需 Python 3.10+ 和 PySide6。新建仿真工作区请先读 [PC 操作说明](pc/README.md)。
 
