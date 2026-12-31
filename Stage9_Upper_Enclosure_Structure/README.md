@@ -1,6 +1,6 @@
 # 第 09 阶段｜无人机上方防护罩设计
 
-[项目首页](../README.md) · [第 8 阶段](../Stage8_Airframe_Structure_Modification/README.md) · [第 10 阶段](../第十阶段/README.md) · [技术资料](#技术资料)
+[项目首页](../README.md) · [第 8 阶段](../Stage8_Airframe_Structure_Modification/README.md) · [第 10 阶段](../Stage10_Landing_Gear_Structure/README.md) · [技术资料](#技术资料)
 
 五拱归档版 · 已完成单实体、孔轴与 STEP 回读核对
 

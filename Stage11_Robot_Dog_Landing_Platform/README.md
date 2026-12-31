@@ -1,6 +1,6 @@
 # 第 11 阶段｜机械狗背部无人机停机平台
 
-[项目首页](../README.md) · [第 10 阶段](../第十阶段/README.md) · [第 12 阶段](../Stage12_SUPER_LIO_Simulation/README.md) · [技术资料](#技术资料)
+[项目首页](../README.md) · [第 10 阶段](../Stage10_Landing_Gear_Structure/README.md) · [第 12 阶段](../Stage12_SUPER_LIO_Simulation/README.md) · [技术资料](#技术资料)
 
 围栏与打印文件 · 8 个 STL 均闭合且单连通，网格体积相对误差小于 0.2%
 

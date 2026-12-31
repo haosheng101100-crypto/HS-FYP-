@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | [08](Stage8_Airframe_Structure_Modification/README.md) | [无人机机架支架改装](Stage8_Airframe_Structure_Modification/README.md) | 已核对孔轴、STEP 一致性和 STL 封闭性 |
 | [09](Stage9_Upper_Enclosure_Structure/README.md) | [无人机上方防护罩设计](Stage9_Upper_Enclosure_Structure/README.md) | 已完成单实体、孔轴与 STEP 回读核对 |
-| [10](第十阶段/README.md) | [无人机起落架与停机平台接口](第十阶段/README.md) | 脚架 30 个组件，整机 45 个组件，已核对装配引用与局部干涉 |
+| [10](Stage10_Landing_Gear_Structure/README.md) | [无人机起落架与停机平台接口](Stage10_Landing_Gear_Structure/README.md) | 脚架 30 个组件，整机 45 个组件，已核对装配引用与局部干涉 |
 | [11](Stage11_Robot_Dog_Landing_Platform/README.md) | [机械狗背部无人机停机平台](Stage11_Robot_Dog_Landing_Platform/README.md) | 8 个 STL 均闭合且单连通，网格体积相对误差小于 0.2% |
 
 ## 环境感知与导航复现
