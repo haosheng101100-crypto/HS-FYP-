@@ -1,0 +1,54 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pybullet": "3.2.5",
+    "matplotlib": "3.11.2",
+    "PySide6": "6.12.1"
+  },
+  "physics_step_s": 0.001,
+  "record_hz": 50,
+  "new_tests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "unchanged_stage6_tests": {
+    "core_passed": 36,
+    "extensions_passed": 32,
+    "failed": 0
+  },
+  "free_fall": {
+    "max_com_error_m": 0.0007357500000026163,
+    "mass_kg": 17.166,
+    "duration_s": 0.15,
+    "dt": 0.001
+  },
+  "standing": {
+    "force_vs_weight_relative_tolerance": 0.03,
+    "time_steps_s": [
+      0.001,
+      0.0005
+    ],
+    "endpoint_difference_tolerance_m": 0.003,
+    "passed": true,
+    "scope": "1.2s standing after 2s settling, NOT full locomotion convergence"
+  },
+  "independent_review": {
+    "nonzero_mass_links_compared": 31,
+    "maximum_loaded_inertia_difference": 1.56e-10,
+    "mass_difference_kg": 0,
+    "important_findings": []
+  },
+  "repeatability": {
+    "trajectory_all_arrays_exactly_equal": true,
+    "prediction_all_arrays_exactly_equal": true,
+    "simulation_duration_s": 20,
+    "minimal_vendored_predictor_used_on_repeat": true
+  },
+  "prediction_truth_leak_test": "prefix and future-truth poisoning tests passed",
+  "model_assumptions": "Source masses/inertia nominal; deck/contact/control/sensor choices explicit; no hardware calibration",
+  "original_cpp_edited": false,
+  "original_stage6_edited": false,
+  "new_results_uploaded_to_github": false
+}

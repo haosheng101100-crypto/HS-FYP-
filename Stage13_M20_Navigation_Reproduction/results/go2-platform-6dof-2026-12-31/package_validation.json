@@ -1,0 +1,10 @@
+{
+  "files_hashed": 45,
+  "package_sha256": "680e82b7a876db82a3aad761b8dbc0d0a9f7af66bfffbf17fe3acc3d4caa50ac",
+  "package_bytes": 804926,
+  "extraction_checksums": "pass",
+  "extracted_tests": {
+    "passed": 13,
+    "failed": 0
+  }
+}

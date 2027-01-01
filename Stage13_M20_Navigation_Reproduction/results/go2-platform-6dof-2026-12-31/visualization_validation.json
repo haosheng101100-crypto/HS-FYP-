@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "data_kind": "recorded rigid-body physics simulation; not hardware data",
+  "video": {
+    "codec": "h264",
+    "size": [
+      1600,
+      900
+    ],
+    "fps": 20,
+    "decoded_frames": 401,
+    "duration_s": 20.05,
+    "audio_streams": 0,
+    "full_decode": "passed"
+  },
+  "trajectory_samples": 1001,
+  "prediction_issues": 101,
+  "prediction_status_counts": {
+    "degraded": 3,
+    "model_mismatch": 75,
+    "ready": 20,
+    "warming_up": 3
+  },
+  "issues_with_no_finite_position": 3,
+  "causality": {
+    "render_frames_checked": 401,
+    "future_issue_violations": 0,
+    "maximum_issue_lead_s": 0.0
+  },
+  "display": {
+    "six_actual_pose_channels": true,
+    "actual_configured_terrain": true,
+    "uncalibrated_prediction_label": true,
+    "probability_claim": false,
+    "per_frame_image_files_retained": false,
+    "summary_inspected": "no overlapping title/axes/legend; actual six pose channels and replay visible"
+  },
+  "interface_tests": {
+    "unit_tests_passed": 3,
+    "synthetic_only_encode_and_base_COM_transform": "passed; not research evidence"
+  },
+  "interactive_preview": {
+    "slider_jump_index": 750,
+    "play_button_after_click": "暂停",
+    "playback_advanced": true,
+    "playback_index_before_pause": 780,
+    "pause_button_after_click": "播放",
+    "second_slider_jump_index": 250,
+    "displayed_time_after_jump": "5.00 s",
+    "passed": true,
+    "environment": "QT_QPA_PLATFORM=offscreen; formal run; no user desktop interaction"
+  },
+  "sha256": {
+    "work/go2_platform/run/trajectory.npz": "855cb1415d9ccf312101956dd74a67afe7893f47b7594eb5b467229a6002b31e",
+    "work/go2_platform/run/predictions.npz": "de310f2a5e4f64ee13a20bf7f2b9a76d0758dfd52e10add92465c0892aa08c80",
+    "work/go2_platform/run/config.json": "acbc61cfdbba62bc6cd68a8918be3e50c8fc10934fdcda531deae555d7e4a045",
+    "outputs/Go2-Platform-6DOF/Go2-Platform-6DOF.mp4": "a369e5ca33d6bde8cbc3e6aa4048213128ad33c5adafd2a5805717bb8710a6ca",
+    "outputs/Go2-Platform-6DOF/Go2-Platform-Summary.png": "cffb460208cec111186c00431bc8a4d63069e2858c65e99025800e05d895e5c9"
+  }
+}
