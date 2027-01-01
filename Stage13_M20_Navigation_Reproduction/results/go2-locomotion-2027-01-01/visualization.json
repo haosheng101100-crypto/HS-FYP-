@@ -1,0 +1,52 @@
+{
+  "input_sha256": {
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control/trajectory.npz": "523f39e712d7af424b2e57d09d97887873385098979a89bbeb3d1955bd632511",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control/config.json": "28006f2159cc6f499fd482df8780d21b38819109c04c714373aaf5300d42aeb1",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control/model.urdf": "e8ad271b7cca5b237c5123ce5114112587d7ea56690ab34755fab5f8ee9e337c",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control/physics_summary.json": "657aac12e4d8d765bc1d9c0e42b757017e1ee0ea0dcde7ed09cfac10e880d896",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run/trajectory.npz": "855cb1415d9ccf312101956dd74a67afe7893f47b7594eb5b467229a6002b31e",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control_flat/trajectory.npz": "e0a271ec4674d3f4b0242a32ab1156f7590a3532014d77906fc8257e83d3ab64",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control_flat/physics_summary.json": "c0d316ec1ca36c1fa471e8933d39c47e6c1b7ac6953fcef62671a0da0292839a",
+    "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/legacy_matched.npz": "cb44f782d59189d2270c9aea443ac0da0f3ec88355fde7f45b14ed7fd7ff0268"
+  },
+  "video": "Go2-Locomotion.mp4",
+  "summary": "Go2-Locomotion-Summary.png",
+  "width": 1600,
+  "height": 900,
+  "video_frames": 400,
+  "fps": 20,
+  "duration_s": 20.0,
+  "audio": false,
+  "source_samples": 1001,
+  "source_hz": 50.000000000001066,
+  "causality": {
+    "selection": "latest recorded time <= displayed frame time",
+    "future_samples": 0,
+    "max_sample_age_s": 0.02000000000000135,
+    "last_video_time_s": 19.950000000000003,
+    "summary_time_s": 20.0,
+    "old_curve": "history only at or before displayed time"
+  },
+  "replay_only": true,
+  "hardware_claim": false,
+  "temporary_frame_files": 0,
+  "comparison_limitation": "old formal and new formal runs use different terrain; separate matched flat/no-push runs when supplied",
+  "slip_definition": "sum(Fn * norm(v - n*(n dot v))) / sum(Fn); actual contact normals, includes touchdown, no smoothing",
+  "verification": {
+    "full_video_decode": "passed; ffmpeg -v error -xerror -i VIDEO -f null -; exit 0",
+    "decoded_frames": 400,
+    "decoded_duration_s": 20.0,
+    "decoded_resolution": [
+      1600,
+      900
+    ],
+    "audio_streams": 0,
+    "summary_visual_inspection": "passed; no text/chart overlap; matched flat comparison and normal-projected slip present",
+    "video_frame_visual_inspection_s": 12.0,
+    "input_hashes_after_render": "all match"
+  },
+  "output_sha256": {
+    "Go2-Locomotion.mp4": "b82978e979efc22acd178f48b8c1bb37236209dea53fc76f17bdd6eb79930834",
+    "Go2-Locomotion-Summary.png": "010e26b79e1c9fec0fac1453fde4414ef6f08d988e524af4303a8b348db43c69"
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "criteria_declared_before_trials": {
+    "forward_vx_range_m_s": [
+      0.025,
+      0.095
+    ],
+    "load_weighted_contact_slip_max_m_s": 0.02,
+    "full_20s_dt_endpoint_max_m": 0.03,
+    "terrain_dt_comparison": "same positive-x fixtures and 12N side-push; dt .001 versus .0005"
+  },
+  "source_sha256": {
+    "physics.py": "17e373b6283bc351a820d5c887602fe63b11fafd0ff9e71952d41c0d27a6d174",
+    "locomotion.py": "602d7d516eccd2cacd72003cd58decb9388d687d07b70abfd88858cf0521331e",
+    "validate_locomotion.py": "79de652ff75a33d4676a01f24443ad3cd8643f9124fb1d18a20ffc25b3a79f9b"
+  },
+  "matched_legacy_flat": {
+    "samples": 1001,
+    "mass_kg": 17.166,
+    "max_abs_roll_pitch_deg": [
+      1.0369680260834844,
+      3.6657883255761186
+    ],
+    "body_z_range_m": [
+      0.26449453830718994,
+      0.2973122298717499
+    ],
+    "xy_displacement_m": [
+      -0.5011631771922112,
+      -0.010855620763322804
+    ],
+    "fell": false,
+    "peak_joint_torque_Nm": 17.857977354824857,
+    "load_weighted_contact_slip_m_s": 0.009316567308213335,
+    "loaded_contact_slip_over_03_fraction": 0.0362818187569601,
+    "phases": {
+      "standing": {
+        "samples": 91,
+        "mean_body_vxy_m_s": [
+          0.0006131610797242388,
+          3.624783041243905e-08
+        ],
+        "vxy_tracking_rmse_m_s": 0.003190825533338489,
+        "yaw_rate_rmse_rad_s": 1.2337879124715283e-06,
+        "load_weighted_contact_slip_m_s": 3.4680572910772013e-07
+      },
+      "walking": {
+        "samples": 291,
+        "mean_body_vxy_m_s": [
+          -0.04279796676283562,
+          -0.000684113728109925
+        ],
+        "vxy_tracking_rmse_m_s": 0.1278013718483032,
+        "yaw_rate_rmse_rad_s": 0.6497657878807094,
+        "load_weighted_contact_slip_m_s": 0.01693087039576126
+      },
+      "turning": {
+        "samples": 266,
+        "mean_body_vxy_m_s": [
+          -0.036063582884578255,
+          0.004150268601066671
+        ],
+        "vxy_tracking_rmse_m_s": 0.10439031791190928,
+        "yaw_rate_rmse_rad_s": 0.6029211343030678,
+        "load_weighted_contact_slip_m_s": 0.013637999170591972
+      },
+      "stopping": {
+        "samples": 151,
+        "mean_body_vxy_m_s": [
+          0.0005868093712083535,
+          -5.432402367204545e-05
+        ],
+        "vxy_tracking_rmse_m_s": 0.003716363898797924,
+        "yaw_rate_rmse_rad_s": 0.002811552446341488,
+        "load_weighted_contact_slip_m_s": 6.697846251115989e-07
+      }
+    }
+  },
+  "matched_new_flat": {
+    "samples": 1001,
+    "mass_kg": 17.166,
+    "max_abs_roll_pitch_deg": [
+      1.3481765526630547,
+      2.2514486256835644
+    ],
+    "body_z_range_m": [
+      0.3025990426540375,
+      0.30680787563323975
+    ],
+    "xy_displacement_m": [
+      0.6301555149257183,
+      0.041175874386681244
+    ],
+    "fell": false,
+    "peak_joint_torque_Nm": 18.92400152476952,
+    "load_weighted_contact_slip_m_s": 1.5232922760738733e-05,
+    "loaded_contact_slip_over_03_fraction": 0.0,
+    "phases": {
+      "standing": {
+        "samples": 91,
+        "mean_body_vxy_m_s": [
+          -1.4685655675425506e-05,
+          -2.544796548479195e-07
+        ],
+        "vxy_tracking_rmse_m_s": 2.3663865598133803e-05,
+        "yaw_rate_rmse_rad_s": 5.712125711963328e-08,
+        "load_weighted_contact_slip_m_s": 1.6323570638807623e-07
+      },
+      "walking": {
+        "samples": 291,
+        "mean_body_vxy_m_s": [
+          0.06133698101238488,
+          -0.0015599493178576015
+        ],
+        "vxy_tracking_rmse_m_s": 0.012119248575010238,
+        "yaw_rate_rmse_rad_s": 0.11180118356069431,
+        "load_weighted_contact_slip_m_s": 1.6496511336519604e-05
+      },
+      "turning": {
+        "samples": 266,
+        "mean_body_vxy_m_s": [
+          0.03892928032322596,
+          -0.002815902482624954
+        ],
+        "vxy_tracking_rmse_m_s": 0.008291014223322943,
+        "yaw_rate_rmse_rad_s": 0.11241027651163558,
+        "load_weighted_contact_slip_m_s": 1.4821984837847501e-05
+      },
+      "stopping": {
+        "samples": 151,
+        "mean_body_vxy_m_s": [
+          -0.0006337221752813736,
+          8.495921233111989e-05
+        ],
+        "vxy_tracking_rmse_m_s": 0.0011704617886998383,
+        "yaw_rate_rmse_rad_s": 0.000481165239907152,
+        "load_weighted_contact_slip_m_s": 8.482533383279113e-06
+      }
+    },
+    "qp": {
+      "calls": 2201,
+      "failures": 0,
+      "max_constraint_violation": 0.0
+    }
+  },
+  "matched_new_acceptance": {
+    "no_fall": true,
+    "forward_speed_in_025_095_m_s": true,
+    "load_weighted_contact_slip_below_02_m_s": true,
+    "torque_below_source_limits": true,
+    "qp_no_failure": true
+  },
+  "full_20s_half_dt": {
+    "summary": {
+      "samples": 1001,
+      "mass_kg": 17.166,
+      "max_abs_roll_pitch_deg": [
+        1.7300021448882292,
+        3.4132695800798207
+      ],
+      "body_z_range_m": [
+        0.3022078573703766,
+        0.3092189431190491
+      ],
+      "xy_displacement_m": [
+        0.6368872933089733,
+        0.04150265363568906
+      ],
+      "fell": false,
+      "peak_joint_torque_Nm": 18.959534766239983,
+      "load_weighted_contact_slip_m_s": 0.0015063474581816986,
+      "loaded_contact_slip_over_03_fraction": 0.0023714776909305128,
+      "phases": {
+        "standing": {
+          "samples": 91,
+          "mean_body_vxy_m_s": [
+            -3.200057536191519e-05,
+            -2.402958869145425e-07
+          ],
+          "vxy_tracking_rmse_m_s": 4.923885582550179e-05,
+          "yaw_rate_rmse_rad_s": 1.013319535665318e-08,
+          "load_weighted_contact_slip_m_s": 1.373700772788482e-07
+        },
+        "walking": {
+          "samples": 291,
+          "mean_body_vxy_m_s": [
+            0.061582808680637494,
+            -0.0020223070537706395
+          ],
+          "vxy_tracking_rmse_m_s": 0.012971682353995562,
+          "yaw_rate_rmse_rad_s": 0.11504174043091636,
+          "load_weighted_contact_slip_m_s": 0.0009743214546660897
+        },
+        "turning": {
+          "samples": 266,
+          "mean_body_vxy_m_s": [
+            0.03948922126766998,
+            -0.0037232839210403126
+          ],
+          "vxy_tracking_rmse_m_s": 0.028853870095624175,
+          "yaw_rate_rmse_rad_s": 0.11951249259610779,
+          "load_weighted_contact_slip_m_s": 0.003896398117238287
+        },
+        "stopping": {
+          "samples": 151,
+          "mean_body_vxy_m_s": [
+            -0.0006677871216964763,
+            0.00013760751967350487
+          ],
+          "vxy_tracking_rmse_m_s": 0.001157803474065666,
+          "yaw_rate_rmse_rad_s": 0.0006627055872312742,
+          "load_weighted_contact_slip_m_s": 6.42069078607185e-06
+        }
+      },
+      "qp": {
+        "calls": 2201,
+        "failures": 0,
+        "max_constraint_violation": 0.0
+      }
+    },
+    "acceptance": {
+      "no_fall": true,
+      "forward_speed_in_025_095_m_s": true,
+      "load_weighted_contact_slip_below_02_m_s": true,
+      "torque_below_source_limits": true,
+      "qp_no_failure": true
+    },
+    "endpoint_difference_m": 0.00017065765496277054,
+    "endpoint_difference_below_03_m": true,
+    "position_trace_rms_difference_m": 0.0016425279797826979
+  },
+  "lower_friction_07_pair_effective_049": {
+    "summary": {
+      "samples": 1001,
+      "mass_kg": 17.166,
+      "max_abs_roll_pitch_deg": [
+        1.5924063370592556,
+        3.2908541387507224
+      ],
+      "body_z_range_m": [
+        0.3024677634239197,
+        0.3088531792163849
+      ],
+      "xy_displacement_m": [
+        0.6339037716388702,
+        0.04142958953161724
+      ],
+      "fell": false,
+      "peak_joint_torque_Nm": 18.941680607119242,
+      "load_weighted_contact_slip_m_s": 0.0020332184134897995,
+      "loaded_contact_slip_over_03_fraction": 0.004930530644488123,
+      "phases": {
+        "standing": {
+          "samples": 91,
+          "mean_body_vxy_m_s": [
+            -4.2765375617375665e-05,
+            -2.4124179099150203e-07
+          ],
+          "vxy_tracking_rmse_m_s": 6.345809473757247e-05,
+          "yaw_rate_rmse_rad_s": 2.206795675279968e-08,
+          "load_weighted_contact_slip_m_s": 1.8440446525614713e-08
+        },
+        "walking": {
+          "samples": 291,
+          "mean_body_vxy_m_s": [
+            0.06153866241297824,
+            -0.001841312989143606
+          ],
+          "vxy_tracking_rmse_m_s": 0.01294925331437411,
+          "yaw_rate_rmse_rad_s": 0.11520115865779908,
+          "load_weighted_contact_slip_m_s": 0.0013572057717966106
+        },
+        "turning": {
+          "samples": 266,
+          "mean_body_vxy_m_s": [
+            0.039678894118358704,
+            -0.003696075013343915
+          ],
+          "vxy_tracking_rmse_m_s": 0.027264332058252388,
+          "yaw_rate_rmse_rad_s": 0.11674946227839164,
+          "load_weighted_contact_slip_m_s": 0.00571248716699286
+        },
+        "stopping": {
+          "samples": 151,
+          "mean_body_vxy_m_s": [
+            -0.0006678727970016028,
+            0.0001384006535723973
+          ],
+          "vxy_tracking_rmse_m_s": 0.0011558883663685703,
+          "yaw_rate_rmse_rad_s": 0.0006524091539040196,
+          "load_weighted_contact_slip_m_s": 3.1667016581627675e-06
+        }
+      },
+      "qp": {
+        "calls": 2201,
+        "failures": 0,
+        "max_constraint_violation": 0.0
+      }
+    },
+    "acceptance": {
+      "no_fall": true,
+      "forward_speed_in_025_095_m_s": true,
+      "load_weighted_contact_slip_below_02_m_s": true,
+      "torque_below_source_limits": true,
+      "qp_no_failure": true
+    }
+  },
+  "formal": {
+    "samples": 1001,
+    "mass_kg": 17.166,
+    "max_abs_roll_pitch_deg": [
+      1.5933290478513664,
+      3.2679470897757987
+    ],
+    "body_z_range_m": [
+      0.3024675250053406,
+      0.3085295557975769
+    ],
+    "xy_displacement_m": [
+      0.6337165459990501,
+      0.04145427016192116
+    ],
+    "fell": false,
+    "peak_joint_torque_Nm": 18.94239094453704,
+    "load_weighted_contact_slip_m_s": 0.001783949427138089,
+    "loaded_contact_slip_over_03_fraction": 0.0019449424125854494,
+    "phases": {
+      "standing": {
+        "samples": 91,
+        "mean_body_vxy_m_s": [
+          -4.275040560650741e-05,
+          -2.44929046723725e-07
+        ],
+        "vxy_tracking_rmse_m_s": 6.343686701970395e-05,
+        "yaw_rate_rmse_rad_s": 2.0302431182896347e-08,
+        "load_weighted_contact_slip_m_s": 1.843976684148375e-08
+      },
+      "walking": {
+        "samples": 291,
+        "mean_body_vxy_m_s": [
+          0.06153538994413328,
+          -0.0018407359601314952
+        ],
+        "vxy_tracking_rmse_m_s": 0.012964531303461244,
+        "yaw_rate_rmse_rad_s": 0.11518035524122058,
+        "load_weighted_contact_slip_m_s": 0.0013811803971550518
+      },
+      "turning": {
+        "samples": 266,
+        "mean_body_vxy_m_s": [
+          0.03977523180513247,
+          -0.0038258897144188057
+        ],
+        "vxy_tracking_rmse_m_s": 0.028813728040036377,
+        "yaw_rate_rmse_rad_s": 0.11967612433949394,
+        "load_weighted_contact_slip_m_s": 0.005025312440019906
+      },
+      "stopping": {
+        "samples": 151,
+        "mean_body_vxy_m_s": [
+          -0.0006717774118930962,
+          0.0001357446209183172
+        ],
+        "vxy_tracking_rmse_m_s": 0.0011631893538620198,
+        "yaw_rate_rmse_rad_s": 0.0006563310704594331,
+        "load_weighted_contact_slip_m_s": 3.113942758546595e-06
+      }
+    },
+    "qp": {
+      "calls": 2201,
+      "failures": 0,
+      "max_constraint_violation": 0.0
+    }
+  },
+  "formal_acceptance": {
+    "no_fall": true,
+    "forward_speed_in_025_095_m_s": true,
+    "load_weighted_contact_slip_below_02_m_s": true,
+    "torque_below_source_limits": true,
+    "qp_no_failure": true
+  },
+  "limitations": [
+    "Effective Bullet pair friction is the product of both lateral coefficients, not each individual coefficient",
+    "New controller differs from old controller, including gait period and swing height; no claim of single-gain causation",
+    "Matched flat run uses no terrain/push for both; formal terrain uses positive-x boxes unlike old negative-x boxes",
+    "Full trajectory difference is a numerical sensitivity check over this scenario, not convergence order proof",
+    "Controller receives exact current simulation state; no real hardware or sensor-estimator robustness demonstrated"
+  ]
+}

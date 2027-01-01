@@ -1,0 +1,11 @@
+{
+  "package_sha256": "7a5f341714b8058001653bba651f1d148cfb006daba4a1b79c5cf75f78460885",
+  "package_bytes": 1343755,
+  "manifest_files_verified": 36,
+  "extracted_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "package_integrity": "passed",
+  "no_environment_or_frame_dump": true
+}
