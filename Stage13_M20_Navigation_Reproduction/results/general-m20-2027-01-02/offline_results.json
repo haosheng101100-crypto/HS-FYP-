@@ -1,0 +1,446 @@
+{
+  "date": "2027-01-02",
+  "repository": "https://github.com/wangfanxin/general_m20_nav",
+  "commit": "40daf6d90f5e4f07dc82155fbe225b6ab4b0de09",
+  "source_status": "",
+  "map_sha256": "903476274005782949ae19d173ce2db9a6dad821c028df771c7fbd74b16279f2",
+  "points": 381614,
+  "floors": [
+    {
+      "id": "floor_1",
+      "floor_index": 1,
+      "name": "1F (z=-0.49m)",
+      "z_min": -1.14,
+      "z_max": 1.66,
+      "z_floor": -0.492,
+      "area_m2": 103.69,
+      "walk_m2": 44.94,
+      "kind": "floor"
+    },
+    {
+      "id": "floor_2",
+      "floor_index": 2,
+      "name": "2F (z=+4.53m)",
+      "z_min": 3.88,
+      "z_max": 6.68,
+      "z_floor": 4.529,
+      "area_m2": 37.81,
+      "walk_m2": 13.88,
+      "kind": "floor"
+    },
+    {
+      "id": "floor_3",
+      "floor_index": 3,
+      "name": "3F (z=+9.14m)",
+      "z_min": 8.49,
+      "z_max": 11.79,
+      "z_floor": 9.14,
+      "area_m2": 156.0,
+      "walk_m2": 66.12,
+      "kind": "floor"
+    }
+  ],
+  "compiler_compatibility": "Original worker compiled with explicit -include cassert; original source/parameters unmodified",
+  "algorithm": "Pinned upstream PCT worker plus original desktop plan/validation; optimizer failure retained, fallback route when original code permits",
+  "cases": [
+    {
+      "name": "example_1F",
+      "requested_ground_waypoints": [
+        [
+          1.0,
+          -0.5,
+          -0.492
+        ],
+        [
+          5.0,
+          -0.6,
+          -0.492
+        ]
+      ],
+      "status": "planned",
+      "result": {
+        "ok": true,
+        "planner": "pct",
+        "map_id": "5ca620ea0a850eacd668cba97aa26de2321f20723778c49e8656366f5130ba21",
+        "waypoints": [
+          [
+            1.0,
+            -0.5,
+            -0.53311
+          ],
+          [
+            1.68,
+            -0.48,
+            -0.53311
+          ],
+          [
+            1.92,
+            -0.48,
+            -0.53311
+          ],
+          [
+            2.4,
+            -0.96,
+            -0.53311
+          ],
+          [
+            2.88,
+            -1.44,
+            -0.53311
+          ],
+          [
+            3.12,
+            -1.68,
+            -0.53311
+          ],
+          [
+            3.84,
+            -1.68,
+            -0.53311
+          ],
+          [
+            4.08,
+            -1.56,
+            -0.53311
+          ],
+          [
+            4.56,
+            -1.08,
+            -0.53311
+          ],
+          [
+            5.0,
+            -0.6,
+            -0.53311
+          ]
+        ],
+        "via": [],
+        "checkpoints": [],
+        "com_waypoints": [
+          [
+            1.0,
+            -0.5,
+            -0.03311
+          ],
+          [
+            1.68,
+            -0.48,
+            -0.03311
+          ],
+          [
+            1.92,
+            -0.48,
+            -0.03311
+          ],
+          [
+            2.4,
+            -0.96,
+            -0.03311
+          ],
+          [
+            2.88,
+            -1.44,
+            -0.03311
+          ],
+          [
+            3.12,
+            -1.68,
+            -0.03311
+          ],
+          [
+            3.84,
+            -1.68,
+            -0.03311
+          ],
+          [
+            4.08,
+            -1.56,
+            -0.03311
+          ],
+          [
+            4.56,
+            -1.08,
+            -0.03311
+          ],
+          [
+            5.0,
+            -0.6,
+            -0.03311
+          ]
+        ],
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "clearances": [
+            0.4534,
+            0.9289,
+            0.8348,
+            0.4119,
+            0.4446,
+            0.4695,
+            0.5125,
+            0.6795,
+            0.6273,
+            0.4154
+          ],
+          "stats": {
+            "frame_id": "world",
+            "num_points": 10,
+            "total_length_m": 4.94,
+            "z_min_m": -0.533,
+            "z_max_m": -0.533,
+            "overall_dz_m": 0.0,
+            "max_slope_deg": 0.0,
+            "z_reversals": 0,
+            "min_clearance_m": 0.412,
+            "roof_min_m": 2.286,
+            "near_guard": false,
+            "closest_guard": null,
+            "corridor_m": 0.4089,
+            "plan_half_width_m": 0.25,
+            "guard_half_width_m": 0.33,
+            "required_height_m": 0.65,
+            "envelope_source": "simulation",
+            "gait_sections": 0,
+            "terrain": [],
+            "optimizer": {
+              "fitted": 0,
+              "upstream_legs": 0,
+              "unavailable": true
+            },
+            "flat_search": {
+              "passes": 1,
+              "planes": [],
+              "status": "static",
+              "preference": "wide",
+              "grid_turns": 3,
+              "grid_xy_m": 5.024,
+              "bump_cells": 1,
+              "relieved_cells": 34,
+              "projected": true,
+              "level_reference_m": -0.53311
+            }
+          }
+        },
+        "planning_ms": 9297
+      },
+      "elapsed_s": 9.297146429999998
+    },
+    {
+      "name": "example_1F_reverse",
+      "requested_ground_waypoints": [
+        [
+          5.0,
+          -0.6,
+          -0.492
+        ],
+        [
+          1.0,
+          -0.5,
+          -0.492
+        ]
+      ],
+      "status": "planned",
+      "result": {
+        "ok": true,
+        "planner": "pct",
+        "map_id": "5ca620ea0a850eacd668cba97aa26de2321f20723778c49e8656366f5130ba21",
+        "waypoints": [
+          [
+            5.0,
+            -0.6,
+            -0.53311
+          ],
+          [
+            4.56,
+            -1.08,
+            -0.53311
+          ],
+          [
+            4.08,
+            -1.56,
+            -0.53311
+          ],
+          [
+            3.84,
+            -1.68,
+            -0.53311
+          ],
+          [
+            3.12,
+            -1.68,
+            -0.53311
+          ],
+          [
+            2.64,
+            -1.2,
+            -0.53311
+          ],
+          [
+            2.16,
+            -0.72,
+            -0.53311
+          ],
+          [
+            1.92,
+            -0.48,
+            -0.53311
+          ],
+          [
+            1.32,
+            -0.48,
+            -0.53311
+          ],
+          [
+            1.0,
+            -0.5,
+            -0.53311
+          ]
+        ],
+        "via": [],
+        "checkpoints": [],
+        "com_waypoints": [
+          [
+            5.0,
+            -0.6,
+            -0.03311
+          ],
+          [
+            4.56,
+            -1.08,
+            -0.03311
+          ],
+          [
+            4.08,
+            -1.56,
+            -0.03311
+          ],
+          [
+            3.84,
+            -1.68,
+            -0.03311
+          ],
+          [
+            3.12,
+            -1.68,
+            -0.03311
+          ],
+          [
+            2.64,
+            -1.2,
+            -0.03311
+          ],
+          [
+            2.16,
+            -0.72,
+            -0.03311
+          ],
+          [
+            1.92,
+            -0.48,
+            -0.03311
+          ],
+          [
+            1.32,
+            -0.48,
+            -0.03311
+          ],
+          [
+            1.0,
+            -0.5,
+            -0.03311
+          ]
+        ],
+        "validation": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "clearances": [
+            0.4154,
+            0.6273,
+            0.6795,
+            0.5125,
+            0.4695,
+            0.5016,
+            0.564,
+            0.8348,
+            0.6814,
+            0.4534
+          ],
+          "stats": {
+            "frame_id": "world",
+            "num_points": 10,
+            "total_length_m": 4.94,
+            "z_min_m": -0.533,
+            "z_max_m": -0.533,
+            "overall_dz_m": 0.0,
+            "max_slope_deg": 0.0,
+            "z_reversals": 0,
+            "min_clearance_m": 0.415,
+            "roof_min_m": 2.286,
+            "near_guard": false,
+            "closest_guard": null,
+            "corridor_m": 0.4089,
+            "plan_half_width_m": 0.25,
+            "guard_half_width_m": 0.33,
+            "required_height_m": 0.65,
+            "envelope_source": "simulation",
+            "gait_sections": 0,
+            "terrain": [],
+            "optimizer": {
+              "fitted": 0,
+              "upstream_legs": 0,
+              "unavailable": true
+            },
+            "flat_search": {
+              "passes": 1,
+              "planes": [],
+              "status": "static",
+              "preference": "wide",
+              "grid_turns": 3,
+              "grid_xy_m": 5.024,
+              "bump_cells": 1,
+              "relieved_cells": 34,
+              "projected": true,
+              "level_reference_m": -0.53311
+            }
+          }
+        },
+        "planning_ms": 185
+      },
+      "elapsed_s": 0.1853489239999817
+    },
+    {
+      "name": "example_to_2F",
+      "requested_ground_waypoints": [
+        [
+          1.0,
+          -0.5,
+          -0.492
+        ],
+        [
+          1.44,
+          -3.06,
+          4.529
+        ]
+      ],
+      "status": "rejected",
+      "reason": "点 1 → 2 之间没有连续可通行表面。点 1 所在连通区域的地面高度为 -0.63 至 -0.30 m。请检查断口附近的机身净空与踏面支撑。",
+      "elapsed_s": 0.001453164999929868
+    }
+  ],
+  "ros_humble_build": "blocked: /opt/ros/humble/setup.bash absent",
+  "docker_access": "permission denied to daemon; no container started",
+  "navigation_closed_loop_executed": false,
+  "bievr_pose_estimation_executed": false,
+  "robot_connection": false,
+  "robot_motion_commands": false,
+  "cache": "temporary tmpfs; automatically removed",
+  "limitations": [
+    "Planning and static validation are not closed-loop navigation arrival tests",
+    "No raw LiDAR/IMU replay was provided; the example PCD cannot establish BIEVR pose accuracy",
+    "No full GPMP/GTSAM optimizer or ROS-Humble runtime claimed",
+    "Existing separate Go2 dynamics/pose-prediction results do not constitute a coupled M20 navigation/attitude simulation"
+  ]
+}

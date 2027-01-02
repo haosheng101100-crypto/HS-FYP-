@@ -1,0 +1,153 @@
+{
+  "date": "2027-01-02",
+  "commit": "40daf6d90f5e4f07dc82155fbe225b6ab4b0de09",
+  "source_clean": true,
+  "environment": {
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "arch": "x86_64",
+    "python": "Python 3.12.16",
+    "compiler": "g++ (conda-forge gcc 15.3.0-9) 15.3.0",
+    "free_disk_bytes_at_report": 61087744
+  },
+  "original_humble_build": {
+    "exit_code": 1,
+    "cause": "/opt/ros/humble/setup.bash absent on host",
+    "source_changed": false
+  },
+  "search_build": {
+    "command": [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-include",
+      "cassert",
+      "-I.",
+      "-isystem",
+      "/usr/include/eigen3",
+      "worker.cpp",
+      "a_star/a_star_search.cc",
+      "-o",
+      "/home/sheng-hao/.cache/m20-pct/e72c14fc706f32a0/m20_pct"
+    ],
+    "exit_code": 0,
+    "source_sha": "40daf6d90f5e4f07dc82155fbe225b6ab4b0de09",
+    "tracked_source_changed": "",
+    "compatibility_only": "Compiler force-includes missing standard cassert header; no upstream file or numerical algorithm/parameter modified",
+    "native_binary": "/home/sheng-hao/.cache/m20-pct/e72c14fc706f32a0/m20_pct",
+    "binary_sha256": "74f993733d7e43193290151999fa3afec501724dca59f566e297b446692acae4"
+  },
+  "tests": {
+    "python-tests": {
+      "tests": "69",
+      "errors": "0",
+      "failures": "34",
+      "skipped": "2",
+      "time": "8.339",
+      "passed": 33,
+      "failed_cases": [
+        "pct.preprocess.test_desktop.test_unavailable_solver_preserves_validated_route",
+        "pct.preprocess.test_desktop.test_dual_returns_keep_support_and_real_steps",
+        "pct.preprocess.test_desktop.test_path_conditioned_planes_preserve_the_ascent[steps]",
+        "pct.preprocess.test_desktop.test_path_conditioned_planes_preserve_the_ascent[grade]",
+        "pct.preprocess.test_desktop.test_same_pillar_sampled_twice_is_not_two_steps",
+        "pct.preprocess.test_desktop.test_map_wide_level_reused_across_routes_and_not_across_decks",
+        "pct.preprocess.test_desktop.test_level_envelope_cannot_hide_guard_return_or_step",
+        "pct.preprocess.test_desktop.test_level_curve_keeps_pins_and_never_bridges_missing_support",
+        "pct.preprocess.test_desktop.test_corridor_cost_keeps_guard_and_topology",
+        "pct.preprocess.test_desktop.test_clearance_preference_keeps_support_and_saturates",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[0.0]",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[31.0]",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[83.0]",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[167.0]",
+        "pct.preprocess.test_desktop.test_relaxation_keeps_pins_and_refuses_a_shortcut_through_a_wall",
+        "pct.preprocess.test_desktop.test_chord_across_long_drifting_floor_and_obstacle",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2-0.1-False-True]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[4-0.12-False-True]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2-0.14-False-False]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[6-0.1-False-False]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2-0.1-True-False]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2--0.1-False-False]",
+        "pct.preprocess.test_desktop.test_low_feature_requires_closed_ring_and_keeps_obstacle_inflation",
+        "pct.preprocess.test_desktop.test_one_search_no_route_feedback_and_preserves_waypoint",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[echo]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[tread]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[ramp]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[void]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[ledge]",
+        "pct.preprocess.test_desktop.test_centerline_cross_sections_follow_heading[0-1.5]",
+        "pct.preprocess.test_desktop.test_centerline_cross_sections_follow_heading[27-1.8]",
+        "pct.preprocess.test_desktop.test_centerline_cross_sections_follow_heading[81-2.6]",
+        "pct.preprocess.test_desktop.test_centerline_cross_sections_follow_heading[154-3.2]",
+        "pct.preprocess.test_desktop.test_no_invented_wall_and_no_jump_over_gaps"
+      ],
+      "skipped_cases": [
+        "pct.preprocess.test_desktop.test_native_turn_and_repeatable_taps",
+        "pct.preprocess.test_desktop.test_guarded_edges_and_blocked_passage"
+      ]
+    },
+    "python-tests-deps": {
+      "tests": "64",
+      "errors": "0",
+      "failures": "30",
+      "skipped": "2",
+      "time": "89.113",
+      "passed": 32,
+      "failed_cases": [
+        "pct.preprocess.test_desktop.test_unavailable_solver_preserves_validated_route",
+        "pct.preprocess.test_desktop.test_dual_returns_keep_support_and_real_steps",
+        "pct.preprocess.test_desktop.test_path_conditioned_planes_preserve_the_ascent[steps]",
+        "pct.preprocess.test_desktop.test_path_conditioned_planes_preserve_the_ascent[grade]",
+        "pct.preprocess.test_desktop.test_same_pillar_sampled_twice_is_not_two_steps",
+        "pct.preprocess.test_desktop.test_map_wide_level_reused_across_routes_and_not_across_decks",
+        "pct.preprocess.test_desktop.test_level_envelope_cannot_hide_guard_return_or_step",
+        "pct.preprocess.test_desktop.test_level_curve_keeps_pins_and_never_bridges_missing_support",
+        "pct.preprocess.test_desktop.test_corridor_cost_keeps_guard_and_topology",
+        "pct.preprocess.test_desktop.test_clearance_preference_keeps_support_and_saturates",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[0.0]",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[31.0]",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[83.0]",
+        "pct.preprocess.test_desktop.test_shifted_passage_and_solid_barrier[167.0]",
+        "pct.preprocess.test_desktop.test_relaxation_keeps_pins_and_refuses_a_shortcut_through_a_wall",
+        "pct.preprocess.test_desktop.test_chord_across_long_drifting_floor_and_obstacle",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2-0.1-False-True]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[4-0.12-False-True]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2-0.14-False-False]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[6-0.1-False-False]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2-0.1-True-False]",
+        "pct.preprocess.test_desktop.test_small_rise_exemption_is_local_and_does_not_change_topology[2--0.1-False-False]",
+        "pct.preprocess.test_desktop.test_low_feature_requires_closed_ring_and_keeps_obstacle_inflation",
+        "pct.preprocess.test_desktop.test_one_search_no_route_feedback_and_preserves_waypoint",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[echo]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[tread]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[ramp]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[void]",
+        "pct.preprocess.test_desktop.test_reference_requires_original_floor_evidence_in_every_strip[ledge]",
+        "pct.preprocess.test_desktop.test_centerline_cross_sections_follow_heading[0-1.5]"
+      ],
+      "skipped_cases": [
+        "pct.preprocess.test_desktop.test_native_turn_and_repeatable_taps",
+        "pct.preprocess.test_desktop.test_guarded_edges_and_blocked_passage"
+      ]
+    },
+    "python-tests-compat": {
+      "tests": "69",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "2",
+      "time": "15.315",
+      "passed": 67,
+      "failed_cases": [],
+      "skipped_cases": [
+        "pct.preprocess.test_desktop.test_native_turn_and_repeatable_taps",
+        "pct.preprocess.test_desktop.test_guarded_edges_and_blocked_passage"
+      ]
+    }
+  },
+  "initial_failure_retained": "Original PCT compile lacks cassert header; adding existing Eigen alone did not resolve it. The dependency-only retry was interrupted to avoid repeated identical failures under disk pressure.",
+  "compatibility_boundary": "Explicit compiler standard-header inclusion only. No upstream source, algorithm, planner parameters or arrival tolerances edited.",
+  "complete_ros_navigation": false,
+  "bievr_runtime": false,
+  "hardware": false,
+  "visual_inspection": "Offline plot inspected; final display crop is explicitly labelled and does not change planning input"
+}

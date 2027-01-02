@@ -1,0 +1,12 @@
+{
+  "zip_bytes": 16940,
+  "sha256": "45d82f4e531bea73f96a0a4fa3feef783662d3f156cbdad569029b54a02d85f1",
+  "manifest_files_verified": 13,
+  "crc": "pass",
+  "source_bundled": false,
+  "reason": "Use pinned existing upstream; no duplicate code/map/environment",
+  "extracted_harness_reexecuted": true,
+  "cases_exactly_reproduced": 3,
+  "existing_pinned_source_used": true,
+  "temporary_rerun_cleaned": true
+}

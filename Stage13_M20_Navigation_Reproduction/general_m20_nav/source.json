@@ -5,7 +5,15 @@
   "commit": "40daf6d90f5e4f07dc82155fbe225b6ab4b0de09",
   "source_path": "upstream",
   "scope": "Reproduction only",
-  "build": "not run",
-  "simulation": "not run",
-  "hardware": "not run"
+  "build": "ROS 2 Humble build attempted and blocked: /opt/ros/humble/setup.bash absent. Standalone PCT search built with explicit standard cassert include; source unchanged.",
+  "simulation": "Offline PCT planning/static validation only: 1F forward/reverse planned, 2F route rejected; no ROS closed loop.",
+  "hardware": "not run",
+  "tests": {
+    "passed": 67,
+    "skipped": 2,
+    "failed": 0,
+    "conditions": "Original specified Python group; worker compatibility -include cassert; GPMP/GTSAM-native tests skipped. Initial failures retained."
+  },
+  "results": "../results/general-m20-2027-01-02/README.md",
+  "result_date": "2027-01-02"
 }

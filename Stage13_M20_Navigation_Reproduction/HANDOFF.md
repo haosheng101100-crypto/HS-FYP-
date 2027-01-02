@@ -1,5 +1,7 @@
 # 第十三阶段跨系统接续
 
+> 2027-01-02：新版已完成[离线PCT规划与测试](results/general-m20-2027-01-02/README.md)，67通过/2跳过。完整Humble构建和BIEVR定位仍未运行成功；保留标准头编译兼容、缺优化器及环境失败证据。Go2独立[平台预测复测](results/go2-prediction-2027-01-01/README.md)已发布，两者不是联合闭环。
+
 [项目首页](../README.md) · [第 13 阶段](README.md) · [新版导航接续](general_m20_nav/README.md)
 
 新版复现从 `general_m20_nav/upstream` 开始。原有 `upstream` 仍指向旧版 M20_webUI_navi。两个版本的测试结果分开记录。

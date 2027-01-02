@@ -2,7 +2,7 @@
 
 [项目首页](../../README.md) · [第 13 阶段](../README.md) · [旧版导航记录](../results/2026-12-30/README.md) · [Go2 步态](../go2_motion/README.md)
 
-固定 [wangfanxin/general_m20_nav](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/README.md) 的 `main` 提交 `40daf6d90f5e4f07dc82155fbe225b6ab4b0de09`。已整理源码入口，尚未在目标系统编译或运行新版。
+固定 [wangfanxin/general_m20_nav](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/README.md) 的 `main` 提交 `40daf6d90f5e4f07dc82155fbe225b6ab4b0de09`。2027-01-02已执行限定条件的离线PCT复现；完整Humble导航和BIEVR定位尚未完成，见[本次结果](../results/general-m20-2027-01-02/README.md)。
 
 ## 1. 研究目标与范围
 
@@ -19,10 +19,12 @@
 
 ## 3. 成果与验证
 
+[2027-01-02本人运行结果](../results/general-m20-2027-01-02/README.md)：固定源码保持干净；67项通过、2项因缺原生优化器跳过。自带实测地图1F正反向路线均通过静态校验、长约4.94m，到2F因支撑不连续拒绝。当前GCC编译显式包含缺失的标准cassert头；原命令失败与兼容条件保留。完整Humble构建受本机环境阻塞，不能将离线规划称为实际导航到达。
+
 | 对象或工况 | 当前状态 | 依据 |
 | --- | --- | --- |
 | 新版源代码 | 固定版本，独立子模块 | [源码](upstream) · [版本记录](source.json) |
-| 离线规划、ROS 2 测试、传感器实测 | 本版均未执行 | [上游操作说明](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/doc/operation.md) |
+| 离线规划、ROS 2 测试、传感器实测 | 离线PCT已运行；ROS闭环与传感器定位未执行 | [上游操作说明](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/doc/operation.md) |
 | 到达判定 | 配置容差 0.12 m，巡检层另核对水平误差 0.25 m 和高差 0.35 m，再等待停稳 | [参数](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/m20/config/planner_m20.yaml#L8) · [巡检逻辑](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/m20/runtime/m20_patrol.py#L77-L103) |
 
 旧版 8 m 平地测试曾提前报到达。新版仍有[替代位置停车后上报到达的分支](https://github.com/wangfanxin/general_m20_nav/blob/40daf6d90f5e4f07dc82155fbe225b6ab4b0de09/scan_planner/plan_manage/src/scan_replan_fsm.cpp#L729-L751)。复测时分别记下规划器状态、巡检状态、原目标坐标、实际停车点和最终误差。不能仅凭配置变化判定问题已解决。
