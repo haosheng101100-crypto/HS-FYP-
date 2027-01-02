@@ -1,0 +1,14 @@
+Humble local pose roundtrip PASS
+Finished <<< drdds [8.27s]
+Finished <<< plan_env [20.0s]
+Finished <<< scan_planner_msgs [6.35s]
+Finished <<< path_searching [9.03s]
+Finished <<< bspline_opt [10.9s]
+Finished <<< traj_utils [14.1s]
+Finished <<< scan_planner [26.3s]
+Summary: 7 packages finished [1min 35s]
+/scan_planner_node
+no odom.
+wait for goal.
+/closed_loop_controller
+[INFO] [1798891272.622212389] [closed_loop_controller]: Closed-loop controller ready (allow_reverse=false, heading_thresh=0.80rad, max_lag=0.35m, max_vx=0.75/0.75, kp_yaw=1.50, kd_yaw=0.00, turn_boost=1.00)
