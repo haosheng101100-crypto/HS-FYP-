@@ -1,0 +1,1700 @@
+{
+  "schema_version": 1,
+  "experiment": "Frozen V2 prediction on corrected physical controller trajectories",
+  "v2_source_sha256": "d5543df5c48707f6f9eaf8b41fae9d1459478b514bc5680b6272e2a1c05d96a5",
+  "source_sha256": {
+    "prediction_v2.py": "d5543df5c48707f6f9eaf8b41fae9d1459478b514bc5680b6272e2a1c05d96a5",
+    "prediction.py": "28d8b917d9766a867ff747ae40d4edc010233a53cdb56258e9a101adb026d559",
+    "visualize.py": "24bc1ce3f514d3ee12653f0bbae692eaa89eb86378a6c4ca560921a091ac4f0b",
+    "test_prediction_v2.py": "5989fa50b87925b5e16b42daf9639a4ac3fd8dcf9822bdd5c26497cb735f4f38"
+  },
+  "online_information": "Only delayed noisy body poses and timestamps. No truth velocity, future controls, terrain, contact or scenario labels; future deck truth used only after outputs freeze for scoring.",
+  "frozen_before_new_input": true,
+  "configs": {
+    "v2_default": {
+      "observation_interval": 0.1,
+      "delay": 0.04,
+      "issue_interval": 0.2,
+      "horizons": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "position_noise_std": 0.002,
+      "angle_noise_std": 0.003,
+      "seed": 20261231,
+      "deck_offset": [
+        0.0,
+        0.0,
+        0.13
+      ],
+      "deck_dimensions": [
+        0.5,
+        0.35,
+        0.02
+      ],
+      "xy_cv_spectral_density": 0.002,
+      "xy_ca_spectral_density": 0.02,
+      "z_spectral_density": 0.01,
+      "tilt_spectral_density": 0.08,
+      "yaw_spectral_density": 0.01,
+      "height_rate_tau": 0.15,
+      "tilt_rate_tau": 0.12,
+      "yaw_rate_tau": 0.5,
+      "acceleration_tau": 0.25,
+      "probability_forgetting": 0.95,
+      "probability_floor": 0.02,
+      "warmup_samples": 5,
+      "stale_age": 0.2,
+      "max_pitch_degrees": 80.0,
+      "envelope_sigma": 3.0
+    },
+    "legacy_default": {
+      "observation_interval": 0.1,
+      "delay": 0.04,
+      "issue_interval": 0.2,
+      "horizons": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "position_noise_std": 0.002,
+      "angle_noise_std": 0.003,
+      "seed": 20261231,
+      "particles_per_mode": 12,
+      "deck_offset": [
+        0.0,
+        0.0,
+        0.13
+      ],
+      "deck_dimensions": [
+        0.5,
+        0.35,
+        0.02
+      ],
+      "acceleration_spectral_density": [
+        0.09,
+        0.64,
+        0.64
+      ],
+      "initial_rate_std": [
+        0.3,
+        0.8,
+        0.8
+      ],
+      "lateral_mismatch_speed": 0.12,
+      "inplace_mismatch_yaw_rate": 0.35,
+      "inplace_mismatch_speed": 0.08,
+      "mismatch_consecutive": 3
+    }
+  },
+  "comparison_policy": "Identical grids and delayed noisy baseline; intersection of finite position/quaternion and baseline targets for every method; no status or scenario exclusion.",
+  "uncertainty": "V2 selected-mode first-order marginal mean +/-3SD, uncalibrated; excludes cross-axis/model uncertainty. accepted_paths=0: no accepted random trajectories.",
+  "hypotheses": [
+    "xy_cv_yaw_cv",
+    "xy_cv_yaw_damped",
+    "xy_ca_yaw_cv",
+    "xy_ca_yaw_damped"
+  ],
+  "datasets": {
+    "formal": {
+      "input": "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control/trajectory.npz",
+      "prediction_directory": "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_prediction_control",
+      "input_links": {
+        "trajectory.npz": {
+          "sha256": "523f39e712d7af424b2e57d09d97887873385098979a89bbeb3d1955bd632511",
+          "bytes": 427874,
+          "same_inode": true
+        },
+        "model.urdf": {
+          "sha256": "e8ad271b7cca5b237c5123ce5114112587d7ea56690ab34755fab5f8ee9e337c",
+          "bytes": 23510,
+          "same_inode": true
+        },
+        "config.json": {
+          "sha256": "28006f2159cc6f499fd482df8780d21b38819109c04c714373aaf5300d42aeb1",
+          "bytes": 2217,
+          "same_inode": true
+        },
+        "physics_summary.json": {
+          "sha256": "657aac12e4d8d765bc1d9c0e42b757017e1ee0ea0dcde7ed09cfac10e880d896",
+          "bytes": 1816,
+          "same_inode": true
+        }
+      },
+      "input_sha256": "523f39e712d7af424b2e57d09d97887873385098979a89bbeb3d1955bd632511",
+      "sensor_seed": 20261231,
+      "issues": {
+        "v2": 101,
+        "legacy": 101
+      },
+      "status_counts": {
+        "v2": {
+          "warming_up": 3,
+          "ready": 98
+        },
+        "legacy": {
+          "warming_up": 3,
+          "ready": 43,
+          "model_mismatch": 53,
+          "degraded": 2
+        }
+      },
+      "legacy_frozen_source_sha256": {
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/observation.py": "04070c1a88e11b32539779941dec96aa6bcbf402e4aa08b35279ab0de88b2bf9",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/predictor.py": "9e22e73fbc43d6739cfc7446d5edf03dc44ba3922ef9aa1b02391cc3d739620b",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/model.py": "ca2c1e6d13daf7a6fcf6abf55c93a4ca6cdcee1b14193dda9ed447b421af3e3a",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/filter.py": "f62b868b051385961c8dba55f87f3c57344a7411cce8a39f4f5232d4a631c527",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/forecast.py": "faf98c0b4c09b51697586ba7f69399dc3f5277dd8ca39d703b3ec160694720ef",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/deck.py": "01720f49d6bf2134f20e6bb430edd9993c4c9439360218a13b5411ad0386286d",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/extensions/monitor.py": "d5f8de9b703173b1281c78fa6ed2297c3b75cf74dd49396b49fe800728bcc5a4",
+        "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/prediction.py": "28d8b917d9766a867ff747ae40d4edc010233a53cdb56258e9a101adb026d559"
+      },
+      "horizons": {
+        "0.2": {
+          "v2": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.005099063318169738,
+              0.006513458610311623,
+              0.004430823318242649
+            ],
+            "xyz_mae_m": [
+              0.0037061644253392517,
+              0.004471940145843803,
+              0.0034559906234801277
+            ],
+            "position_rmse_m": 0.009383910968696878,
+            "attitude_geodesic_rmse_deg": 1.5431698920668646,
+            "attitude_geodesic_mae_deg": 1.2988935184364743,
+            "roll_pitch_yaw_rmse_deg": [
+              0.4396778420626783,
+              0.7462284422825238,
+              1.275527343407628
+            ]
+          },
+          "legacy": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.010192677038262984,
+              0.009245430749153735,
+              0.012377400179457475
+            ],
+            "xyz_mae_m": [
+              0.007470442504547848,
+              0.006950758079973032,
+              0.009874762657338809
+            ],
+            "position_rmse_m": 0.01850861124304481,
+            "attitude_geodesic_rmse_deg": 2.6312304135183537,
+            "attitude_geodesic_mae_deg": 2.209491800750965,
+            "roll_pitch_yaw_rmse_deg": [
+              1.1436409431761736,
+              2.0144794794419116,
+              1.250411909961705
+            ]
+          },
+          "baseline": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.010543000371678518,
+              0.01147741286337129,
+              0.012413116962711732
+            ],
+            "xyz_mae_m": [
+              0.008469964221932485,
+              0.009066761910473363,
+              0.009921526668497074
+            ],
+            "position_rmse_m": 0.019924139519774897,
+            "attitude_geodesic_rmse_deg": 2.7457346589554437,
+            "attitude_geodesic_mae_deg": 2.395784872745372,
+            "roll_pitch_yaw_rmse_deg": [
+              0.931490856882847,
+              1.6967343502021743,
+              1.944470652642692
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 97
+            },
+            "legacy": {
+              "ready": 43,
+              "model_mismatch": 52,
+              "degraded": 2
+            }
+          }
+        },
+        "0.5": {
+          "v2": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.009993064069956835,
+              0.012786592336477783,
+              0.004371060986045552
+            ],
+            "xyz_mae_m": [
+              0.0071228124728462275,
+              0.008872561245750843,
+              0.003529106696082941
+            ],
+            "position_rmse_m": 0.01680667864955072,
+            "attitude_geodesic_rmse_deg": 2.8314793043326127,
+            "attitude_geodesic_mae_deg": 2.2916825729534724,
+            "roll_pitch_yaw_rmse_deg": [
+              0.4400766665930726,
+              0.6986669507083162,
+              2.7084415665104076
+            ]
+          },
+          "legacy": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.024253216332658655,
+              0.013102275718916699,
+              0.02220581941364381
+            ],
+            "xyz_mae_m": [
+              0.01634994675480677,
+              0.009246414246084467,
+              0.01793294317540555
+            ],
+            "position_rmse_m": 0.03539755001867523,
+            "attitude_geodesic_rmse_deg": 5.716409694948408,
+            "attitude_geodesic_mae_deg": 4.508445045232392,
+            "roll_pitch_yaw_rmse_deg": [
+              2.1334677755321936,
+              3.513015830448211,
+              3.9867880954094908
+            ]
+          },
+          "baseline": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.01983153604017254,
+              0.02149255953721578,
+              0.02201659245335301
+            ],
+            "xyz_mae_m": [
+              0.015856255829532165,
+              0.01685573837985022,
+              0.017803384788431614
+            ],
+            "position_rmse_m": 0.03660533131157902,
+            "attitude_geodesic_rmse_deg": 5.183763343916883,
+            "attitude_geodesic_mae_deg": 4.549803416570949,
+            "roll_pitch_yaw_rmse_deg": [
+              1.6862341836243255,
+              2.8677218386392664,
+              3.9760999076006858
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 95
+            },
+            "legacy": {
+              "ready": 43,
+              "model_mismatch": 50,
+              "degraded": 2
+            }
+          }
+        },
+        "1.0": {
+          "v2": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.02012468942269787,
+              0.02337197415291162,
+              0.004767461965584561
+            ],
+            "xyz_mae_m": [
+              0.014029336626907111,
+              0.016502690170915307,
+              0.0037930565408314074
+            ],
+            "position_rmse_m": 0.031208668567526427,
+            "attitude_geodesic_rmse_deg": 4.012539591367378,
+            "attitude_geodesic_mae_deg": 2.9941048782395927,
+            "roll_pitch_yaw_rmse_deg": [
+              0.5052027546754186,
+              0.8216793510724558,
+              3.892141903236767
+            ]
+          },
+          "legacy": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.0650986490788513,
+              0.037743453766692886,
+              0.04038582307876187
+            ],
+            "xyz_mae_m": [
+              0.04114153309235266,
+              0.020013658588760967,
+              0.032773396362620534
+            ],
+            "position_rmse_m": 0.08540150537244039,
+            "attitude_geodesic_rmse_deg": 14.522683757903447,
+            "attitude_geodesic_mae_deg": 9.733148322683421,
+            "roll_pitch_yaw_rmse_deg": [
+              3.884753440317785,
+              6.526771858556439,
+              12.440401243332035
+            ]
+          },
+          "baseline": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.035610702662905676,
+              0.03860866549526407,
+              0.03980025329869033
+            ],
+            "xyz_mae_m": [
+              0.02765271614454509,
+              0.03126769077022234,
+              0.03231488974791532
+            ],
+            "position_rmse_m": 0.06590001030433139,
+            "attitude_geodesic_rmse_deg": 8.721582052654524,
+            "attitude_geodesic_mae_deg": 7.652570589405619,
+            "roll_pitch_yaw_rmse_deg": [
+              3.036372260338666,
+              5.2924522389976225,
+              6.2460309052882765
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 93
+            },
+            "legacy": {
+              "ready": 43,
+              "model_mismatch": 48,
+              "degraded": 2
+            }
+          }
+        }
+      }
+    },
+    "flat": {
+      "input": "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_control_flat/trajectory.npz",
+      "prediction_directory": "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_prediction_flat",
+      "input_links": {
+        "trajectory.npz": {
+          "sha256": "e0a271ec4674d3f4b0242a32ab1156f7590a3532014d77906fc8257e83d3ab64",
+          "bytes": 423316,
+          "same_inode": true
+        },
+        "model.urdf": {
+          "sha256": "e8ad271b7cca5b237c5123ce5114112587d7ea56690ab34755fab5f8ee9e337c",
+          "bytes": 23510,
+          "same_inode": true
+        },
+        "config.json": {
+          "sha256": "a170d02dcf7d30568374a97f1e40a4f0b1c2379d0df154debab46f445ccdc666",
+          "bytes": 1824,
+          "same_inode": true
+        },
+        "physics_summary.json": {
+          "sha256": "c0d316ec1ca36c1fa471e8933d39c47e6c1b7ac6953fcef62671a0da0292839a",
+          "bytes": 1806,
+          "same_inode": true
+        }
+      },
+      "input_sha256": "e0a271ec4674d3f4b0242a32ab1156f7590a3532014d77906fc8257e83d3ab64",
+      "sensor_seed": 20261231,
+      "issues": {
+        "v2": 101,
+        "legacy": 101
+      },
+      "status_counts": {
+        "v2": {
+          "warming_up": 3,
+          "ready": 98
+        },
+        "legacy": {
+          "warming_up": 3,
+          "ready": 45,
+          "model_mismatch": 36,
+          "degraded": 17
+        }
+      },
+      "legacy_frozen_source_sha256": {
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/observation.py": "04070c1a88e11b32539779941dec96aa6bcbf402e4aa08b35279ab0de88b2bf9",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/predictor.py": "9e22e73fbc43d6739cfc7446d5edf03dc44ba3922ef9aa1b02391cc3d739620b",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/model.py": "ca2c1e6d13daf7a6fcf6abf55c93a4ca6cdcee1b14193dda9ed447b421af3e3a",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/filter.py": "f62b868b051385961c8dba55f87f3c57344a7411cce8a39f4f5232d4a631c527",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/forecast.py": "faf98c0b4c09b51697586ba7f69399dc3f5277dd8ca39d703b3ec160694720ef",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/stage6/deck.py": "01720f49d6bf2134f20e6bb430edd9993c4c9439360218a13b5411ad0386286d",
+        "/home/sheng-hao/Documents/Codex/2026-11-05/new-chat/work/stage6_validation_v2/extensions/monitor.py": "d5f8de9b703173b1281c78fa6ed2297c3b75cf74dd49396b49fe800728bcc5a4",
+        "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/prediction.py": "28d8b917d9766a867ff747ae40d4edc010233a53cdb56258e9a101adb026d559"
+      },
+      "horizons": {
+        "0.2": {
+          "v2": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.004489735492005705,
+              0.004601954572931486,
+              0.004381709122910828
+            ],
+            "xyz_mae_m": [
+              0.0032789763643364155,
+              0.0033326541751068062,
+              0.00347320396485092
+            ],
+            "position_rmse_m": 0.0077804296486312825,
+            "attitude_geodesic_rmse_deg": 1.373417361802543,
+            "attitude_geodesic_mae_deg": 1.1984749548296216,
+            "roll_pitch_yaw_rmse_deg": [
+              0.3925600003332589,
+              0.5711442748345745,
+              1.1828268813937695
+            ]
+          },
+          "legacy": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.00841841837724721,
+              0.007025795927183257,
+              0.012334427448745857
+            ],
+            "xyz_mae_m": [
+              0.006302472728150741,
+              0.005165929522735757,
+              0.010004488186785966
+            ],
+            "position_rmse_m": 0.016503626173455743,
+            "attitude_geodesic_rmse_deg": 2.252428140791618,
+            "attitude_geodesic_mae_deg": 2.0255402964489453,
+            "roll_pitch_yaw_rmse_deg": [
+              1.1409381072650882,
+              1.691144417836694,
+              0.9496135699063742
+            ]
+          },
+          "baseline": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.01011308489487893,
+              0.011019777123775793,
+              0.012397461412896554
+            ],
+            "xyz_mae_m": [
+              0.008101957861919725,
+              0.008604633409528849,
+              0.010059989487289709
+            ],
+            "position_rmse_m": 0.019426966398101885,
+            "attitude_geodesic_rmse_deg": 2.395384861653152,
+            "attitude_geodesic_mae_deg": 2.1974450029307655,
+            "roll_pitch_yaw_rmse_deg": [
+              0.9285347553732411,
+              1.3833315220308904,
+              1.7158563016924837
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 97
+            },
+            "legacy": {
+              "ready": 45,
+              "model_mismatch": 35,
+              "degraded": 17
+            }
+          }
+        },
+        "0.5": {
+          "v2": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.008800631066479913,
+              0.008026899383010348,
+              0.0043023510044023945
+            ],
+            "xyz_mae_m": [
+              0.006334026926210266,
+              0.00602006722079906,
+              0.00344884078202134
+            ],
+            "position_rmse_m": 0.012664613892193696,
+            "attitude_geodesic_rmse_deg": 2.6165549907423635,
+            "attitude_geodesic_mae_deg": 2.1621733901276365,
+            "roll_pitch_yaw_rmse_deg": [
+              0.3726366624189391,
+              0.44346271553503036,
+              2.5505320931776136
+            ]
+          },
+          "legacy": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.020621716783236023,
+              0.010686582473219507,
+              0.02212460123761898
+            ],
+            "xyz_mae_m": [
+              0.014110536167497054,
+              0.007655335381131629,
+              0.01809057534570891
+            ],
+            "position_rmse_m": 0.03207734758312432,
+            "attitude_geodesic_rmse_deg": 4.627473854154817,
+            "attitude_geodesic_mae_deg": 4.079351266000964,
+            "roll_pitch_yaw_rmse_deg": [
+              2.086993188750886,
+              2.9351048793197907,
+              2.903361118002479
+            ]
+          },
+          "baseline": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.019120670090855288,
+              0.020329837801609192,
+              0.021973738072304412
+            ],
+            "xyz_mae_m": [
+              0.01514571409736392,
+              0.01597461927698493,
+              0.01797503343610787
+            ],
+            "position_rmse_m": 0.03552108521193161,
+            "attitude_geodesic_rmse_deg": 4.564139549648269,
+            "attitude_geodesic_mae_deg": 4.180293112151292,
+            "roll_pitch_yaw_rmse_deg": [
+              1.6457956072749846,
+              2.2994308772243457,
+              3.5795413699133682
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 95
+            },
+            "legacy": {
+              "ready": 45,
+              "model_mismatch": 33,
+              "degraded": 17
+            }
+          }
+        },
+        "1.0": {
+          "v2": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.018166762024747665,
+              0.01410850472592633,
+              0.004754657616948803
+            ],
+            "xyz_mae_m": [
+              0.012221521783777846,
+              0.010918923347767574,
+              0.0038126631384223122
+            ],
+            "position_rmse_m": 0.02348803774519508,
+            "attitude_geodesic_rmse_deg": 3.6936119779413543,
+            "attitude_geodesic_mae_deg": 2.799562685910634,
+            "roll_pitch_yaw_rmse_deg": [
+              0.3929326486208266,
+              0.626166105746278,
+              3.6161327598229795
+            ]
+          },
+          "legacy": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.05989693866101813,
+              0.025374565062986854,
+              0.04037272316140373
+            ],
+            "xyz_mae_m": [
+              0.03821643293338217,
+              0.015627052413749586,
+              0.03313958650131141
+            ],
+            "position_rmse_m": 0.07656022850387051,
+            "attitude_geodesic_rmse_deg": 10.605190406130628,
+            "attitude_geodesic_mae_deg": 8.562048295722075,
+            "roll_pitch_yaw_rmse_deg": [
+              3.7693119450009824,
+              5.560943620039611,
+              8.216563652667977
+            ]
+          },
+          "baseline": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.03498215857729314,
+              0.036033755343313024,
+              0.03983056245680324
+            ],
+            "xyz_mae_m": [
+              0.02713767809259255,
+              0.028544866423014868,
+              0.032680850318265585
+            ],
+            "position_rmse_m": 0.06409880379924363,
+            "attitude_geodesic_rmse_deg": 7.640759913238299,
+            "attitude_geodesic_mae_deg": 7.003225221989667,
+            "roll_pitch_yaw_rmse_deg": [
+              2.93770935077639,
+              4.357899951139237,
+              5.549671832654661
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 93
+            },
+            "legacy": {
+              "ready": 45,
+              "model_mismatch": 31,
+              "degraded": 17
+            }
+          }
+        }
+      }
+    }
+  },
+  "formal_noise_seed_sensitivity": [
+    {
+      "seed": 20261232,
+      "v2_config": {
+        "observation_interval": 0.1,
+        "delay": 0.04,
+        "issue_interval": 0.2,
+        "horizons": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_noise_std": 0.002,
+        "angle_noise_std": 0.003,
+        "seed": 20261232,
+        "deck_offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "deck_dimensions": [
+          0.5,
+          0.35,
+          0.02
+        ],
+        "xy_cv_spectral_density": 0.002,
+        "xy_ca_spectral_density": 0.02,
+        "z_spectral_density": 0.01,
+        "tilt_spectral_density": 0.08,
+        "yaw_spectral_density": 0.01,
+        "height_rate_tau": 0.15,
+        "tilt_rate_tau": 0.12,
+        "yaw_rate_tau": 0.5,
+        "acceleration_tau": 0.25,
+        "probability_forgetting": 0.95,
+        "probability_floor": 0.02,
+        "warmup_samples": 5,
+        "stale_age": 0.2,
+        "max_pitch_degrees": 80.0,
+        "envelope_sigma": 3.0
+      },
+      "legacy_config": {
+        "observation_interval": 0.1,
+        "delay": 0.04,
+        "issue_interval": 0.2,
+        "horizons": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_noise_std": 0.002,
+        "angle_noise_std": 0.003,
+        "seed": 20261232,
+        "particles_per_mode": 12,
+        "deck_offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "deck_dimensions": [
+          0.5,
+          0.35,
+          0.02
+        ],
+        "acceleration_spectral_density": [
+          0.09,
+          0.64,
+          0.64
+        ],
+        "initial_rate_std": [
+          0.3,
+          0.8,
+          0.8
+        ],
+        "lateral_mismatch_speed": 0.12,
+        "inplace_mismatch_yaw_rate": 0.35,
+        "inplace_mismatch_speed": 0.08,
+        "mismatch_consecutive": 3
+      },
+      "status_counts": {
+        "v2": {
+          "warming_up": 3,
+          "ready": 98
+        },
+        "legacy": {
+          "warming_up": 3,
+          "ready": 36,
+          "model_mismatch": 61,
+          "degraded": 1
+        }
+      },
+      "horizons": {
+        "0.2": {
+          "v2": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.0050781548357943,
+              0.006654192102156377,
+              0.004231424988812618
+            ],
+            "xyz_mae_m": [
+              0.0037662894960983086,
+              0.004628642069985605,
+              0.0033689327760878865
+            ],
+            "position_rmse_m": 0.00937927963676578,
+            "attitude_geodesic_rmse_deg": 1.576168523064594,
+            "attitude_geodesic_mae_deg": 1.3625278923839306,
+            "roll_pitch_yaw_rmse_deg": [
+              0.4549671624477403,
+              0.7476728059729149,
+              1.306774008680222
+            ]
+          },
+          "legacy": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.010365117879517105,
+              0.0091050728276347,
+              0.011100540690758779
+            ],
+            "xyz_mae_m": [
+              0.007180906270346134,
+              0.006799350894352405,
+              0.00905517557219294
+            ],
+            "position_rmse_m": 0.017707626139039874,
+            "attitude_geodesic_rmse_deg": 2.5987502224122534,
+            "attitude_geodesic_mae_deg": 2.243556856577946,
+            "roll_pitch_yaw_rmse_deg": [
+              1.2232589087661248,
+              1.9062188709090728,
+              1.2664836914434026
+            ]
+          },
+          "baseline": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.010313107463274818,
+              0.010424154477479953,
+              0.011160211008226013
+            ],
+            "xyz_mae_m": [
+              0.007752909062013457,
+              0.007888848656792239,
+              0.009121168478186848
+            ],
+            "position_rmse_m": 0.018427519959765316,
+            "attitude_geodesic_rmse_deg": 2.7975116974274474,
+            "attitude_geodesic_mae_deg": 2.5237053025420897,
+            "roll_pitch_yaw_rmse_deg": [
+              1.000220726250227,
+              1.6187414179344481,
+              2.0423543599393965
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 97
+            },
+            "legacy": {
+              "ready": 36,
+              "model_mismatch": 60,
+              "degraded": 1
+            }
+          }
+        },
+        "0.5": {
+          "v2": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.010089871733248443,
+              0.014063860894360312,
+              0.004016099355804658
+            ],
+            "xyz_mae_m": [
+              0.007167709006134872,
+              0.009362048265893796,
+              0.0031778844840275942
+            ],
+            "position_rmse_m": 0.017768701384316684,
+            "attitude_geodesic_rmse_deg": 2.8767696579216007,
+            "attitude_geodesic_mae_deg": 2.394208736481968,
+            "roll_pitch_yaw_rmse_deg": [
+              0.4723160963014272,
+              0.6794732760247303,
+              2.7528073329452902
+            ]
+          },
+          "legacy": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.025286701657718923,
+              0.012915632033902669,
+              0.019811739420166743
+            ],
+            "xyz_mae_m": [
+              0.01653366300290983,
+              0.009050686129869376,
+              0.015887389216383736
+            ],
+            "position_rmse_m": 0.034622764915792706,
+            "attitude_geodesic_rmse_deg": 5.5977477585140365,
+            "attitude_geodesic_mae_deg": 4.582848969382021,
+            "roll_pitch_yaw_rmse_deg": [
+              2.3596705943849527,
+              3.308976772299288,
+              3.84054398204538
+            ]
+          },
+          "baseline": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.019692789077522546,
+              0.01978071513898728,
+              0.019688948401588535
+            ],
+            "xyz_mae_m": [
+              0.015307089201368333,
+              0.015618711586542988,
+              0.015854301406525613
+            ],
+            "position_rmse_m": 0.03415753682896305,
+            "attitude_geodesic_rmse_deg": 5.337748815460519,
+            "attitude_geodesic_mae_deg": 4.836508400133116,
+            "roll_pitch_yaw_rmse_deg": [
+              1.8799550445929687,
+              2.713627096978437,
+              4.183970215618051
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 95
+            },
+            "legacy": {
+              "ready": 36,
+              "model_mismatch": 58,
+              "degraded": 1
+            }
+          }
+        },
+        "1.0": {
+          "v2": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.020003415295989087,
+              0.02750246193137546,
+              0.004501458575824038
+            ],
+            "xyz_mae_m": [
+              0.01386916154554342,
+              0.01733680170627248,
+              0.0035734314216041385
+            ],
+            "position_rmse_m": 0.034304302428418885,
+            "attitude_geodesic_rmse_deg": 3.9176707155519406,
+            "attitude_geodesic_mae_deg": 3.0281108097570915,
+            "roll_pitch_yaw_rmse_deg": [
+              0.5836254358232587,
+              0.7804368095448722,
+              3.7895456663814815
+            ]
+          },
+          "legacy": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.06932887490019876,
+              0.03528186704040251,
+              0.03660884419788871
+            ],
+            "xyz_mae_m": [
+              0.04259862427519314,
+              0.01939634981653326,
+              0.029384066724937645
+            ],
+            "position_rmse_m": 0.08597389435339858,
+            "attitude_geodesic_rmse_deg": 13.498184537778075,
+            "attitude_geodesic_mae_deg": 9.593638740988034,
+            "roll_pitch_yaw_rmse_deg": [
+              4.331090723117539,
+              6.116441866317741,
+              11.230375818474412
+            ]
+          },
+          "baseline": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.036320738432839464,
+              0.03673155129867607,
+              0.036112926013135885
+            ],
+            "xyz_mae_m": [
+              0.028352977855485025,
+              0.029596350843446445,
+              0.02911546796055456
+            ],
+            "position_rmse_m": 0.06302813916295039,
+            "attitude_geodesic_rmse_deg": 8.791267068480352,
+            "attitude_geodesic_mae_deg": 8.027015694100044,
+            "roll_pitch_yaw_rmse_deg": [
+              3.4213260948893818,
+              4.97469086882453,
+              6.37594268506165
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 93
+            },
+            "legacy": {
+              "ready": 36,
+              "model_mismatch": 56,
+              "degraded": 1
+            }
+          }
+        }
+      },
+      "saved_prediction_arrays": false
+    },
+    {
+      "seed": 20261233,
+      "v2_config": {
+        "observation_interval": 0.1,
+        "delay": 0.04,
+        "issue_interval": 0.2,
+        "horizons": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_noise_std": 0.002,
+        "angle_noise_std": 0.003,
+        "seed": 20261233,
+        "deck_offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "deck_dimensions": [
+          0.5,
+          0.35,
+          0.02
+        ],
+        "xy_cv_spectral_density": 0.002,
+        "xy_ca_spectral_density": 0.02,
+        "z_spectral_density": 0.01,
+        "tilt_spectral_density": 0.08,
+        "yaw_spectral_density": 0.01,
+        "height_rate_tau": 0.15,
+        "tilt_rate_tau": 0.12,
+        "yaw_rate_tau": 0.5,
+        "acceleration_tau": 0.25,
+        "probability_forgetting": 0.95,
+        "probability_floor": 0.02,
+        "warmup_samples": 5,
+        "stale_age": 0.2,
+        "max_pitch_degrees": 80.0,
+        "envelope_sigma": 3.0
+      },
+      "legacy_config": {
+        "observation_interval": 0.1,
+        "delay": 0.04,
+        "issue_interval": 0.2,
+        "horizons": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_noise_std": 0.002,
+        "angle_noise_std": 0.003,
+        "seed": 20261233,
+        "particles_per_mode": 12,
+        "deck_offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "deck_dimensions": [
+          0.5,
+          0.35,
+          0.02
+        ],
+        "acceleration_spectral_density": [
+          0.09,
+          0.64,
+          0.64
+        ],
+        "initial_rate_std": [
+          0.3,
+          0.8,
+          0.8
+        ],
+        "lateral_mismatch_speed": 0.12,
+        "inplace_mismatch_yaw_rate": 0.35,
+        "inplace_mismatch_speed": 0.08,
+        "mismatch_consecutive": 3
+      },
+      "status_counts": {
+        "v2": {
+          "warming_up": 3,
+          "ready": 98
+        },
+        "legacy": {
+          "warming_up": 3,
+          "ready": 38,
+          "model_mismatch": 59,
+          "degraded": 1
+        }
+      },
+      "horizons": {
+        "0.2": {
+          "v2": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.006502936037143799,
+              0.006243658678630363,
+              0.0035779741840359946
+            ],
+            "xyz_mae_m": [
+              0.004633065148430813,
+              0.00432994696894725,
+              0.002971028454266624
+            ],
+            "position_rmse_m": 0.009699141717700994,
+            "attitude_geodesic_rmse_deg": 1.4919792506906744,
+            "attitude_geodesic_mae_deg": 1.269064186707227,
+            "roll_pitch_yaw_rmse_deg": [
+              0.41856927300421126,
+              0.7440160477984181,
+              1.219104536139523
+            ]
+          },
+          "legacy": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.010407347989420737,
+              0.009178164980015908,
+              0.010712877023528848
+            ],
+            "xyz_mae_m": [
+              0.007283099941984157,
+              0.006932633911450979,
+              0.00853504573237941
+            ],
+            "position_rmse_m": 0.01753046886693401,
+            "attitude_geodesic_rmse_deg": 2.3770330318448307,
+            "attitude_geodesic_mae_deg": 2.0506192239953145,
+            "roll_pitch_yaw_rmse_deg": [
+              1.0464391220089282,
+              1.8856919891516775,
+              0.9964705918961155
+            ]
+          },
+          "baseline": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.012075402933608493,
+              0.011287545767513837,
+              0.010648008494739215
+            ],
+            "xyz_mae_m": [
+              0.00955292780624637,
+              0.009424021285568726,
+              0.008463799782029751
+            ],
+            "position_rmse_m": 0.01966225140635626,
+            "attitude_geodesic_rmse_deg": 2.6514548269068685,
+            "attitude_geodesic_mae_deg": 2.3637140406109944,
+            "roll_pitch_yaw_rmse_deg": [
+              0.8664676611351402,
+              1.6064869538585718,
+              1.9166803523986784
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 97
+            },
+            "legacy": {
+              "ready": 38,
+              "model_mismatch": 58,
+              "degraded": 1
+            }
+          }
+        },
+        "0.5": {
+          "v2": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.012434834879130014,
+              0.012822416080995318,
+              0.0035869558426040076
+            ],
+            "xyz_mae_m": [
+              0.008565170619239372,
+              0.00872227435435044,
+              0.0029609660790870626
+            ],
+            "position_rmse_m": 0.01821827996387658,
+            "attitude_geodesic_rmse_deg": 2.7404842795431485,
+            "attitude_geodesic_mae_deg": 2.263046009699703,
+            "roll_pitch_yaw_rmse_deg": [
+              0.3889668509524483,
+              0.685309592831105,
+              2.622473908140492
+            ]
+          },
+          "legacy": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.024457791644918438,
+              0.011922493476756134,
+              0.019467264696056783
+            ],
+            "xyz_mae_m": [
+              0.01621752044990299,
+              0.008281240566869368,
+              0.015471075908752643
+            ],
+            "position_rmse_m": 0.03345599823045,
+            "attitude_geodesic_rmse_deg": 4.617681223874442,
+            "attitude_geodesic_mae_deg": 4.039523528054776,
+            "roll_pitch_yaw_rmse_deg": [
+              1.9336762210613094,
+              3.2871282013640717,
+              2.603330442708917
+            ]
+          },
+          "baseline": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.022788522239282443,
+              0.02239323370034084,
+              0.01911905339857866
+            ],
+            "xyz_mae_m": [
+              0.017636439420607938,
+              0.01831718230702979,
+              0.015175166308735734
+            ],
+            "position_rmse_m": 0.03723320915884171,
+            "attitude_geodesic_rmse_deg": 5.070349668390849,
+            "attitude_geodesic_mae_deg": 4.526470750380639,
+            "roll_pitch_yaw_rmse_deg": [
+              1.5438445977421271,
+              2.7093008328526857,
+              3.9936438334597595
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 95
+            },
+            "legacy": {
+              "ready": 38,
+              "model_mismatch": 56,
+              "degraded": 1
+            }
+          }
+        },
+        "1.0": {
+          "v2": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.023553306006122387,
+              0.02367345788563966,
+              0.003971633931686627
+            ],
+            "xyz_mae_m": [
+              0.016389399034580407,
+              0.01673065187026667,
+              0.003226099700119524
+            ],
+            "position_rmse_m": 0.033629818735290855,
+            "attitude_geodesic_rmse_deg": 3.798322511558725,
+            "attitude_geodesic_mae_deg": 2.8677445626542517,
+            "roll_pitch_yaw_rmse_deg": [
+              0.5249044976619768,
+              0.787718443835715,
+              3.6737269581586776
+            ]
+          },
+          "legacy": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.06382997391752429,
+              0.02548457287744397,
+              0.03553216048301559
+            ],
+            "xyz_mae_m": [
+              0.039250498137302824,
+              0.014935846030386283,
+              0.028221003135451426
+            ],
+            "position_rmse_m": 0.07737094709028938,
+            "attitude_geodesic_rmse_deg": 9.4914809675473,
+            "attitude_geodesic_mae_deg": 7.969693135938372,
+            "roll_pitch_yaw_rmse_deg": [
+              3.6227948195195476,
+              6.033551338606367,
+              6.386359491681716
+            ]
+          },
+          "baseline": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.04114291544384296,
+              0.04055105875565536,
+              0.03470766260993832
+            ],
+            "xyz_mae_m": [
+              0.031742295457937414,
+              0.032556300860964255,
+              0.027492666310884
+            ],
+            "position_rmse_m": 0.06739250478554075,
+            "attitude_geodesic_rmse_deg": 8.448920836966824,
+            "attitude_geodesic_mae_deg": 7.549316177648101,
+            "roll_pitch_yaw_rmse_deg": [
+              2.8850016068071196,
+              4.935646354060439,
+              6.223219775997598
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 93
+            },
+            "legacy": {
+              "ready": 38,
+              "model_mismatch": 54,
+              "degraded": 1
+            }
+          }
+        }
+      },
+      "saved_prediction_arrays": false
+    },
+    {
+      "seed": 20261234,
+      "v2_config": {
+        "observation_interval": 0.1,
+        "delay": 0.04,
+        "issue_interval": 0.2,
+        "horizons": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_noise_std": 0.002,
+        "angle_noise_std": 0.003,
+        "seed": 20261234,
+        "deck_offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "deck_dimensions": [
+          0.5,
+          0.35,
+          0.02
+        ],
+        "xy_cv_spectral_density": 0.002,
+        "xy_ca_spectral_density": 0.02,
+        "z_spectral_density": 0.01,
+        "tilt_spectral_density": 0.08,
+        "yaw_spectral_density": 0.01,
+        "height_rate_tau": 0.15,
+        "tilt_rate_tau": 0.12,
+        "yaw_rate_tau": 0.5,
+        "acceleration_tau": 0.25,
+        "probability_forgetting": 0.95,
+        "probability_floor": 0.02,
+        "warmup_samples": 5,
+        "stale_age": 0.2,
+        "max_pitch_degrees": 80.0,
+        "envelope_sigma": 3.0
+      },
+      "legacy_config": {
+        "observation_interval": 0.1,
+        "delay": 0.04,
+        "issue_interval": 0.2,
+        "horizons": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_noise_std": 0.002,
+        "angle_noise_std": 0.003,
+        "seed": 20261234,
+        "particles_per_mode": 12,
+        "deck_offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "deck_dimensions": [
+          0.5,
+          0.35,
+          0.02
+        ],
+        "acceleration_spectral_density": [
+          0.09,
+          0.64,
+          0.64
+        ],
+        "initial_rate_std": [
+          0.3,
+          0.8,
+          0.8
+        ],
+        "lateral_mismatch_speed": 0.12,
+        "inplace_mismatch_yaw_rate": 0.35,
+        "inplace_mismatch_speed": 0.08,
+        "mismatch_consecutive": 3
+      },
+      "status_counts": {
+        "v2": {
+          "warming_up": 3,
+          "ready": 98
+        },
+        "legacy": {
+          "warming_up": 3,
+          "ready": 36,
+          "model_mismatch": 61,
+          "degraded": 1
+        }
+      },
+      "horizons": {
+        "0.2": {
+          "v2": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.0055165710116142136,
+              0.007033972849268741,
+              0.00408688365205344
+            ],
+            "xyz_mae_m": [
+              0.004208340122934912,
+              0.00519778404190068,
+              0.0033047899030868295
+            ],
+            "position_rmse_m": 0.009829137691367118,
+            "attitude_geodesic_rmse_deg": 1.5826330164310503,
+            "attitude_geodesic_mae_deg": 1.3617370999989988,
+            "roll_pitch_yaw_rmse_deg": [
+              0.44867406803105847,
+              0.7159717120086793,
+              1.3355652255762434
+            ]
+          },
+          "legacy": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.009910613638140345,
+              0.009096926099661382,
+              0.012033863897550357
+            ],
+            "xyz_mae_m": [
+              0.007610882057240056,
+              0.006994330197066359,
+              0.00972104897156531
+            ],
+            "position_rmse_m": 0.018049604080199646,
+            "attitude_geodesic_rmse_deg": 2.521444921235878,
+            "attitude_geodesic_mae_deg": 2.2225520741135107,
+            "roll_pitch_yaw_rmse_deg": [
+              1.1760962035606055,
+              1.9251857683987694,
+              1.1220316470469969
+            ]
+          },
+          "baseline": {
+            "count": 97,
+            "xyz_rmse_m": [
+              0.009815158195619782,
+              0.010362417701445291,
+              0.012100358634980393
+            ],
+            "xyz_mae_m": [
+              0.007978771834148503,
+              0.008109013827656442,
+              0.009706897038420297
+            ],
+            "position_rmse_m": 0.018711913587856625,
+            "attitude_geodesic_rmse_deg": 2.7307249352278404,
+            "attitude_geodesic_mae_deg": 2.4599290058048036,
+            "roll_pitch_yaw_rmse_deg": [
+              0.9763078377380314,
+              1.6118036230298451,
+              1.973439068413214
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 97
+            },
+            "legacy": {
+              "ready": 36,
+              "model_mismatch": 60,
+              "degraded": 1
+            }
+          }
+        },
+        "0.5": {
+          "v2": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.01059913017755001,
+              0.014678597635741123,
+              0.003987666331028086
+            ],
+            "xyz_mae_m": [
+              0.007821292400025423,
+              0.010146302694390711,
+              0.003148563154682017
+            ],
+            "position_rmse_m": 0.018539262979963663,
+            "attitude_geodesic_rmse_deg": 2.8843642158450633,
+            "attitude_geodesic_mae_deg": 2.378330650092054,
+            "roll_pitch_yaw_rmse_deg": [
+              0.45299500777634694,
+              0.6673603638745395,
+              2.768808699084737
+            ]
+          },
+          "legacy": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.02247221861040032,
+              0.01131619843187859,
+              0.021528864325853325
+            ],
+            "xyz_mae_m": [
+              0.015637940966829227,
+              0.008194945456737653,
+              0.017360023035238422
+            ],
+            "position_rmse_m": 0.033114180578481395,
+            "attitude_geodesic_rmse_deg": 5.1543418019008165,
+            "attitude_geodesic_mae_deg": 4.362665822416822,
+            "roll_pitch_yaw_rmse_deg": [
+              2.208508613824733,
+              3.378617931578369,
+              3.201427437801331
+            ]
+          },
+          "baseline": {
+            "count": 95,
+            "xyz_rmse_m": [
+              0.01847959707341021,
+              0.020116755239040503,
+              0.021402495810679975
+            ],
+            "xyz_mae_m": [
+              0.015199026591146804,
+              0.015879053596255084,
+              0.017140329010945247
+            ],
+            "position_rmse_m": 0.03470225030555264,
+            "attitude_geodesic_rmse_deg": 5.129793345773067,
+            "attitude_geodesic_mae_deg": 4.624932092691431,
+            "roll_pitch_yaw_rmse_deg": [
+              1.7883465869039583,
+              2.7345814609834087,
+              3.9545960981440844
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 95
+            },
+            "legacy": {
+              "ready": 36,
+              "model_mismatch": 58,
+              "degraded": 1
+            }
+          }
+        },
+        "1.0": {
+          "v2": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.02074103390521264,
+              0.02809374124165711,
+              0.004411324133144581
+            ],
+            "xyz_mae_m": [
+              0.015067184209697137,
+              0.018273663152918205,
+              0.0035915225187527085
+            ],
+            "position_rmse_m": 0.03519813297631041,
+            "attitude_geodesic_rmse_deg": 3.9984926388741044,
+            "attitude_geodesic_mae_deg": 3.069014879620886,
+            "roll_pitch_yaw_rmse_deg": [
+              0.5490614403594203,
+              0.7717108258403373,
+              3.881035794735103
+            ]
+          },
+          "legacy": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.05694994995351886,
+              0.028225467555458725,
+              0.039607535174784325
+            ],
+            "xyz_mae_m": [
+              0.035671695892708036,
+              0.014514558426221144,
+              0.03163769653446399
+            ],
+            "position_rmse_m": 0.07489145919965996,
+            "attitude_geodesic_rmse_deg": 11.507335680406833,
+            "attitude_geodesic_mae_deg": 8.670586022508349,
+            "roll_pitch_yaw_rmse_deg": [
+              4.066453748610638,
+              6.2297396498114175,
+              8.766392420244921
+            ]
+          },
+          "baseline": {
+            "count": 93,
+            "xyz_rmse_m": [
+              0.0336554233736026,
+              0.03697347775142074,
+              0.0390792241769497
+            ],
+            "xyz_mae_m": [
+              0.027663811907427772,
+              0.0286792095307255,
+              0.031039433956161055
+            ],
+            "position_rmse_m": 0.06345794939771952,
+            "attitude_geodesic_rmse_deg": 8.533390475777276,
+            "attitude_geodesic_mae_deg": 7.7622912508661726,
+            "roll_pitch_yaw_rmse_deg": [
+              3.2621638454369264,
+              4.999438723612428,
+              6.099497005006246
+            ]
+          },
+          "common_status_counts": {
+            "v2": {
+              "ready": 93
+            },
+            "legacy": {
+              "ready": 36,
+              "model_mismatch": 56,
+              "degraded": 1
+            }
+          }
+        }
+      },
+      "saved_prediction_arrays": false
+    }
+  ],
+  "limitations": [
+    "Only two deterministic 20s physics fixtures and four synthetic noise seeds on formal fixture; not independent real-world validation.",
+    "Generic fixed engineering noise/damping priors, no dynamics identification or calibrated landing confidence.",
+    "Legacy model_mismatch predictions retained in aggregate comparisons and status counts.",
+    "V2 ready means only time/init/chart conditions, not landing permission.",
+    "Single-step mode evidence does not guarantee long-horizon forecast reliability."
+  ],
+  "elapsed_seconds": 26.66959560800001,
+  "source_sha_unchanged_after_run": true,
+  "postrun_integrity_checks": {
+    "all_source_input_hashes_unchanged": true,
+    "all_physics_inputs_hardlinked": true,
+    "all_saved_prediction_input_sha_matches": true,
+    "all_comparison_target_counts_match": true,
+    "all_ready_v2_predictions_finite": true,
+    "all_v2_weights_sum_to_one": true,
+    "all_accepted_paths_zero": true,
+    "default_prediction_arrays_only_two_v2_and_two_legacy": true,
+    "extra_seed_arrays_persisted": false,
+    "visualizer_source_hash_unchanged": true
+  },
+  "visualization_evidence": "video_validation.json"
+}

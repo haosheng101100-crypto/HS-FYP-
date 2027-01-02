@@ -1,0 +1,16 @@
+{
+  "source": "/home/sheng-hao/Documents/Codex/2026-12-30/new-chat-6/work/go2_platform/run_prediction_control",
+  "trajectory_samples": 1001,
+  "simulation_start_s": 0.0,
+  "simulation_end_s": 20.0,
+  "video_frames": 401,
+  "fps": 20.0,
+  "video": "Go2-Platform-6DOF.mp4",
+  "summary": "Go2-Platform-Summary.png",
+  "prediction_issues": 101,
+  "curve_stride": 1,
+  "audio": false,
+  "replay_only": true,
+  "prediction_policy": "latest issued_at <= displayed sample time; no future issue access",
+  "uncertainty": "uncalibrated model envelope; no probability or real-hardware claim"
+}

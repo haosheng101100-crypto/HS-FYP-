@@ -1,0 +1,38 @@
+{
+  "package_sha256": "4f66c4886562d1991bb8a45d014e90597f0a83a479c5c273ce9196ce0f0652c9",
+  "package_bytes": 1787610,
+  "manifest_files_verified": 61,
+  "extracted_tests": {
+    "passed": 27,
+    "failed": 0
+  },
+  "recomputed_arrays_exactly_equal": 88,
+  "common_target_comparison_exactly_equal": true,
+  "minimal_bundled_stage6_used": true,
+  "no_environment_or_frame_dump": true,
+  "experiment_date": "2027-01-01",
+  "package_validation_date": "2027-01-02",
+  "datasets": {
+    "sample": {
+      "arrays_exactly_equal": 44,
+      "by_file": {
+        "predictions.npz": 22,
+        "legacy/predictions.npz": 22
+      },
+      "comparison_json_exactly_equal": true,
+      "bundled_stage6_used": true
+    },
+    "flat": {
+      "arrays_exactly_equal": 44,
+      "by_file": {
+        "predictions.npz": 22,
+        "legacy/predictions.npz": 22
+      },
+      "comparison_json_exactly_equal": true,
+      "bundled_stage6_used": true
+    }
+  },
+  "temporary_extraction_cleaned": true,
+  "independent_review_coverage": "Two new inputs and additional seed20261232 confirmed; other two seeds are execution results only",
+  "frozen_v2_source_sha256": "d5543df5c48707f6f9eaf8b41fae9d1459478b514bc5680b6272e2a1c05d96a5"
+}

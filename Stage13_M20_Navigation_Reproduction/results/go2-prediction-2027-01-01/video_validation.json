@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decode_exit_code": 0,
+  "decode_error_output": "",
+  "full_decode": true,
+  "decoded_frames": 401,
+  "ffprobe_frame_count": 401,
+  "fps": "20/1",
+  "width": 1600,
+  "height": 900,
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "audio_streams": 0,
+  "video_duration_s": 20.05,
+  "simulation_duration_s": 20.0,
+  "final_progress": {
+    "frame": "401",
+    "fps": "0.00",
+    "stream_0_0_q": "-0.0",
+    "bitrate": "N/A",
+    "total_size": "N/A",
+    "out_time_us": "20050000",
+    "out_time_ms": "20050000",
+    "out_time": "00:00:20.050000",
+    "dup_frames": "0",
+    "drop_frames": "0",
+    "speed": "86.6x",
+    "progress": "end"
+  },
+  "video_sha256": "c6e442d6e078d0e4f2091be1bd8b2745568dc6e03bf6becf76014bf645d8d4b6",
+  "summary_sha256": "a9e0c739d20cfaa70898952d44a15e12e60a20d41a80317a2f6e2200e1ace5d4",
+  "visualize_source_sha256": "24bc1ce3f514d3ee12653f0bbae692eaa89eb86378a6c4ca560921a091ac4f0b",
+  "caveat": "401 inclusive endpoint frames at 20fps gives 20.05s container; physical trajectory spans 20.0s. Uncalibrated selected-mode first-order +/-3SD envelope; four weights are new hypotheses, accepted_paths=0.",
+  "summary_visual_review": {
+    "inspected": true,
+    "method": "view_image on final exported PNG",
+    "findings": [
+      "Robot, blue deck and both configured front steps visible; no unexpected blank image.",
+      "XY trajectory and XYZ/roll/pitch/yaw panels visible with legible Chinese text and legends.",
+      "Blue physical history, orange uncalibrated forecast/envelope and current issue status visible.",
+      "Simulation-only and uncalibrated-coverage warnings visible; four weights are new hypotheses as README explains."
+    ]
+  }
+}
