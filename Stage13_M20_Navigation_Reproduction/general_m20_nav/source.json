@@ -1,0 +1,11 @@
+{
+  "stage": 13,
+  "repository": "https://github.com/wangfanxin/general_m20_nav.git",
+  "branch_at_review": "main",
+  "commit": "40daf6d90f5e4f07dc82155fbe225b6ab4b0de09",
+  "source_path": "upstream",
+  "scope": "Reproduction only",
+  "build": "not run",
+  "simulation": "not run",
+  "hardware": "not run"
+}

@@ -36,6 +36,8 @@
 
 ## 4. 使用与复现
 
+[新版 general_m20_nav 复现指南](general_m20_nav/README.md) 固定 `40daf6d`，涵盖 BIEVR 定位、PCT 全局规划、SCAN 局部控制和 M20 运动反馈。新版尚未运行，已有导航结果属于旧版。
+
 [Go2 四足步态生成与运动学仿真](go2_motion/README.md) 可独立编译两个原始节点。进入本阶段目录后运行 `python3 go2_motion/run.py`，观察机身轨迹和 12 个虚拟关节角。2026-12-30 已完成 Linux 两轮联跑，12 项补充方程检查通过；[结果包、视频与复核说明](results/go2-2026-12-30/README.md)已保存。
 
 在本阶段目录执行 `bash pc/run.sh --results` 播放四场景，或用 `bash pc/run.sh --replay` 播放平地路线。回放仅需 Python 3.10+ 和 PySide6。新建仿真工作区请先读 [PC 操作说明](pc/README.md)。
